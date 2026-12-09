@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.1.1"
+    "@austererisk/design": "github:austererisk/design#v0.2.0"
   }
 }
 ```
@@ -88,6 +88,39 @@ Available components:
 Dialogs keep app forms and actions in the app. Menus keep `DropdownMenu.Root`
 and `DropdownMenu.Trigger` in the app.
 
+## Styling hooks
+
+Components wrap Bits UI primitives where one exists. Styling uses stable
+`data-*` attributes, not internal Bits UI classes.
+
+```css
+[data-button-root][data-variant='primary'] {
+  background: var(--mantine-primary-color-filled);
+}
+
+[data-dialog-content] {
+  background: var(--mantine-color-body);
+}
+
+[data-dropdown-menu-item][data-highlighted] {
+  background: var(--mantine-color-gray-1);
+}
+
+[data-dropdown-menu-item][data-destructive] {
+  color: var(--mantine-color-red-text);
+}
+```
+
+Custom components expose data attributes in the same style:
+
+- `Field` — `data-field`, `data-field-label`, `data-field-error`, `data-invalid`
+- `DialogActions` — `data-dialog-actions`
+- `IconButton` — `data-icon-button`
+- `SegmentedControl` — `data-segmented-control`, `data-segmented-item`
+- `Button` — `data-variant`, `data-full-width`
+
+Do not rely on component class names. They are not styling API.
+
 ## Development
 
 ```sh
@@ -100,8 +133,15 @@ The playground is at `http://127.0.0.1:5174`.
 
 ## Design rules
 
-- Prefer Mantine tokens over local values.
-- Keep props and variants small. Add them when a second app needs them.
-- Do not add app names, routes, or copy to this package.
-- Components use own class names. Do not copy generated Mantine CSS-module
+- Prefer Bits UI primitives. Build a custom component only when Bits UI has no
+  equivalent.
+- Style Bits UI parts through stable `data-*` and state attributes, not internal
   classes.
+- Give custom components data attributes in the same style.
+- Prefer Mantine tokens over local values. Add a custom token only where Mantine
+  has no suitable value.
+- Keep props and variants small. Add them when a second app needs them.
+- Do not add app names, routes, copy, or behavior to this package.
+- Do not depend on `mantine-styles` or copy generated Mantine classes.
+
+See `AGENT.md` for the full rules and the new-component checklist.

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Button as ButtonPrimitive } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
@@ -8,17 +9,29 @@
 		children: Snippet;
 	}
 
-	let { label, class: className = '', children, ...rest }: Props = $props();
-
-	const classes = $derived(['icon-button', className].filter(Boolean).join(' '));
+	let {
+		label,
+		disabled = false,
+		class: className = '',
+		children,
+		...rest
+	}: Props = $props();
 </script>
 
-<button type="button" class={classes} aria-label={label} {...rest}>
+<ButtonPrimitive.Root
+	{...rest}
+	type="button"
+	{disabled}
+	class={className || undefined}
+	aria-label={label}
+	data-icon-button=""
+	data-disabled={disabled ? '' : undefined}
+>
 	{@render children()}
-</button>
+</ButtonPrimitive.Root>
 
 <style>
-	.icon-button {
+	:global([data-button-root][data-icon-button]) {
 		display: inline-grid;
 		place-items: center;
 		width: 28px;
@@ -31,17 +44,17 @@
 		cursor: pointer;
 	}
 
-	.icon-button:hover:not(:disabled),
-	.icon-button:active:not(:disabled) {
+	:global([data-button-root][data-icon-button]:hover:not([data-disabled])),
+	:global([data-button-root][data-icon-button]:active:not([data-disabled])) {
 		background: var(--mantine-color-default-hover);
 	}
 
-	.icon-button:focus-visible {
+	:global([data-button-root][data-icon-button]:focus-visible) {
 		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
 		outline-offset: var(--focus-ring-offset);
 	}
 
-	.icon-button:disabled {
+	:global([data-button-root][data-icon-button][data-disabled]) {
 		border-color: transparent;
 		background: var(--mantine-color-disabled);
 		color: var(--mantine-color-disabled-color);
@@ -49,13 +62,13 @@
 		opacity: 1;
 	}
 
-	.icon-button :global(svg) {
+	:global([data-button-root][data-icon-button] svg) {
 		width: var(--icon-size-button);
 		height: var(--icon-size-button);
 	}
 
 	@media (max-width: 47.99em) {
-		.icon-button {
+		:global([data-button-root][data-icon-button]) {
 			width: var(--touch-target-min);
 			height: var(--touch-target-min);
 		}

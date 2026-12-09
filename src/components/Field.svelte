@@ -10,36 +10,38 @@
 	}
 
 	let { label, error = null, errorId, class: className = '', children }: Props = $props();
-
-	const classes = $derived(['field', className].filter(Boolean).join(' '));
 </script>
 
-<div class={classes}>
-	<label class="field-label">
+<div
+	data-field
+	data-invalid={error ? '' : undefined}
+	class={className || undefined}
+>
+	<label data-field-label>
 		<span>{label}</span>
 		{@render children()}
 	</label>
 	{#if error}
-		<p id={errorId} class="field-error">{error}</p>
+		<p id={errorId} data-field-error>{error}</p>
 	{/if}
 </div>
 
 <style>
-	.field {
+	[data-field] {
 		display: flex;
 		flex-direction: column;
 		gap: calc(var(--mantine-spacing-md) * 0.5);
 		font-size: var(--mantine-font-size-sm);
 	}
 
-	.field-label {
+	[data-field-label] {
 		display: flex;
 		flex-direction: column;
 		gap: calc(var(--mantine-spacing-md) * 0.5);
 		font-weight: var(--mantine-font-weight-medium);
 	}
 
-	.field :global(input) {
+	[data-field] :global(input) {
 		width: 100%;
 		min-height: var(--control-height);
 		padding: 0 var(--mantine-spacing-sm);
@@ -52,8 +54,8 @@
 		outline: none;
 	}
 
-	.field :global(textarea),
-	.field :global(select) {
+	[data-field] :global(textarea),
+	[data-field] :global(select) {
 		width: 100%;
 		padding: calc(var(--mantine-spacing-md) * 0.5) var(--mantine-spacing-sm);
 		border: 1px solid var(--mantine-color-default-border);
@@ -65,34 +67,41 @@
 		outline: none;
 	}
 
-	.field :global(textarea) {
+	[data-field] :global(textarea) {
 		resize: vertical;
 	}
 
-	.field :global(select) {
+	[data-field] :global(select) {
 		height: var(--control-height);
 		padding: 0 var(--mantine-spacing-sm);
 	}
 
-	.field :global(input:focus),
-	.field :global(textarea:focus),
-	.field :global(select:focus) {
+	[data-field] :global(input:focus),
+	[data-field] :global(textarea:focus),
+	[data-field] :global(select:focus) {
 		border-color: var(--mantine-primary-color-filled);
 		outline: none;
 	}
 
-	.field :global(input[aria-invalid='true']),
-	.field :global(textarea[aria-invalid='true']),
-	.field :global(select[aria-invalid='true']) {
+	[data-field] :global(input[aria-invalid='true']),
+	[data-field] :global(textarea[aria-invalid='true']),
+	[data-field] :global(select[aria-invalid='true']) {
 		border-color: var(--mantine-color-red-text);
 	}
 
-	.field :global(input:disabled),
-	.field :global(textarea:disabled),
-	.field :global(select:disabled) {
+	[data-field] :global(input:disabled),
+	[data-field] :global(textarea:disabled),
+	[data-field] :global(select:disabled) {
 		background: var(--mantine-color-disabled);
 		color: var(--mantine-color-disabled-color);
 		cursor: not-allowed;
 		opacity: 1;
+	}
+
+	[data-field-error] {
+		margin: 0;
+		color: var(--mantine-color-red-text);
+		font-size: var(--mantine-font-size-sm);
+		font-weight: var(--mantine-font-weight-regular);
 	}
 </style>

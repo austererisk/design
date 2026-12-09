@@ -23,21 +23,19 @@
 		class: className = '',
 		children
 	}: Props = $props();
-
-	const classes = $derived(['dialog-content', className].filter(Boolean).join(' '));
 </script>
 
 <Dialog.Root bind:open>
 	<Dialog.Portal>
-		<Dialog.Overlay class="dialog-overlay" />
+		<Dialog.Overlay />
 		<Dialog.Content
-			class={classes}
+			class={className || undefined}
 			{escapeKeydownBehavior}
 			{interactOutsideBehavior}
 		>
-			<Dialog.Title class="dialog-title">{title}</Dialog.Title>
+			<Dialog.Title>{title}</Dialog.Title>
 			{#if description}
-				<Dialog.Description class="dialog-description">{description}</Dialog.Description>
+				<Dialog.Description>{description}</Dialog.Description>
 			{/if}
 			{@render children()}
 		</Dialog.Content>
@@ -45,14 +43,14 @@
 </Dialog.Root>
 
 <style>
-	:global(.dialog-overlay) {
+	:global([data-dialog-overlay]) {
 		position: fixed;
 		inset: 0;
 		z-index: var(--mantine-z-index-modal);
 		background: rgb(0 0 0 / 60%);
 	}
 
-	:global(.dialog-content) {
+	:global([data-dialog-content]) {
 		position: fixed;
 		top: 50%;
 		left: 50%;
@@ -71,17 +69,17 @@
 		transform: translate(-50%, -50%);
 	}
 
-	:global(.dialog-content:focus-visible) {
+	:global([data-dialog-content]:focus-visible) {
 		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
 		outline-offset: var(--focus-ring-offset);
 	}
 
-	:global(.dialog-title) {
+	:global([data-dialog-title]) {
 		font-size: var(--mantine-font-size-lg);
 		font-weight: var(--mantine-font-weight-medium);
 	}
 
-	:global(.dialog-description) {
+	:global([data-dialog-description]) {
 		color: var(--mantine-color-dimmed);
 		font-size: var(--mantine-font-size-sm);
 	}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Button as ButtonPrimitive } from 'bits-ui';
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
@@ -15,22 +16,27 @@
 		variant = 'default',
 		fullWidth = false,
 		type = 'button',
+		disabled = false,
 		class: className = '',
 		children,
 		...rest
 	}: Props = $props();
-
-	const classes = $derived(
-		['button', variant, fullWidth ? 'full' : '', className].filter(Boolean).join(' ')
-	);
 </script>
 
-<button class={classes} {type} {...rest}>
+<ButtonPrimitive.Root
+	{...rest}
+	{type}
+	{disabled}
+	class={className || undefined}
+	data-variant={variant}
+	data-full-width={fullWidth ? '' : undefined}
+	data-disabled={disabled ? '' : undefined}
+>
 	{@render children()}
-</button>
+</ButtonPrimitive.Root>
 
 <style>
-	.button {
+	:global([data-button-root][data-variant]) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -51,17 +57,17 @@
 		user-select: none;
 	}
 
-	.button:hover:not(:disabled),
-	.button:active:not(:disabled) {
+	:global([data-button-root][data-variant]:hover:not([data-disabled])),
+	:global([data-button-root][data-variant]:active:not([data-disabled])) {
 		background: var(--mantine-color-default-hover);
 	}
 
-	.button:focus-visible {
+	:global([data-button-root][data-variant]:focus-visible) {
 		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
 		outline-offset: var(--focus-ring-offset);
 	}
 
-	.button:disabled {
+	:global([data-button-root][data-variant][data-disabled]) {
 		border-color: transparent;
 		background: var(--mantine-color-disabled);
 		color: var(--mantine-color-disabled-color);
@@ -69,35 +75,35 @@
 		opacity: 1;
 	}
 
-	.primary {
+	:global([data-button-root][data-variant='primary']) {
 		border-color: transparent;
 		background: var(--mantine-primary-color-filled);
 		color: var(--mantine-primary-color-contrast);
 	}
 
-	.primary:hover:not(:disabled),
-	.primary:active:not(:disabled) {
+	:global([data-button-root][data-variant='primary']:hover:not([data-disabled])),
+	:global([data-button-root][data-variant='primary']:active:not([data-disabled])) {
 		border-color: transparent;
 		background: var(--mantine-primary-color-filled-hover);
 	}
 
-	.destructive {
+	:global([data-button-root][data-variant='destructive']) {
 		border-color: transparent;
 		background: var(--mantine-color-red-filled);
 		color: var(--mantine-color-red-contrast);
 	}
 
-	.destructive:hover:not(:disabled) {
+	:global([data-button-root][data-variant='destructive']:hover:not([data-disabled])) {
 		border-color: transparent;
 		background: var(--mantine-color-red-filled-hover);
 	}
 
-	.destructive:active:not(:disabled) {
+	:global([data-button-root][data-variant='destructive']:active:not([data-disabled])) {
 		border-color: transparent;
 		background: var(--mantine-color-red-9);
 	}
 
-	.full {
+	:global([data-button-root][data-variant][data-full-width]) {
 		width: 100%;
 	}
 </style>

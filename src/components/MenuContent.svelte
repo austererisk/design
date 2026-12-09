@@ -12,18 +12,16 @@
 	}
 
 	let { align = 'start', sideOffset = 6, class: className = '', children }: Props = $props();
-
-	const classes = $derived(['menu-content', className].filter(Boolean).join(' '));
 </script>
 
 <DropdownMenu.Portal>
-	<DropdownMenu.Content class={classes} {align} {sideOffset}>
+	<DropdownMenu.Content class={className || undefined} {align} {sideOffset}>
 		{@render children()}
 	</DropdownMenu.Content>
 </DropdownMenu.Portal>
 
 <style>
-	:global(.menu-content) {
+	:global([data-dropdown-menu-content]) {
 		z-index: var(--mantine-z-index-popover);
 		display: flex;
 		min-width: 200px;
@@ -37,7 +35,7 @@
 	}
 
 	@media (max-width: 47.99em) {
-		:global(.menu-item) {
+		:global([data-dropdown-menu-item]) {
 			min-height: var(--touch-target-min);
 		}
 	}

@@ -2,10 +2,10 @@
 	import { DropdownMenu } from 'bits-ui';
 </script>
 
-<DropdownMenu.Separator class="menu-separator" />
+<DropdownMenu.Separator />
 
 <style>
-	:global(.menu-separator) {
+	:global([data-dropdown-menu-separator]) {
 		margin: calc(var(--mantine-spacing-md) * 0.25) 0;
 		border-top: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
 	}

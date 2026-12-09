@@ -16,16 +16,10 @@
 	let { items, value, label, onValueChange }: Props = $props();
 </script>
 
-<div class="segmented-control">
-	<ToggleGroup.Root
-		type="single"
-		{value}
-		{onValueChange}
-		class="segmented"
-		aria-label={label}
-	>
+<div data-segmented-control>
+	<ToggleGroup.Root type="single" {value} {onValueChange} aria-label={label}>
 		{#each items as item (item.value)}
-			<ToggleGroup.Item value={item.value} class="segmented-item">
+			<ToggleGroup.Item value={item.value} data-segmented-item>
 				{item.label}
 			</ToggleGroup.Item>
 		{/each}
@@ -33,7 +27,7 @@
 </div>
 
 <style>
-	.segmented-control :global(.segmented) {
+	[data-segmented-control] :global([data-toggle-group-root]) {
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: minmax(0, 1fr);
@@ -43,7 +37,7 @@
 		background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-8));
 	}
 
-	.segmented-control :global(.segmented-item) {
+	[data-segmented-control] :global([data-segmented-item]) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -57,15 +51,15 @@
 		cursor: pointer;
 	}
 
-	.segmented-control :global(.segmented-item[data-state='on']) {
+	[data-segmented-control] :global([data-segmented-item][data-state='on']) {
 		background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-5));
 		color: light-dark(var(--mantine-color-text), var(--mantine-color-white));
 		box-shadow: var(--mantine-shadow-xs);
 	}
 
 	:global([data-mantine-color-scheme='dark'])
-		.segmented-control
-		:global(.segmented-item[data-state='on']) {
+		[data-segmented-control]
+		:global([data-segmented-item][data-state='on']) {
 		box-shadow: none;
 	}
 </style>
