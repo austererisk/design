@@ -1,0 +1,35 @@
+{
+  "name": "@austererisk/design",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Slim Svelte design primitives and Mantine-derived tokens for Austere Risk apps.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/austererisk/design.git"
+  },
+  "exports": {
+    "./base.css": "./src/base.css",
+    "./components/*.svelte": "./src/components/*.svelte",
+    "./components/*": "./src/components/*.svelte"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "peerDependencies": {
+    "bits-ui": ">=2",
+    "svelte": ">=5"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "bits-ui": "^2.24.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  }
+}

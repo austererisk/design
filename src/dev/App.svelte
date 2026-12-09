@@ -1,0 +1,148 @@
+<script lang="ts">
+	import { DropdownMenu } from 'bits-ui';
+	import Button from '../components/Button.svelte';
+	import Dialog from '../components/Dialog.svelte';
+	import DialogActions from '../components/DialogActions.svelte';
+	import DialogClose from '../components/DialogClose.svelte';
+	import Field from '../components/Field.svelte';
+	import MenuContent from '../components/MenuContent.svelte';
+	import MenuItem from '../components/MenuItem.svelte';
+	import MenuSeparator from '../components/MenuSeparator.svelte';
+	import SegmentedControl from '../components/SegmentedControl.svelte';
+
+	let scheme = $state<'light' | 'dark'>('light');
+	let dialogOpen = $state(false);
+	let name = $state('');
+
+	$effect(() => {
+		document.documentElement.dataset.mantineColorScheme = scheme;
+	});
+
+	const appearance = [
+		{ value: 'light', label: 'Light' },
+		{ value: 'dark', label: 'Dark' }
+	];
+</script>
+
+<main class="page">
+	<header class="header">
+		<div>
+			<p class="eyebrow">@austererisk/design</p>
+			<h1>Primitive playground</h1>
+		</div>
+		<SegmentedControl
+			items={appearance}
+			value={scheme}
+			label="Color scheme"
+			onValueChange={(value) => (scheme = value as 'light' | 'dark')}
+		/>
+	</header>
+
+	<section class="card">
+		<div class="row">
+			<Button variant="primary" onclick={() => (dialogOpen = true)}>Open dialog</Button>
+			<Button>Default button</Button>
+			<Button variant="destructive">Delete</Button>
+			<Button disabled>Disabled</Button>
+		</div>
+
+		<div class="row">
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger class="menu-trigger">Actions</DropdownMenu.Trigger>
+				<MenuContent align="start">
+					<MenuItem active onSelect={() => {}}>Current item</MenuItem>
+					<MenuItem onSelect={() => {}}>Another item</MenuItem>
+					<MenuSeparator />
+					<MenuItem destructive onSelect={() => {}}>Delete</MenuItem>
+				</MenuContent>
+			</DropdownMenu.Root>
+		</div>
+
+		<Field label="Name">
+			<input bind:value={name} placeholder="Ada Lovelace" />
+		</Field>
+	</section>
+</main>
+
+<Dialog
+	bind:open={dialogOpen}
+	title="Example dialog"
+	description="The package owns the shell; the app owns the form."
+>
+	<form
+		class="stack"
+		onsubmit={(event) => {
+			event.preventDefault();
+			dialogOpen = false;
+		}}
+	>
+		<Field label="Name">
+			<input bind:value={name} />
+		</Field>
+		<DialogActions>
+			<DialogClose>
+				{#snippet children({ props })}
+					<Button {...props}>Cancel</Button>
+				{/snippet}
+			</DialogClose>
+			<Button type="submit" variant="primary">Save</Button>
+		</DialogActions>
+	</form>
+</Dialog>
+
+<style>
+	.page {
+		display: grid;
+		gap: var(--mantine-spacing-lg);
+		max-width: 56rem;
+		margin: 0 auto;
+		padding: var(--mantine-spacing-xl);
+	}
+
+	.header,
+	.row {
+		display: flex;
+		align-items: center;
+		gap: var(--mantine-spacing-md);
+	}
+
+	.header {
+		justify-content: space-between;
+	}
+
+	.eyebrow {
+		color: var(--mantine-color-dimmed);
+		font-size: var(--mantine-font-size-xs);
+		font-weight: var(--mantine-font-weight-medium);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.card {
+		display: grid;
+		gap: var(--mantine-spacing-lg);
+		padding: var(--mantine-spacing-lg);
+		border: 1px solid var(--mantine-color-default-border);
+		border-radius: var(--mantine-radius-default);
+		background: var(--mantine-color-body);
+	}
+
+	.row {
+		flex-wrap: wrap;
+	}
+
+	:global(.menu-trigger) {
+		min-height: var(--control-height);
+		padding: 0 var(--mantine-spacing-sm);
+		border: 1px solid var(--mantine-color-default-border);
+		border-radius: var(--mantine-radius-default);
+		background: var(--mantine-color-default);
+		color: var(--mantine-color-default-color);
+	}
+
+	.stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--mantine-spacing-md);
+	}
+</style>
