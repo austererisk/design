@@ -1,6 +1,6 @@
 {
   "name": "@austererisk/design",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -23,12 +23,13 @@
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "peerDependencies": {
-    "bits-ui": ">=2",
     "svelte": ">=5"
+  },
+  "dependencies": {
+    "bits-ui": "^2.24.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "bits-ui": "^2.24.0",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.8",
     "typescript": "^6.0.3",

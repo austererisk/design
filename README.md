@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.3.0"
+    "@austererisk/design": "github:austererisk/design#v0.3.1"
   }
 }
 ```
