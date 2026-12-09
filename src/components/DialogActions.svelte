@@ -2,16 +2,17 @@
 	import type { Snippet } from 'svelte';
 
 	interface Props {
+		busy?: boolean;
 		class?: string;
 		children: Snippet;
 	}
 
-	let { class: className = '', children }: Props = $props();
+	let { busy = false, class: className = '', children }: Props = $props();
 
 	const classes = $derived(['dialog-actions', className].filter(Boolean).join(' '));
 </script>
 
-<div class={classes}>
+<div class={classes} aria-busy={busy || undefined}>
 	{@render children()}
 </div>
 

@@ -24,7 +24,7 @@
 
 <style>
 	:global(.menu-content) {
-		z-index: 90;
+		z-index: var(--mantine-z-index-popover);
 		display: flex;
 		min-width: 200px;
 		flex-direction: column;

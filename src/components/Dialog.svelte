@@ -48,7 +48,7 @@
 	:global(.dialog-overlay) {
 		position: fixed;
 		inset: 0;
-		z-index: 100;
+		z-index: var(--mantine-z-index-modal);
 		background: rgb(0 0 0 / 60%);
 	}
 
@@ -56,7 +56,7 @@
 		position: fixed;
 		top: 50%;
 		left: 50%;
-		z-index: 101;
+		z-index: calc(var(--mantine-z-index-modal) + 1);
 		display: flex;
 		width: min(460px, calc(100vw - var(--mantine-spacing-md) * 2));
 		max-height: min(680px, calc(100dvh - var(--mantine-spacing-md) * 2));

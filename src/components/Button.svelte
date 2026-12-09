@@ -84,7 +84,7 @@
 	.destructive {
 		border-color: transparent;
 		background: var(--mantine-color-red-filled);
-		color: var(--mantine-primary-color-contrast);
+		color: var(--mantine-color-red-contrast);
 	}
 
 	.destructive:hover:not(:disabled) {

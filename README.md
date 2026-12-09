@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.1.0"
+    "@austererisk/design": "github:austererisk/design#v0.1.1"
   }
 }
 ```
@@ -39,6 +39,23 @@ Set the color scheme on the root element:
 ```
 
 Switch to `dark` for dark mode.
+
+### Vite CSS target
+
+The package uses `light-dark()` and `color-mix()`. Set a modern CSS target in
+the app Vite config:
+
+```ts
+// vite.config.ts
+export default defineConfig({
+  build: {
+    cssTarget: ['chrome123', 'safari17.5', 'firefox120']
+  }
+});
+```
+
+Without this, Lightning CSS can rewrite `light-dark()` into invalid adjacent
+`var()` values, which breaks scheme-aware colors.
 
 ## Components
 

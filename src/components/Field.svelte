@@ -14,13 +14,15 @@
 	const classes = $derived(['field', className].filter(Boolean).join(' '));
 </script>
 
-<label class={classes}>
-	<span>{label}</span>
-	{@render children()}
+<div class={classes}>
+	<label class="field-label">
+		<span>{label}</span>
+		{@render children()}
+	</label>
 	{#if error}
 		<p id={errorId} class="field-error">{error}</p>
 	{/if}
-</label>
+</div>
 
 <style>
 	.field {
@@ -28,6 +30,12 @@
 		flex-direction: column;
 		gap: calc(var(--mantine-spacing-md) * 0.5);
 		font-size: var(--mantine-font-size-sm);
+	}
+
+	.field-label {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--mantine-spacing-md) * 0.5);
 		font-weight: var(--mantine-font-weight-medium);
 	}
 

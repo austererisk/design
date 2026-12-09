@@ -194,6 +194,7 @@
 	--mantine-color-red-text: var(--mantine-color-red-6);
 	--mantine-color-red-filled: var(--mantine-color-red-6);
 	--mantine-color-red-filled-hover: var(--mantine-color-red-7);
+	--mantine-color-red-contrast: var(--mantine-color-white);
 	--mantine-color-red-light: var(--mantine-color-red-1);
 	--mantine-color-red-light-hover: var(--mantine-color-red-2);
 	--mantine-color-red-light-color: var(--mantine-color-red-9);
@@ -246,6 +247,7 @@
 	--mantine-color-red-text: var(--mantine-color-red-4);
 	--mantine-color-red-filled: var(--mantine-color-red-8);
 	--mantine-color-red-filled-hover: var(--mantine-color-red-9);
+	--mantine-color-red-contrast: var(--mantine-color-white);
 	--mantine-color-red-light: rgba(101, 21, 21, 1);
 	--mantine-color-red-light-hover: rgba(141, 29, 29, 1);
 	--mantine-color-red-light-color: var(--mantine-color-red-0);
@@ -402,6 +404,7 @@ h6 {
 	margin: 0;
 	color: var(--mantine-color-red-text);
 	font-size: var(--mantine-font-size-sm);
+	font-weight: var(--mantine-font-weight-regular);
 }
 
 @media (prefers-reduced-motion: reduce) {
