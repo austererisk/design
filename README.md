@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.2.1"
+    "@austererisk/design": "github:austererisk/design#v0.3.0"
   }
 }
 ```
@@ -83,10 +83,9 @@ Available components:
   `escapeKeydownBehavior`, `interactOutsideBehavior`.
 - `DialogClose` — close button bridge for `Dialog`.
 - `DialogActions` — right-aligned action row.
-- `MenuContent`, `MenuItem`, `MenuSeparator` — Bits UI dropdown menu content.
+- `MenuRoot`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuSeparator` — Bits UI dropdown menu root, trigger, content, items, and separator.
 
-Dialogs keep app forms and actions in the app. Menus keep `DropdownMenu.Root`
-and `DropdownMenu.Trigger` in the app.
+Menus use `MenuRoot` and `MenuTrigger` for the Bits UI root and trigger.
 
 ## Styling hooks
 

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { DropdownMenu } from 'bits-ui';
 	import Button from '../components/Button.svelte';
 	import Dialog from '../components/Dialog.svelte';
 	import DialogActions from '../components/DialogActions.svelte';
@@ -7,7 +6,9 @@
 	import Field from '../components/Field.svelte';
 	import MenuContent from '../components/MenuContent.svelte';
 	import MenuItem from '../components/MenuItem.svelte';
+	import MenuRoot from '../components/MenuRoot.svelte';
 	import MenuSeparator from '../components/MenuSeparator.svelte';
+	import MenuTrigger from '../components/MenuTrigger.svelte';
 	import SegmentedControl from '../components/SegmentedControl.svelte';
 
 	let scheme = $state<'light' | 'dark'>('light');
@@ -47,15 +48,15 @@
 		</div>
 
 		<div class="row">
-			<DropdownMenu.Root>
-				<DropdownMenu.Trigger class="menu-trigger">Actions</DropdownMenu.Trigger>
+			<MenuRoot>
+				<MenuTrigger class="menu-trigger">Actions</MenuTrigger>
 				<MenuContent align="start">
 					<MenuItem active onSelect={() => {}}>Current item</MenuItem>
 					<MenuItem onSelect={() => {}}>Another item</MenuItem>
 					<MenuSeparator />
 					<MenuItem destructive onSelect={() => {}}>Delete</MenuItem>
 				</MenuContent>
-			</DropdownMenu.Root>
+			</MenuRoot>
 		</div>
 
 		<Field label="Name">

@@ -46,7 +46,7 @@ Examples:
 
 - Button: wrap `bits-ui` `Button`.
 - Dialog: wrap `bits-ui` `Dialog`.
-- Dropdown content and items: wrap `bits-ui` `DropdownMenu`.
+- Dropdown root, trigger, content, and items: wrap `bits-ui` `DropdownMenu`.
 - Segmented control: wrap `bits-ui` `ToggleGroup`.
 - Field and dialog action row: custom components because Bits UI has no
   matching primitive.
@@ -145,3 +145,7 @@ component's `<style>` block.
 - Use annotated tags such as `v0.2.0`.
 - Update consuming apps to a tag, not a branch.
 - Update the README install example with the current tag.
+
+## Plan
+
+There is no plan for this package. Make changes when they are needed, commit and push to github.
