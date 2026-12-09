@@ -48,8 +48,9 @@ Examples:
 - Dialog: wrap `bits-ui` `Dialog`.
 - Dropdown content and items: wrap `bits-ui` `DropdownMenu`.
 - Segmented control: wrap `bits-ui` `ToggleGroup`.
-- Field, icon button, and dialog action row: custom components because Bits UI
-  has no matching primitive.
+- Field and dialog action row: custom components because Bits UI has no
+  matching primitive.
+- Icon button: wrap `bits-ui` `Button`; only the icon geometry is custom.
 
 Do not reimplement keyboard handling, focus management, dismissal, or ARIA that
 Bits UI already provides.
@@ -59,12 +60,12 @@ Bits UI already provides.
 Style Bits UI parts through their stable `data-*` attributes, as described in
 <https://bits-ui.com/docs/styling#data-attributes>.
 
-- Use part attributes such as `[data-button-root]`, `[data-dialog-content]`,
-  `[data-dialog-overlay]`, `[data-dropdown-menu-content]`,
-  `[data-dropdown-menu-item]`, and `[data-dropdown-menu-separator]` where Bits UI
-  provides them.
+- Use part attributes such as `[data-button-root]` where Bits UI provides them.
 - Use Bits UI state attributes such as `[data-state]`, `[data-disabled]`,
   `[data-highlighted]`, `[data-orientation]`, and `[data-active]`.
+- Some part attributes are shared by every Bits instance, such as
+  `[data-dialog-content]` and `[data-dropdown-menu-item]`. Add a package marker
+  in the wrapper and scope the style to that marker instead.
 - Do not style internal Bits UI classes. They are not public API.
 - Do not add a class only to act as a styling hook.
 
@@ -72,7 +73,10 @@ Some Bits UI parts do not have a unique part attribute. Add one in our wrapper,
 using the same naming pattern:
 
 - `data-field`, `data-field-label`, `data-field-error`
+- `data-design-dialog-overlay`, `data-design-dialog-content`,
+  `data-design-dialog-title`, `data-design-dialog-description`
 - `data-dialog-actions`
+- `data-design-menu-content`, `data-design-menu-item`, `data-design-menu-separator`
 - `data-segmented-control`, `data-segmented-item`
 - `data-icon-button`
 - `data-menu-item-icon`

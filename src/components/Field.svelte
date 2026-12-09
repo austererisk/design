@@ -22,7 +22,7 @@
 		{@render children()}
 	</label>
 	{#if error}
-		<p id={errorId} data-field-error>{error}</p>
+		<p id={errorId} data-field-error role="alert">{error}</p>
 	{/if}
 </div>
 
@@ -83,6 +83,9 @@
 		outline: none;
 	}
 
+	[data-field][data-invalid] :global(input),
+	[data-field][data-invalid] :global(textarea),
+	[data-field][data-invalid] :global(select),
 	[data-field] :global(input[aria-invalid='true']),
 	[data-field] :global(textarea[aria-invalid='true']),
 	[data-field] :global(select[aria-invalid='true']) {

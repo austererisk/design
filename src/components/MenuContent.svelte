@@ -15,13 +15,18 @@
 </script>
 
 <DropdownMenu.Portal>
-	<DropdownMenu.Content class={className || undefined} {align} {sideOffset}>
+	<DropdownMenu.Content
+		data-design-menu-content=""
+		class={className || undefined}
+		{align}
+		{sideOffset}
+	>
 		{@render children()}
 	</DropdownMenu.Content>
 </DropdownMenu.Portal>
 
 <style>
-	:global([data-dropdown-menu-content]) {
+	:global([data-design-menu-content]) {
 		z-index: var(--mantine-z-index-popover);
 		display: flex;
 		min-width: 200px;
@@ -35,7 +40,7 @@
 	}
 
 	@media (max-width: 47.99em) {
-		:global([data-dropdown-menu-item]) {
+		:global([data-design-menu-item]) {
 			min-height: var(--touch-target-min);
 		}
 	}

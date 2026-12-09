@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.2.0"
+    "@austererisk/design": "github:austererisk/design#v0.2.1"
   }
 }
 ```
@@ -98,15 +98,15 @@ Components wrap Bits UI primitives where one exists. Styling uses stable
   background: var(--mantine-primary-color-filled);
 }
 
-[data-dialog-content] {
+[data-design-dialog-content] {
   background: var(--mantine-color-body);
 }
 
-[data-dropdown-menu-item][data-highlighted] {
+[data-design-menu-item][data-highlighted] {
   background: var(--mantine-color-gray-1);
 }
 
-[data-dropdown-menu-item][data-destructive] {
+[data-design-menu-item][data-destructive] {
   color: var(--mantine-color-red-text);
 }
 ```
@@ -115,6 +115,10 @@ Custom components expose data attributes in the same style:
 
 - `Field` — `data-field`, `data-field-label`, `data-field-error`, `data-invalid`
 - `DialogActions` — `data-dialog-actions`
+- `Dialog` — `data-design-dialog-overlay`, `data-design-dialog-content`,
+  `data-design-dialog-title`, `data-design-dialog-description`
+- `MenuContent` / `MenuItem` / `MenuSeparator` — `data-design-menu-content`,
+  `data-design-menu-item`, `data-design-menu-separator`
 - `IconButton` — `data-icon-button`
 - `SegmentedControl` — `data-segmented-control`, `data-segmented-item`
 - `Button` — `data-variant`, `data-full-width`

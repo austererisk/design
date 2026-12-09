@@ -11,6 +11,7 @@
 
 	let {
 		label,
+		type = 'button',
 		disabled = false,
 		class: className = '',
 		children,
@@ -20,7 +21,7 @@
 
 <ButtonPrimitive.Root
 	{...rest}
-	type="button"
+	{type}
 	{disabled}
 	class={className || undefined}
 	aria-label={label}

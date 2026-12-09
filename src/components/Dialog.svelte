@@ -27,15 +27,16 @@
 
 <Dialog.Root bind:open>
 	<Dialog.Portal>
-		<Dialog.Overlay />
+		<Dialog.Overlay data-design-dialog-overlay="" />
 		<Dialog.Content
+			data-design-dialog-content=""
 			class={className || undefined}
 			{escapeKeydownBehavior}
 			{interactOutsideBehavior}
 		>
-			<Dialog.Title>{title}</Dialog.Title>
+			<Dialog.Title data-design-dialog-title="">{title}</Dialog.Title>
 			{#if description}
-				<Dialog.Description>{description}</Dialog.Description>
+				<Dialog.Description data-design-dialog-description="">{description}</Dialog.Description>
 			{/if}
 			{@render children()}
 		</Dialog.Content>
@@ -43,14 +44,14 @@
 </Dialog.Root>
 
 <style>
-	:global([data-dialog-overlay]) {
+	:global([data-design-dialog-overlay]) {
 		position: fixed;
 		inset: 0;
 		z-index: var(--mantine-z-index-modal);
 		background: rgb(0 0 0 / 60%);
 	}
 
-	:global([data-dialog-content]) {
+	:global([data-design-dialog-content]) {
 		position: fixed;
 		top: 50%;
 		left: 50%;
@@ -69,17 +70,17 @@
 		transform: translate(-50%, -50%);
 	}
 
-	:global([data-dialog-content]:focus-visible) {
+	:global([data-design-dialog-content]:focus-visible) {
 		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
 		outline-offset: var(--focus-ring-offset);
 	}
 
-	:global([data-dialog-title]) {
+	:global([data-design-dialog-title]) {
 		font-size: var(--mantine-font-size-lg);
 		font-weight: var(--mantine-font-weight-medium);
 	}
 
-	:global([data-dialog-description]) {
+	:global([data-design-dialog-description]) {
 		color: var(--mantine-color-dimmed);
 		font-size: var(--mantine-font-size-sm);
 	}
