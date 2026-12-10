@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.3.1"
+    "@austererisk/design": "github:austererisk/design#v0.4.0"
   }
 }
 ```
@@ -79,6 +79,14 @@ Available components:
   `onValueChange`.
 - `Field` — label wrapper with Mantine input styles, optional `error` and
   `errorId`.
+- `Input` — Bits UI text input with Mantine input styles and a bindable
+  `value`.
+- `Textarea` — Bits UI textarea with Mantine input styles and a bindable
+  `value`.
+- `Checkbox` — Bits UI checkbox with optional `label`, a bindable `checked`
+  state, and Mantine styles.
+- `Select` — Bits UI single select with `items`, a bindable `value`, optional
+  `label` and `placeholder`, `disabled`, `name`, and `onValueChange`.
 - `Dialog` — Bits UI dialog shell with `open`, `title`, `description`,
   `escapeKeydownBehavior`, `interactOutsideBehavior`.
 - `DialogClose` — close button bridge for `Dialog`.
@@ -120,6 +128,14 @@ Custom components expose data attributes in the same style:
   `data-design-menu-item`, `data-design-menu-separator`
 - `IconButton` — `data-icon-button`
 - `SegmentedControl` — `data-segmented-control`, `data-segmented-item`
+- `Input` — `data-input-root`
+- `Textarea` — `data-textarea-root`
+- `Checkbox` — `data-checkbox-field`, `data-checkbox-label`,
+  `data-checkbox-root`
+- `Select` — `data-design-select`, `data-design-select-label`,
+  `data-design-select-trigger`, `data-design-select-chevron`,
+  `data-design-select-content`, `data-design-select-viewport`,
+  `data-design-select-item`
 - `Button` — `data-variant`, `data-full-width`
 
 Do not rely on component class names. They are not styling API.

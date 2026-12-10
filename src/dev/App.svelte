@@ -1,19 +1,32 @@
 <script lang="ts">
 	import Button from '../components/Button.svelte';
+	import Checkbox from '../components/Checkbox.svelte';
 	import Dialog from '../components/Dialog.svelte';
 	import DialogActions from '../components/DialogActions.svelte';
 	import DialogClose from '../components/DialogClose.svelte';
 	import Field from '../components/Field.svelte';
+	import Input from '../components/Input.svelte';
 	import MenuContent from '../components/MenuContent.svelte';
 	import MenuItem from '../components/MenuItem.svelte';
 	import MenuRoot from '../components/MenuRoot.svelte';
 	import MenuSeparator from '../components/MenuSeparator.svelte';
 	import MenuTrigger from '../components/MenuTrigger.svelte';
 	import SegmentedControl from '../components/SegmentedControl.svelte';
+	import Select from '../components/Select.svelte';
+	import Textarea from '../components/Textarea.svelte';
 
 	let scheme = $state<'light' | 'dark'>('light');
 	let dialogOpen = $state(false);
 	let name = $state('');
+	let notes = $state('');
+	let enabled = $state(false);
+	let access = $state('edit');
+
+	const accessItems = [
+		{ value: 'read', label: 'Read' },
+		{ value: 'edit', label: 'Edit' },
+		{ value: 'admin', label: 'Admin' }
+	];
 
 	$effect(() => {
 		document.documentElement.dataset.mantineColorScheme = scheme;
@@ -60,8 +73,16 @@
 		</div>
 
 		<Field label="Name">
-			<input bind:value={name} placeholder="Ada Lovelace" />
+			<Input bind:value={name} placeholder="Ada Lovelace" />
 		</Field>
+
+		<Field label="Notes">
+			<Textarea bind:value={notes} rows={3} placeholder="Write a note" />
+		</Field>
+
+		<Checkbox bind:checked={enabled} label="Enable notifications" />
+
+		<Select items={accessItems} bind:value={access} label="Access" />
 	</section>
 </main>
 
@@ -78,7 +99,7 @@
 		}}
 	>
 		<Field label="Name">
-			<input bind:value={name} />
+			<Input bind:value={name} />
 		</Field>
 		<DialogActions>
 			<DialogClose>

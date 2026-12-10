@@ -13,6 +13,40 @@ The package is app-agnostic. It owns generic styles and interaction shells. It
 does not own app routes, data, forms, validation, copy, or layout. Those stay in
 the consuming app.
 
+## SPA and SSG
+
+Every component must work in both a single-page app (SPA) and a statically
+generated (SSG) app. Treat server rendering as the default during development.
+
+- Do not read `window`, `document`, `localStorage`, `matchMedia`, or other
+  browser globals during component setup. Read them in `onMount` or `$effect`
+  only, so prerender does not crash.
+- Do not rely on client-only state for the first render. The server and the
+  first client render must match.
+- Keep imports safe to evaluate on the server. Do not run browser code at module
+  scope.
+- A component that portals its content does not appear in the static HTML. It
+  renders after hydration. That is acceptable for overlays that are closed on
+  first render.
+- Test each component in both modes when its behavior depends on the
+  environment.
+
+### Client-only components
+
+These components render part of their output in a portal, so that part is not
+statically generated. The trigger and closed state still render in the static
+HTML. Open state appears only after hydration.
+
+- `Dialog` — overlay and content are portaled.
+- `MenuContent` — menu content is portaled. The other menu parts
+  (`MenuRoot`, `MenuTrigger`, `MenuItem`, `MenuSeparator`) render normally.
+- `Select` — the options content is portaled. The trigger and closed state
+  render normally.
+
+Document any new component with this limitation in this list. Do not add a
+component that cannot run during prerender without a clear reason and a note
+here.
+
 ## Source of truth
 
 - Use Mantine as the visual reference.
@@ -80,6 +114,12 @@ using the same naming pattern:
 - `data-segmented-control`, `data-segmented-item`
 - `data-icon-button`
 - `data-menu-item-icon`
+- `data-input-root`, `data-textarea-root`
+- `data-checkbox-field`, `data-checkbox-label`, `data-checkbox-root`
+- `data-design-select`, `data-design-select-label`,
+  `data-design-select-trigger`, `data-design-select-chevron`,
+  `data-design-select-content`, `data-design-select-viewport`,
+  `data-design-select-item`
 
 Use attributes for variants and custom state too:
 
@@ -132,12 +172,14 @@ component's `<style>` block.
    in the wrapper.
 4. Use existing Mantine-derived tokens. Add a custom token only for a real gap.
 5. Style with `:global([data-*])` selectors scoped to package-owned attributes.
-6. Add the component to the playground in `src/dev/App.svelte`.
-7. Run `bun run check` and `bun run build`.
-8. Smoke test light and dark in the playground.
-9. Test in a consuming app before releasing.
-10. Update the README component list and bump the package version.
-11. Commit, push, tag, and update consuming apps to the new tag.
+6. Confirm the component renders during prerender. If it needs a portal or a
+   browser API, document it in the client-only list.
+7. Add the component to the playground in `src/dev/App.svelte`.
+8. Run `bun run check` and `bun run build`.
+9. Smoke test light and dark in the playground.
+10. Test in a consuming app before releasing.
+11. Update the README component list and bump the package version.
+12. Commit, push, tag, and update consuming apps to the new tag.
 
 ## Releases
 
