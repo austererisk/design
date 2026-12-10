@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Select as SelectPrimitive } from 'bits-ui';
+	import { Label as LabelPrimitive, Select as SelectPrimitive } from 'bits-ui';
 
 	interface Item {
 		value: string;
@@ -44,7 +44,9 @@
 >
 	<div data-design-select class={className || undefined}>
 		{#if label}
-			<label data-design-select-label for={id}>{label}</label>
+			<LabelPrimitive.Root data-design-select-label="" for={id}>
+				{label}
+			</LabelPrimitive.Root>
 		{/if}
 		<SelectPrimitive.Trigger id={id} data-design-select-trigger="">
 			<SelectPrimitive.Value {placeholder} />
@@ -89,7 +91,7 @@
 		font-size: var(--mantine-font-size-sm);
 	}
 
-	[data-design-select-label] {
+	:global([data-design-select-label]) {
 		font-weight: var(--mantine-font-weight-medium);
 	}
 
