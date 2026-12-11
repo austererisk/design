@@ -13,6 +13,7 @@
 	import MenuTrigger from '../components/MenuTrigger.svelte';
 	import SegmentedControl from '../components/SegmentedControl.svelte';
 	import Select from '../components/Select.svelte';
+	import Tabs from '../components/Tabs.svelte';
 	import Textarea from '../components/Textarea.svelte';
 
 	let scheme = $state<'light' | 'dark'>('light');
@@ -21,11 +22,17 @@
 	let notes = $state('');
 	let enabled = $state(false);
 	let access = $state('edit');
+	let tab = $state('profile');
 
 	const accessItems = [
 		{ value: 'read', label: 'Read' },
 		{ value: 'edit', label: 'Edit' },
 		{ value: 'admin', label: 'Admin' }
+	];
+
+	const tabItems = [
+		{ value: 'profile', label: 'Profile' },
+		{ value: 'settings', label: 'Settings' }
 	];
 
 	$effect(() => {
@@ -83,6 +90,16 @@
 		<Checkbox bind:checked={enabled} label="Enable notifications" />
 
 		<Select items={accessItems} bind:value={access} label="Access" />
+
+		<Tabs items={tabItems} value={tab} label="Example tabs" onValueChange={(value) => (tab = value)}>
+			{#snippet content(item)}
+				<p>
+					{item.value === 'profile'
+						? 'The app owns the content for each tab.'
+						: 'Tabs only provide the shared shell and styles.'}
+				</p>
+			{/snippet}
+		</Tabs>
 	</section>
 </main>
 

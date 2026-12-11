@@ -112,6 +112,8 @@ using the same naming pattern:
 - `data-dialog-actions`
 - `data-design-menu-content`, `data-design-menu-item`, `data-design-menu-separator`
 - `data-segmented-control`, `data-segmented-item`
+- `data-design-tabs`, `data-design-tabs-list`, `data-design-tabs-trigger`,
+  `data-design-tabs-content`
 - `data-icon-button`
 - `data-menu-item-icon`
 - `data-input-root`, `data-textarea-root`

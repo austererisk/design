@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.4.1"
+    "@austererisk/design": "github:austererisk/design#v0.5.0"
   }
 }
 ```
@@ -77,6 +77,8 @@ Available components:
 - `IconButton` — `label`, square icon button, 28px desktop and 44px mobile.
 - `SegmentedControl` — Bits UI `ToggleGroup` with `items`, `value`, `label`,
   `onValueChange`.
+- `Tabs` — Bits UI `Tabs` with `items`, `value`, `label`, `onValueChange`, and
+  a `content` snippet that receives each item.
 - `Field` — label wrapper with Mantine input styles, optional `error` and
   `errorId`.
 - `Input` — Bits UI text input with Mantine input styles and a bindable
@@ -128,6 +130,8 @@ Custom components expose data attributes in the same style:
   `data-design-menu-item`, `data-design-menu-separator`
 - `IconButton` — `data-icon-button`
 - `SegmentedControl` — `data-segmented-control`, `data-segmented-item`
+- `Tabs` — `data-design-tabs`, `data-design-tabs-list`,
+  `data-design-tabs-trigger`, `data-design-tabs-content`
 - `Input` — `data-input-root`
 - `Textarea` — `data-textarea-root`
 - `Checkbox` — `data-checkbox-field`, `data-checkbox-label`,
