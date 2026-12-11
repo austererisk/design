@@ -38,30 +38,40 @@
 
 <style>
 	[data-design-tabs] :global([data-design-tabs-list]) {
-		display: flex;
-		gap: var(--mantine-spacing-md);
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+		gap: 0;
 		margin-bottom: var(--mantine-spacing-md);
-		border-bottom: 1px solid var(--mantine-color-default-border);
+		padding: calc(var(--mantine-spacing-md) * 0.25);
+		border-radius: var(--mantine-radius-md);
+		background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-8));
 	}
 
 	[data-design-tabs] :global([data-design-tabs-trigger]) {
-		margin-bottom: -1px;
-		padding: var(--mantine-spacing-sm) 1px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 3px 10px;
 		border: 0;
-		border-bottom: 2px solid transparent;
+		border-radius: var(--mantine-radius-sm);
 		background: transparent;
-		color: var(--mantine-color-dimmed);
+		color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1));
 		font-size: var(--mantine-font-size-sm);
 		font-weight: var(--mantine-font-weight-medium);
-	}
-
-	[data-design-tabs] :global([data-design-tabs-trigger]:hover) {
-		color: var(--mantine-color-text);
+		cursor: pointer;
 	}
 
 	[data-design-tabs] :global([data-design-tabs-trigger][data-state='active']) {
-		color: var(--mantine-primary-color-filled);
-		border-bottom-color: var(--mantine-primary-color-filled);
+		background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-5));
+		color: light-dark(var(--mantine-color-text), var(--mantine-color-white));
+		box-shadow: var(--mantine-shadow-xs);
+	}
+
+	:global([data-mantine-color-scheme='dark'])
+		[data-design-tabs]
+		:global([data-design-tabs-trigger][data-state='active']) {
+		box-shadow: none;
 	}
 
 	[data-design-tabs] :global([data-design-tabs-trigger]:focus-visible) {
