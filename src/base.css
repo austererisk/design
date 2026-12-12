@@ -159,6 +159,12 @@
 	--scrollbar-size: var(--mantine-spacing-xs);
 	--icon-stroke-width: 1.5;
 
+	/* Shared motion. Apps may override these. */
+	--duration-fast: 120ms;
+	--duration-base: 180ms;
+	--duration-slow: 240ms;
+	--ease-standard: cubic-bezier(0.215, 0.61, 0.355, 1);
+
 	/* Light scheme. Apps set data-mantine-color-scheme on the root element. */
 	--mantine-color-scheme: light;
 	--mantine-primary-color-contrast: var(--mantine-color-white);

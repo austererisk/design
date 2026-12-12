@@ -38,6 +38,7 @@ statically generated. The trigger and closed state still render in the static
 HTML. Open state appears only after hydration.
 
 - `Dialog` — overlay and content are portaled.
+- `Sheet` — overlay and content are portaled.
 - `MenuContent` — menu content is portaled. The other menu parts
   (`MenuRoot`, `MenuTrigger`, `MenuItem`, `MenuSeparator`) render normally.
 - `Select` — the options content is portaled. The trigger and closed state

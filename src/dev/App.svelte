@@ -13,11 +13,14 @@
 	import MenuTrigger from '../components/MenuTrigger.svelte';
 	import SegmentedControl from '../components/SegmentedControl.svelte';
 	import Select from '../components/Select.svelte';
+	import Sheet from '../components/Sheet.svelte';
+	import Table from '../components/Table.svelte';
 	import Tabs from '../components/Tabs.svelte';
 	import Textarea from '../components/Textarea.svelte';
 
 	let scheme = $state<'light' | 'dark'>('light');
 	let dialogOpen = $state(false);
+	let sheetOpen = $state(false);
 	let name = $state('');
 	let notes = $state('');
 	let enabled = $state(false);
@@ -62,6 +65,7 @@
 	<section class="card">
 		<div class="row">
 			<Button variant="primary" onclick={() => (dialogOpen = true)}>Open dialog</Button>
+			<Button onclick={() => (sheetOpen = true)}>Open sheet</Button>
 			<Button>Default button</Button>
 			<Button variant="destructive">Delete</Button>
 			<Button disabled>Disabled</Button>
@@ -100,8 +104,49 @@
 				</p>
 			{/snippet}
 		</Tabs>
+
+		<Table label="Example records">
+			<thead>
+				<tr>
+					<th scope="col" data-name-column>Name</th>
+					<th scope="col">Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr data-selected>
+					<td data-name-column>Bridge inspection</td>
+					<td>Open</td>
+				</tr>
+				<tr>
+					<td data-name-column>Culvert survey</td>
+					<td>Closed</td>
+				</tr>
+			</tbody>
+		</Table>
 	</section>
 </main>
+
+<Sheet
+	bind:open={sheetOpen}
+	title="Example sheet"
+	description="The package owns the side sheet; the app owns the content."
+>
+	<form
+		class="stack"
+		onsubmit={(event) => {
+			event.preventDefault();
+			sheetOpen = false;
+		}}
+	>
+		<Field label="Name">
+			<Input bind:value={name} />
+		</Field>
+		<DialogActions>
+			<Button onclick={() => (sheetOpen = false)}>Cancel</Button>
+			<Button type="submit" variant="primary">Save</Button>
+		</DialogActions>
+	</form>
+</Sheet>
 
 <Dialog
 	bind:open={dialogOpen}
