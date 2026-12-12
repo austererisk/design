@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.5.1"
+    "@austererisk/design": "github:austererisk/design#v0.7.0"
   }
 }
 ```
@@ -63,10 +63,11 @@ Without this, Lightning CSS can rewrite `light-dark()` into invalid adjacent
 <script lang="ts">
   import Button from '@austererisk/design/components/Button';
   import Field from '@austererisk/design/components/Field';
+  import Input from '@austererisk/design/components/Input';
 </script>
 
 <Field label="Name">
-  <input />
+  <Input />
 </Field>
 <Button variant="primary">Save</Button>
 ```
@@ -79,16 +80,18 @@ Available components:
   `onValueChange`.
 - `Tabs` — Bits UI `Tabs` with `items`, `value`, `label`, `onValueChange`, and
   a `content` snippet that receives each item.
-- `Field` — label wrapper with Mantine input styles, optional `error` and
-  `errorId`.
-- `Input` — Bits UI text input with Mantine input styles and a bindable
-  `value`.
-- `Textarea` — Bits UI textarea with Mantine input styles and a bindable
-  `value`.
+- `Field` — label, layout, and error wrapper. It does not style descendant
+  controls; use the control components and connect errors with `aria-invalid`
+  and `aria-describedby`.
+- `Input` — Bits UI text input with its own Mantine control styles and a
+  bindable `value`.
+- `Textarea` — Bits UI textarea with its own Mantine control styles and a
+  bindable `value`.
 - `Checkbox` — Bits UI checkbox with optional `label`, a bindable `checked`
   state, and Mantine styles.
 - `Select` — Bits UI single select with `items`, a bindable `value`, optional
-  `label` and `placeholder`, `disabled`, `name`, and `onValueChange`.
+  `label` and `placeholder`, `disabled`, `invalid`, `name`, and
+  `onValueChange`.
 - `Dialog` — Bits UI dialog shell with `open`, `title`, `description`,
   `escapeKeydownBehavior`, `interactOutsideBehavior`.
 - `DialogClose` — close button bridge for `Dialog`.

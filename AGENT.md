@@ -147,6 +147,9 @@ unrelated Bits UI instances.
 - Do not add app names, routes, copy, business logic, or app-specific classes.
 - Let the app own forms, submit handling, validation, errors, and navigation.
 - Let the component own generic structure, states, spacing, color, and focus.
+- Each control component owns its own border, height, padding, font, focus,
+  invalid, and disabled styles. `Field` owns label, layout, and error only; it
+  must not style descendant controls.
 - Preserve Bits UI props and behavior where the wrapper passes them through.
 - Prefer native semantic elements inside custom components.
 - Keep accessibility intact. Preserve labels, descriptions, disabled state, and

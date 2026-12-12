@@ -13,6 +13,7 @@
 		label?: string;
 		placeholder?: string;
 		disabled?: boolean;
+		invalid?: boolean;
 		name?: string;
 		id?: string;
 		class?: string;
@@ -27,6 +28,7 @@
 		label,
 		placeholder = 'Select…',
 		disabled = false,
+		invalid = false,
 		name,
 		id = uid,
 		class: className = '',
@@ -48,7 +50,11 @@
 				{label}
 			</LabelPrimitive.Root>
 		{/if}
-		<SelectPrimitive.Trigger id={id} data-design-select-trigger="">
+		<SelectPrimitive.Trigger
+			id={id}
+			data-design-select-trigger=""
+			aria-invalid={invalid ? 'true' : undefined}
+		>
 			<SelectPrimitive.Value {placeholder} />
 			<svg
 				data-design-select-chevron
@@ -118,6 +124,10 @@
 		border-color: var(--mantine-primary-color-filled);
 		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
 		outline-offset: var(--focus-ring-offset);
+	}
+
+	:global([data-design-select-trigger][aria-invalid='true']) {
+		border-color: var(--mantine-color-red-text);
 	}
 
 	:global([data-design-select-trigger][data-disabled]) {
