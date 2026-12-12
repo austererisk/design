@@ -1,17 +1,16 @@
 # AGENT.md
 
 Rules for `@austererisk/design`. Read this before adding or changing a
-component, token, or base style.
+component, token, or base style. High-level UI principles live in `UI-PRINCIPLES.md`;
+this file covers package-specific rules.
 
 ## Purpose
 
 This package is the shared design layer for Austere Risk Svelte apps. It is
-public, but it is built for our apps first. Keep it small. Do not turn it into a
-general-purpose component library.
+public, but it is built for our apps first.
 
-The package is app-agnostic. It owns generic styles and interaction shells. It
-does not own app routes, data, forms, validation, copy, or layout. Those stay in
-the consuming app.
+System scope, component principles, and accessibility rules live in
+`UI-PRINCIPLES.md`. This file covers how the package implements them.
 
 ## SPA and SSG
 
@@ -58,11 +57,8 @@ here.
 
 ## Tokens
 
-- Reuse Mantine token names and values when a suitable token exists.
-- Add a custom token only when Mantine has no suitable value, for example
-  control height, icon size, focus ring, or touch target.
+- Use Mantine token names and values when they fit.
 - Keep custom tokens in `src/base.css` at the root.
-- Do not add a token for a single one-off value. Use an existing token first.
 - Prefer `light-dark()` for colors that differ by scheme. Consuming apps must set
   a modern Vite `build.cssTarget`; see the README.
 - Keep palette tokens, semantic tokens, spacing, radius, type, shadows, and
@@ -87,9 +83,6 @@ Examples:
   matching primitive.
 - Icon button: wrap `bits-ui` `Button`; only the icon geometry is custom.
 
-Do not reimplement keyboard handling, focus management, dismissal, or ARIA that
-Bits UI already provides.
-
 ## Styling hooks
 
 Style Bits UI parts through their stable `data-*` attributes, as described in
@@ -102,7 +95,6 @@ Style Bits UI parts through their stable `data-*` attributes, as described in
   `[data-dialog-content]` and `[data-dropdown-menu-item]`. Add a package marker
   in the wrapper and scope the style to that marker instead.
 - Do not style internal Bits UI classes. They are not public API.
-- Do not add a class only to act as a styling hook.
 
 Some Bits UI parts do not have a unique part attribute. Add one in our wrapper,
 using the same naming pattern:
@@ -141,19 +133,9 @@ unrelated Bits UI instances.
 
 ## Component API
 
-- Keep props and variants small.
-- Add a prop or variant only when a consuming app needs it. Prefer adding it for
-  a second app, not a hypothetical future use.
-- Do not add app names, routes, copy, business logic, or app-specific classes.
-- Let the app own forms, submit handling, validation, errors, and navigation.
-- Let the component own generic structure, states, spacing, color, and focus.
-- Each control component owns its own border, height, padding, font, focus,
-  invalid, and disabled styles. `Field` owns label, layout, and error only; it
-  must not style descendant controls.
+Follow the component principles in `UI-PRINCIPLES.md`.
+
 - Preserve Bits UI props and behavior where the wrapper passes them through.
-- Prefer native semantic elements inside custom components.
-- Keep accessibility intact. Preserve labels, descriptions, disabled state, and
-  keyboard behavior.
 
 ## Base styles
 
