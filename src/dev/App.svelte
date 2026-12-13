@@ -11,6 +11,7 @@
 	import MenuRoot from '../components/MenuRoot.svelte';
 	import MenuSeparator from '../components/MenuSeparator.svelte';
 	import MenuTrigger from '../components/MenuTrigger.svelte';
+	import PinInput from '../components/PinInput.svelte';
 	import SegmentedControl from '../components/SegmentedControl.svelte';
 	import Select from '../components/Select.svelte';
 	import Sheet from '../components/Sheet.svelte';
@@ -23,6 +24,7 @@
 	let sheetOpen = $state(false);
 	let name = $state('');
 	let notes = $state('');
+	let pin = $state('');
 	let enabled = $state(false);
 	let access = $state('edit');
 	let tab = $state('profile');
@@ -89,6 +91,10 @@
 
 		<Field label="Notes">
 			<Textarea bind:value={notes} rows={3} placeholder="Write a note" />
+		</Field>
+
+		<Field label="PIN">
+			<PinInput bind:value={pin} maxlength={4} />
 		</Field>
 
 		<Checkbox bind:checked={enabled} label="Enable notifications" />

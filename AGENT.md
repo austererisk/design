@@ -110,6 +110,7 @@ using the same naming pattern:
 - `data-icon-button`
 - `data-menu-item-icon`
 - `data-input-root`, `data-textarea-root`
+- `data-pin-input-field`, `data-pin-input-cells`, `data-pin-input-caret`
 - `data-checkbox-field`, `data-checkbox-label`, `data-checkbox-root`
 - `data-design-select`, `data-design-select-label`,
   `data-design-select-trigger`, `data-design-select-chevron`,

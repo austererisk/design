@@ -13,7 +13,7 @@ Import the GitHub repository in an app `package.json`:
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.7.0"
+    "@austererisk/design": "github:austererisk/design#v0.8.0"
   }
 }
 ```
@@ -85,6 +85,8 @@ Available components:
   and `aria-describedby`.
 - `Input` — Bits UI text input with its own Mantine control styles and a
   bindable `value`.
+- `PinInput` — Bits UI PIN input with a bindable `value`, `maxlength`, numeric
+  pattern by default, `invalid` and `disabled` states, and Mantine cell styles.
 - `Textarea` — Bits UI textarea with its own Mantine control styles and a
   bindable `value`.
 - `Checkbox` — Bits UI checkbox with optional `label`, a bindable `checked`
@@ -136,6 +138,8 @@ Custom components expose data attributes in the same style:
 - `Tabs` — `data-design-tabs`, `data-design-tabs-list`,
   `data-design-tabs-trigger`, `data-design-tabs-content`
 - `Input` — `data-input-root`
+- `PinInput` — `data-pin-input-field`, `data-pin-input-cells`,
+  `data-pin-input-caret`; Bits UI `data-pin-input-cell` scoped by the field
 - `Textarea` — `data-textarea-root`
 - `Checkbox` — `data-checkbox-field`, `data-checkbox-label`,
   `data-checkbox-root`
