@@ -7,8 +7,8 @@ Package-specific rules for `@austererisk/design` live in `AGENT.md`.
 
 - Keep the design system small and focused. Do not turn it into a
   general-purpose component library.
-- Vanilla Framework owns generic styles. The design system owns only shared interaction shells that native HTML cannot provide.
-- Applications own routes, data, forms, validation, copy, layout, and the Vanilla Framework Sass modules they import.
+- The design system owns generic styles and interaction shells.
+- Applications own routes, data, forms, validation, copy, and layout.
 - Add a component, prop, or variant for a real repeated need. Prefer the second
   real use over a hypothetical future use.
 - Do not put application names, routes, copy, business logic, or app-specific
@@ -18,9 +18,11 @@ Package-specific rules for `@austererisk/design` live in `AGENT.md`.
 
 - Keep props and variants small.
 - Let the application own forms, submission, validation, errors, and navigation.
-- Let Vanilla Framework own structure, states, spacing, color, and focus.
-- Use native HTML controls with Vanilla Framework classes. Do not wrap controls
-  only to style them.
+- Let the component own structure, states, spacing, color, and focus.
+- A control owns its border, height, padding, font, focus, invalid, and disabled
+  styles.
+- A field wrapper owns its label, layout, and error. It does not style descendant
+  controls.
 - Preserve the underlying primitive's props and behavior.
 - Prefer native semantic elements.
 - Do not reimplement keyboard handling, focus management, dismissal, or ARIA
@@ -33,15 +35,24 @@ Package-specific rules for `@austererisk/design` live in `AGENT.md`.
 - Announce status and loading changes when the visual change alone is not
   enough.
 
-## Styling
+## Tokens
 
-- Use Vanilla Framework defaults and classes. Do not recreate its tokens or
-  hand-roll styles that it already provides.
-- Import only the Vanilla Framework Sass modules each app uses.
-- Use Vanilla utility classes for small adjustments.
-- Keep app CSS for layout or behavior that Vanilla Framework does not provide.
-- Do not override Vanilla Framework internal styles.
-- Do not ship shared CSS from `@austererisk/design`.
+- Reuse an existing token before adding one.
+- Add a custom token only for a real gap, not a one-off value.
+- Keep shared palette, semantic, spacing, typography, radius, shadow, and z-index
+  tokens in the shared foundation.
+- Keep component-specific geometry in the component.
+
+## Style ownership
+
+- Shared foundation holds reset, typography, palette and semantic color tokens,
+  spacing, radius, shadows, z-index, control dimensions, focus ring, disabled
+  opacity, touch targets, scrollbar styling, and small utilities such as
+  `.sr-only` and `.field-error`.
+- Component styles live with the component.
+- Use public style hooks and state attributes. Do not depend on internal classes.
+- Do not add a component class only to act as a style hook. The shared
+  utilities above are the exception.
 
 ## Loading states
 

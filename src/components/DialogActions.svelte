@@ -12,8 +12,17 @@
 
 <div
 	data-dialog-actions
-	class={className ? `p-modal__footer ${className}` : 'p-modal__footer'}
+	class={className || undefined}
 	aria-busy={busy || undefined}
 >
 	{@render children()}
 </div>
+
+<style>
+	[data-dialog-actions] {
+		display: flex;
+		justify-content: flex-end;
+		gap: calc(var(--mantine-spacing-md) * 0.5);
+		margin-top: calc(var(--mantine-spacing-md) * 0.25);
+	}
+</style>

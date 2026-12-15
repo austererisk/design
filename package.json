@@ -1,20 +1,21 @@
 {
   "name": "@austererisk/design",
-  "version": "0.9.0",
+  "version": "0.8.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Headless Svelte behavior primitives using Vanilla Framework markup for Austere Risk apps.",
+  "description": "Slim Svelte design primitives and Mantine-derived tokens for Austere Risk apps.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/austererisk/design.git"
   },
   "exports": {
+    "./base.css": "./src/base.css",
     "./components/*.svelte": "./src/components/*.svelte",
     "./components/*": "./src/components/*.svelte"
   },
   "files": [
-    "src/components"
+    "src"
   ],
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -22,24 +23,16 @@
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "peerDependencies": {
-    "svelte": ">=5",
-    "vanilla-framework": "^4.62.4"
-  },
-  "peerDependenciesMeta": {
-    "vanilla-framework": {
-      "optional": true
-    }
+    "svelte": ">=5"
   },
   "dependencies": {
     "bits-ui": "^2.24.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "sass": "^1.84.0",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.8",
     "typescript": "^6.0.3",
-    "vanilla-framework": "^4.62.4",
     "vite": "^8.4.1"
   }
 }
