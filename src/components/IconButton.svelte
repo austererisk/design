@@ -35,43 +35,27 @@
 	:global([data-button-root][data-icon-button]) {
 		display: inline-grid;
 		place-items: center;
-		width: 28px;
-		height: 28px;
+		width: var(--control-height);
+		height: var(--control-height);
 		padding: 0;
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-default);
-		color: var(--mantine-color-default-color);
+		border: 0;
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--color-fg);
 		cursor: pointer;
+		transition: var(--transition);
 	}
 
-	:global([data-button-root][data-icon-button]:hover:not([data-disabled])),
-	:global([data-button-root][data-icon-button]:active:not([data-disabled])) {
-		background: var(--mantine-color-default-hover);
+	:global([data-button-root][data-icon-button]:hover:not(:disabled):not([data-disabled])) {
+		background: var(--color-hover);
 	}
 
-	:global([data-button-root][data-icon-button]:focus-visible) {
-		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	:global([data-button-root][data-icon-button][data-disabled]) {
-		border-color: transparent;
-		background: var(--mantine-color-disabled);
-		color: var(--mantine-color-disabled-color);
-		cursor: not-allowed;
-		opacity: 1;
+	:global([data-button-root][data-icon-button]:active:not(:disabled):not([data-disabled])) {
+		background: var(--color-active);
 	}
 
 	:global([data-button-root][data-icon-button] svg) {
-		width: var(--icon-size-button);
-		height: var(--icon-size-button);
-	}
-
-	@media (max-width: 47.99em) {
-		:global([data-button-root][data-icon-button]) {
-			width: var(--touch-target-min);
-			height: var(--touch-target-min);
-		}
+		width: var(--icon-size);
+		height: var(--icon-size);
 	}
 </style>

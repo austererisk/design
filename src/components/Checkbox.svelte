@@ -47,26 +47,30 @@
 		height: 20px;
 		min-width: 20px;
 		padding: 0;
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-sm);
-		background: var(--mantine-color-default);
-		color: var(--mantine-primary-color-contrast);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-bg);
 		cursor: pointer;
+		transition: var(--transition);
 	}
 
-	:global([data-checkbox-root]:hover:not([data-disabled])) {
-		border-color: var(--mantine-primary-color-filled);
-	}
-
-	:global([data-checkbox-root]:focus-visible) {
-		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
-		outline-offset: var(--focus-ring-offset);
+	:global([data-checkbox-root]:hover:not(:disabled):not([data-disabled])) {
+		background: var(--color-hover);
 	}
 
 	:global([data-checkbox-root][data-state='checked']),
 	:global([data-checkbox-root][data-state='indeterminate']) {
-		border-color: transparent;
-		background: var(--mantine-primary-color-filled);
+		background: var(--color-fg);
+		color: var(--color-bg);
+	}
+
+	:global([data-checkbox-root][data-state='checked']:hover:not(:disabled):not([data-disabled])),
+	:global(
+			[data-checkbox-root][data-state='indeterminate']:hover:not(:disabled):not([data-disabled])
+		) {
+		background: var(--color-fg);
+		opacity: 0.85;
 	}
 
 	:global([data-checkbox-root][data-state='checked']::after) {
@@ -85,30 +89,22 @@
 		background: currentColor;
 	}
 
-	:global([data-checkbox-root][data-disabled]) {
-		background: var(--mantine-color-disabled);
-		border-color: var(--mantine-color-disabled-border);
-		color: var(--mantine-color-disabled-color);
-		cursor: not-allowed;
-		opacity: 1;
-	}
-
 	[data-checkbox-field] {
 		display: flex;
 		align-items: center;
-		gap: calc(var(--mantine-spacing-md) * 0.5);
+		gap: var(--space-2);
 	}
 
 	[data-checkbox-label] {
 		cursor: pointer;
-		font-size: var(--mantine-font-size-sm);
-		font-weight: var(--mantine-font-weight-regular);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-regular);
 	}
 
 	@media (max-width: 47.99em) {
 		[data-checkbox-label] {
-			min-height: var(--touch-target-min);
 			display: flex;
+			min-height: var(--control-height);
 			align-items: center;
 		}
 	}

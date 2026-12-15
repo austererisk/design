@@ -29,29 +29,14 @@
 	:global([data-input-root]) {
 		width: 100%;
 		min-height: var(--control-height);
-		padding: 0 var(--mantine-spacing-sm);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-default);
-		color: var(--mantine-color-text);
+		padding: 0 var(--space-2);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-fg);
 		font-family: inherit;
-		font-size: max(1rem, 1em);
-		font-weight: var(--mantine-font-weight-regular);
-		outline: none;
-	}
-
-	:global([data-input-root]:focus) {
-		border-color: var(--mantine-primary-color-filled);
-	}
-
-	:global([data-input-root][aria-invalid='true']) {
-		border-color: var(--mantine-color-red-text);
-	}
-
-	:global([data-input-root]:disabled) {
-		background: var(--mantine-color-disabled);
-		color: var(--mantine-color-disabled-color);
-		cursor: not-allowed;
-		opacity: 1;
+		font-size: max(var(--font-size-md), 1em);
+		font-weight: var(--font-weight-regular);
+		transition: var(--transition);
 	}
 </style>

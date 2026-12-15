@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
-	type Variant = 'default' | 'primary' | 'destructive';
+	type Variant = 'secondary' | 'primary' | 'destructive';
 
 	interface Props extends Omit<HTMLButtonAttributes, 'class' | 'children'> {
 		variant?: Variant;
@@ -13,7 +13,7 @@
 	}
 
 	let {
-		variant = 'default',
+		variant = 'secondary',
 		fullWidth = false,
 		type = 'button',
 		disabled = false,
@@ -40,67 +40,46 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: calc(var(--mantine-spacing-md) * 0.5);
+		gap: var(--space-2);
 		min-height: var(--control-height);
-		padding: 0 calc(var(--mantine-spacing-md) * 1.125);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-default);
-		color: var(--mantine-color-default-color);
+		padding: 0 var(--space-3);
+		border: 0;
+		border-radius: var(--radius);
+		background: transparent;
+		color: var(--color-fg);
 		font-family: inherit;
-		font-size: var(--mantine-font-size-sm);
-		font-weight: var(--mantine-font-weight-medium);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-medium);
 		line-height: 1;
 		text-align: center;
 		vertical-align: middle;
 		cursor: pointer;
 		user-select: none;
+		transition: var(--transition);
 	}
 
-	:global([data-button-root][data-variant]:hover:not([data-disabled])),
-	:global([data-button-root][data-variant]:active:not([data-disabled])) {
-		background: var(--mantine-color-default-hover);
+	:global([data-button-root][data-variant]:hover:not(:disabled):not([data-disabled])) {
+		background: var(--color-hover);
 	}
 
-	:global([data-button-root][data-variant]:focus-visible) {
-		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	:global([data-button-root][data-variant][data-disabled]) {
-		border-color: transparent;
-		background: var(--mantine-color-disabled);
-		color: var(--mantine-color-disabled-color);
-		cursor: not-allowed;
-		opacity: 1;
+	:global([data-button-root][data-variant]:active:not(:disabled):not([data-disabled])) {
+		background: var(--color-active);
 	}
 
 	:global([data-button-root][data-variant='primary']) {
-		border-color: transparent;
-		background: var(--mantine-primary-color-filled);
-		color: var(--mantine-primary-color-contrast);
-	}
-
-	:global([data-button-root][data-variant='primary']:hover:not([data-disabled])),
-	:global([data-button-root][data-variant='primary']:active:not([data-disabled])) {
-		border-color: transparent;
-		background: var(--mantine-primary-color-filled-hover);
+		border: var(--border);
 	}
 
 	:global([data-button-root][data-variant='destructive']) {
-		border-color: transparent;
-		background: var(--mantine-color-red-filled);
-		color: var(--mantine-color-red-contrast);
+		border: var(--border);
+		background: var(--color-fg);
+		color: var(--color-bg);
 	}
 
-	:global([data-button-root][data-variant='destructive']:hover:not([data-disabled])) {
-		border-color: transparent;
-		background: var(--mantine-color-red-filled-hover);
-	}
-
-	:global([data-button-root][data-variant='destructive']:active:not([data-disabled])) {
-		border-color: transparent;
-		background: var(--mantine-color-red-9);
+	:global([data-button-root][data-variant='destructive']:hover:not(:disabled):not([data-disabled])),
+	:global([data-button-root][data-variant='destructive']:active:not(:disabled):not([data-disabled])) {
+		background: var(--color-fg);
+		opacity: 0.85;
 	}
 
 	:global([data-button-root][data-variant][data-full-width]) {

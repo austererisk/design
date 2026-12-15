@@ -22,7 +22,7 @@
 		{@render children()}
 	</label>
 	{#if error}
-		<p id={errorId} data-field-error role="alert">{error}</p>
+		<p id={errorId} data-field-error class="field-error" role="alert">{error}</p>
 	{/if}
 </div>
 
@@ -30,21 +30,14 @@
 	[data-field] {
 		display: flex;
 		flex-direction: column;
-		gap: calc(var(--mantine-spacing-md) * 0.5);
-		font-size: var(--mantine-font-size-sm);
+		gap: var(--space-1);
+		font-size: var(--font-size-sm);
 	}
 
 	[data-field-label] {
 		display: flex;
 		flex-direction: column;
-		gap: calc(var(--mantine-spacing-md) * 0.5);
-		font-weight: var(--mantine-font-weight-medium);
-	}
-
-	[data-field-error] {
-		margin: 0;
-		color: var(--mantine-color-red-text);
-		font-size: var(--mantine-font-size-sm);
-		font-weight: var(--mantine-font-weight-regular);
+		gap: var(--space-1);
+		font-weight: var(--font-weight-medium);
 	}
 </style>

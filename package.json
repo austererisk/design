@@ -1,10 +1,10 @@
 {
   "name": "@austererisk/design",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Slim Svelte design primitives and Mantine-derived tokens for Austere Risk apps.",
+  "description": "Minimal monochrome Svelte design primitives for Austere Risk apps.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/austererisk/design.git"
@@ -26,6 +26,7 @@
     "svelte": ">=5"
   },
   "dependencies": {
+    "@tabler/icons-svelte-runes": "^3.59.0",
     "bits-ui": "^2.24.0"
   },
   "devDependencies": {

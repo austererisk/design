@@ -75,46 +75,37 @@
 
 	:global([data-pin-input-cells]) {
 		display: flex;
-		gap: var(--mantine-spacing-xs);
+		gap: var(--space-1);
 	}
 
 	:global([data-pin-input-field] [data-pin-input-cell]) {
 		position: relative;
 		display: flex;
-		align-items: center;
-		justify-content: center;
 		width: var(--control-height);
 		height: var(--control-height);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-default);
-		color: var(--mantine-color-text);
+		align-items: center;
+		justify-content: center;
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-fg);
 		font-family: inherit;
-		font-size: var(--mantine-font-size-lg);
-		font-weight: var(--mantine-font-weight-medium);
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-medium);
 		line-height: 1;
+		transition: var(--transition);
 	}
 
 	:global([data-pin-input-field] [data-pin-input-cell][data-active]) {
-		border-color: var(--mantine-primary-color-filled);
-	}
-
-	:global([data-pin-input-field][data-invalid] [data-pin-input-cell]) {
-		border-color: var(--mantine-color-red-text);
-	}
-
-	:global([data-pin-input-field][data-disabled] [data-pin-input-cell]) {
-		background: var(--mantine-color-disabled);
-		color: var(--mantine-color-disabled-color);
-		cursor: not-allowed;
-		opacity: 1;
+		outline: var(--focus-ring);
+		outline-offset: calc(var(--focus-ring-offset) * -1);
 	}
 
 	:global([data-pin-input-caret]) {
 		position: absolute;
 		width: 2px;
 		height: 1.4em;
-		background: var(--mantine-primary-color-filled);
+		background: var(--color-fg);
 		animation: pin-input-caret 1s step-end infinite;
 	}
 

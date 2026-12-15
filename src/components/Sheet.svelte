@@ -70,23 +70,23 @@
 	:global([data-design-sheet-overlay]) {
 		position: fixed;
 		inset: 0;
-		z-index: var(--mantine-z-index-modal);
-		background: rgb(0 0 0 / 60%);
+		z-index: var(--z-modal);
+		background: var(--color-overlay);
 	}
 
 	:global([data-design-sheet-overlay][data-state='open']) {
-		animation: design-sheet-overlay-in var(--duration-base) var(--ease-standard);
+		animation: design-sheet-overlay-in var(--duration) var(--ease);
 	}
 
 	:global([data-design-sheet-content]) {
 		position: fixed;
-		z-index: calc(var(--mantine-z-index-modal) + 1);
+		z-index: calc(var(--z-modal) + 1);
 		display: flex;
 		flex-direction: column;
 		overflow: auto;
-		border: 1px solid var(--mantine-color-default-border);
-		background: var(--mantine-color-body);
-		color: var(--mantine-color-text);
+		border: var(--border);
+		background: var(--color-bg);
+		color: var(--color-fg);
 	}
 
 	:global([data-design-sheet-content][data-side='right']) {
@@ -95,27 +95,20 @@
 		max-width: 100vw;
 		height: 100dvh;
 		max-height: 100dvh;
-		border-left-width: 0;
 	}
 
 	:global([data-design-sheet-content][data-side='bottom']) {
 		inset: auto 0 0;
 		width: 100%;
 		max-height: 85dvh;
-		border-top-width: 0;
 	}
 
 	:global([data-design-sheet-content][data-side='right'][data-state='open']) {
-		animation: design-sheet-in-right var(--duration-base) var(--ease-standard);
+		animation: design-sheet-in-right var(--duration) var(--ease);
 	}
 
 	:global([data-design-sheet-content][data-side='bottom'][data-state='open']) {
-		animation: design-sheet-in-bottom var(--duration-base) var(--ease-standard);
-	}
-
-	:global([data-design-sheet-content]:focus-visible) {
-		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
-		outline-offset: var(--focus-ring-offset);
+		animation: design-sheet-in-bottom var(--duration) var(--ease);
 	}
 
 	:global([data-design-sheet-header]) {
@@ -125,28 +118,28 @@
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
-		gap: var(--mantine-spacing-md);
-		padding: var(--mantine-spacing-md);
-		border-bottom: 1px solid var(--mantine-color-default-border);
-		background: var(--mantine-color-body);
+		gap: var(--space-3);
+		padding: var(--space-3);
+		border-bottom: var(--border);
+		background: var(--color-bg);
 	}
 
 	:global([data-design-sheet-heading]) {
 		display: flex;
 		min-width: 0;
 		flex-direction: column;
-		gap: calc(var(--mantine-spacing-md) * 0.25);
+		gap: var(--space-1);
 	}
 
 	:global([data-design-sheet-title]) {
 		overflow-wrap: anywhere;
-		font-size: var(--mantine-font-size-lg);
-		font-weight: var(--mantine-font-weight-medium);
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-medium);
 	}
 
 	:global([data-design-sheet-description]) {
-		color: var(--mantine-color-dimmed);
-		font-size: var(--mantine-font-size-sm);
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
 	}
 
 	@keyframes design-sheet-overlay-in {

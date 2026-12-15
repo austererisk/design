@@ -42,40 +42,36 @@
 		grid-auto-flow: column;
 		grid-auto-columns: minmax(0, 1fr);
 		gap: 0;
-		margin-bottom: var(--mantine-spacing-md);
-		padding: calc(var(--mantine-spacing-md) * 0.25);
-		border-radius: var(--mantine-radius-md);
-		background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-8));
+		margin-bottom: var(--space-3);
+		padding: var(--space-1);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
 	}
 
 	[data-design-tabs] :global([data-design-tabs-trigger]) {
 		display: inline-flex;
+		min-height: var(--control-height);
 		align-items: center;
 		justify-content: center;
-		padding: 3px 10px;
+		padding: 0 var(--space-2);
 		border: 0;
-		border-radius: var(--mantine-radius-sm);
+		border-radius: var(--radius);
 		background: transparent;
-		color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1));
-		font-size: var(--mantine-font-size-sm);
-		font-weight: var(--mantine-font-weight-medium);
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-medium);
 		cursor: pointer;
+		transition: var(--transition);
+	}
+
+	[data-design-tabs] :global([data-design-tabs-trigger]:hover) {
+		background: var(--color-hover);
+		color: var(--color-fg);
 	}
 
 	[data-design-tabs] :global([data-design-tabs-trigger][data-state='active']) {
-		background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-5));
-		color: light-dark(var(--mantine-color-text), var(--mantine-color-white));
-		box-shadow: var(--mantine-shadow-xs);
-	}
-
-	:global([data-mantine-color-scheme='dark'])
-		[data-design-tabs]
-		:global([data-design-tabs-trigger][data-state='active']) {
-		box-shadow: none;
-	}
-
-	[data-design-tabs] :global([data-design-tabs-trigger]:focus-visible) {
-		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
-		outline-offset: var(--focus-ring-offset);
+		background: var(--color-fg);
+		color: var(--color-bg);
 	}
 </style>

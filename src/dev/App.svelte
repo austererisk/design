@@ -1,10 +1,12 @@
 <script lang="ts">
+	import IconPlus from '@tabler/icons-svelte-runes/icons/plus';
 	import Button from '../components/Button.svelte';
 	import Checkbox from '../components/Checkbox.svelte';
 	import Dialog from '../components/Dialog.svelte';
 	import DialogActions from '../components/DialogActions.svelte';
 	import DialogClose from '../components/DialogClose.svelte';
 	import Field from '../components/Field.svelte';
+	import IconButton from '../components/IconButton.svelte';
 	import Input from '../components/Input.svelte';
 	import MenuContent from '../components/MenuContent.svelte';
 	import MenuItem from '../components/MenuItem.svelte';
@@ -41,7 +43,7 @@
 	];
 
 	$effect(() => {
-		document.documentElement.dataset.mantineColorScheme = scheme;
+		document.documentElement.dataset.theme = scheme;
 	});
 
 	const appearance = [
@@ -68,9 +70,12 @@
 		<div class="row">
 			<Button variant="primary" onclick={() => (dialogOpen = true)}>Open dialog</Button>
 			<Button onclick={() => (sheetOpen = true)}>Open sheet</Button>
-			<Button>Default button</Button>
+			<Button>Secondary button</Button>
 			<Button variant="destructive">Delete</Button>
 			<Button disabled>Disabled</Button>
+			<IconButton label="Add">
+				<IconPlus stroke={1.5} />
+			</IconButton>
 		</div>
 
 		<div class="row">
@@ -183,38 +188,39 @@
 <style>
 	.page {
 		display: grid;
-		gap: var(--mantine-spacing-lg);
+		gap: var(--space-5);
 		max-width: 56rem;
 		margin: 0 auto;
-		padding: var(--mantine-spacing-xl);
+		padding: var(--space-5);
 	}
 
 	.header,
 	.row {
 		display: flex;
 		align-items: center;
-		gap: var(--mantine-spacing-md);
+		gap: var(--space-3);
 	}
 
 	.header {
 		justify-content: space-between;
+		flex-wrap: wrap;
 	}
 
 	.eyebrow {
-		color: var(--mantine-color-dimmed);
-		font-size: var(--mantine-font-size-xs);
-		font-weight: var(--mantine-font-weight-medium);
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-medium);
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
 
 	.card {
 		display: grid;
-		gap: var(--mantine-spacing-lg);
-		padding: var(--mantine-spacing-lg);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-body);
+		gap: var(--space-4);
+		padding: var(--space-4);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
 	}
 
 	.row {
@@ -223,16 +229,27 @@
 
 	:global(.menu-trigger) {
 		min-height: var(--control-height);
-		padding: 0 var(--mantine-spacing-sm);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-default);
-		color: var(--mantine-color-default-color);
+		padding: 0 var(--space-3);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-fg);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-medium);
+		transition: var(--transition);
+	}
+
+	:global(.menu-trigger:hover) {
+		background: var(--color-hover);
+	}
+
+	:global(.menu-trigger:active) {
+		background: var(--color-active);
 	}
 
 	.stack {
 		display: flex;
 		flex-direction: column;
-		gap: var(--mantine-spacing-md);
+		gap: var(--space-4);
 	}
 </style>

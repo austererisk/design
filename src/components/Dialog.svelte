@@ -47,41 +47,36 @@
 	:global([data-design-dialog-overlay]) {
 		position: fixed;
 		inset: 0;
-		z-index: var(--mantine-z-index-modal);
-		background: rgb(0 0 0 / 60%);
+		z-index: var(--z-modal);
+		background: var(--color-overlay);
 	}
 
 	:global([data-design-dialog-content]) {
 		position: fixed;
 		top: 50%;
 		left: 50%;
-		z-index: calc(var(--mantine-z-index-modal) + 1);
+		z-index: calc(var(--z-modal) + 1);
 		display: flex;
-		width: min(460px, calc(100vw - var(--mantine-spacing-md) * 2));
-		max-height: min(680px, calc(100dvh - var(--mantine-spacing-md) * 2));
+		width: min(460px, calc(100vw - var(--space-4) * 2));
+		max-height: min(680px, calc(100dvh - var(--space-4) * 2));
 		flex-direction: column;
-		gap: var(--mantine-spacing-md);
+		gap: var(--space-3);
 		overflow: auto;
-		padding: var(--mantine-spacing-md);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-body);
-		box-shadow: var(--mantine-shadow-md);
+		padding: var(--space-4);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-fg);
 		transform: translate(-50%, -50%);
 	}
 
-	:global([data-design-dialog-content]:focus-visible) {
-		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
-		outline-offset: var(--focus-ring-offset);
-	}
-
 	:global([data-design-dialog-title]) {
-		font-size: var(--mantine-font-size-lg);
-		font-weight: var(--mantine-font-weight-medium);
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-medium);
 	}
 
 	:global([data-design-dialog-description]) {
-		color: var(--mantine-color-dimmed);
-		font-size: var(--mantine-font-size-sm);
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
 	}
 </style>

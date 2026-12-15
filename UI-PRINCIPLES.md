@@ -14,6 +14,21 @@ Package-specific rules for `@austererisk/design` live in `AGENT.md`.
 - Do not put application names, routes, copy, business logic, or app-specific
   classes in the design system.
 
+## Visual system
+
+- Dense on desktop. Use comfortable touch targets on mobile.
+- Monochrome. Use one main background color and one border color and thickness.
+- Use one non-circular radius: the rem equivalent of 4px.
+- Flat surfaces. No box shadows.
+- Primary buttons are outlined. Secondary buttons are not outlined.
+- Support dark and light themes.
+- Use fast, consistent transitions. Respect reduced motion.
+- Use thin, discreet scrollbars.
+- Use Tabler icons.
+- Limit secondary descriptor text.
+- Reuse components and tokens as much as possible.
+- Keep tokens minimal. Remove unused tokens.
+
 ## Components
 
 - Keep props and variants small.
@@ -39,16 +54,16 @@ Package-specific rules for `@austererisk/design` live in `AGENT.md`.
 
 - Reuse an existing token before adding one.
 - Add a custom token only for a real gap, not a one-off value.
-- Keep shared palette, semantic, spacing, typography, radius, shadow, and z-index
+- Keep shared monochrome color, border, spacing, typography, radius, and z-index
   tokens in the shared foundation.
 - Keep component-specific geometry in the component.
 
 ## Style ownership
 
-- Shared foundation holds reset, typography, palette and semantic color tokens,
-  spacing, radius, shadows, z-index, control dimensions, focus ring, disabled
-  opacity, touch targets, scrollbar styling, and small utilities such as
-  `.sr-only` and `.field-error`.
+- Shared foundation holds the reset, typography, monochrome color tokens,
+  border, radius, spacing, z-index, control dimensions, focus ring, disabled
+  opacity, touch targets, transition timing, scrollbar styling, and small
+  utilities such as `.sr-only` and `.field-error`.
 - Component styles live with the component.
 - Use public style hooks and state attributes. Do not depend on internal classes.
 - Do not add a component class only to act as a style hook. The shared

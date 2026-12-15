@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Label as LabelPrimitive, Select as SelectPrimitive } from 'bits-ui';
+	import IconChevronDown from '@tabler/icons-svelte-runes/icons/chevron-down';
 
 	interface Item {
 		value: string;
@@ -56,18 +57,7 @@
 			aria-invalid={invalid ? 'true' : undefined}
 		>
 			<SelectPrimitive.Value {placeholder} />
-			<svg
-				data-design-select-chevron
-				viewBox="0 0 15 15"
-				width="15"
-				height="15"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-				aria-hidden="true"
-			>
-				<path d="M4 6l3.5 3.5L11 6" />
-			</svg>
+			<IconChevronDown data-design-select-chevron stroke={1.5} aria-hidden="true" />
 		</SelectPrimitive.Trigger>
 	</div>
 	<SelectPrimitive.Portal>
@@ -93,12 +83,12 @@
 		display: flex;
 		width: 100%;
 		flex-direction: column;
-		gap: calc(var(--mantine-spacing-md) * 0.5);
-		font-size: var(--mantine-font-size-sm);
+		gap: var(--space-1);
+		font-size: var(--font-size-sm);
 	}
 
 	:global([data-design-select-label]) {
-		font-weight: var(--mantine-font-weight-medium);
+		font-weight: var(--font-weight-medium);
 	}
 
 	:global([data-design-select-trigger]) {
@@ -107,53 +97,42 @@
 		min-height: var(--control-height);
 		align-items: center;
 		justify-content: space-between;
-		gap: calc(var(--mantine-spacing-md) * 0.5);
-		padding: 0 var(--mantine-spacing-sm);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-default);
-		color: var(--mantine-color-text);
+		gap: var(--space-2);
+		padding: 0 var(--space-2);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-fg);
 		font-family: inherit;
-		font-size: max(1rem, 1em);
-		font-weight: var(--mantine-font-weight-regular);
+		font-size: max(var(--font-size-md), 1em);
+		font-weight: var(--font-weight-regular);
 		text-align: left;
 		cursor: pointer;
+		transition: var(--transition);
 	}
 
-	:global([data-design-select-trigger]:focus-visible) {
-		border-color: var(--mantine-primary-color-filled);
-		outline: var(--focus-ring-width) solid var(--mantine-primary-color-filled);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	:global([data-design-select-trigger][aria-invalid='true']) {
-		border-color: var(--mantine-color-red-text);
-	}
-
-	:global([data-design-select-trigger][data-disabled]) {
-		background: var(--mantine-color-disabled);
-		color: var(--mantine-color-disabled-color);
-		cursor: not-allowed;
-		opacity: 1;
+	:global([data-design-select-trigger]:hover:not(:disabled):not([data-disabled])) {
+		background: var(--color-hover);
 	}
 
 	:global([data-design-select-trigger] [data-select-value][data-placeholder]) {
-		color: var(--mantine-color-dimmed);
+		color: var(--color-muted);
 	}
 
 	:global([data-design-select-chevron]) {
 		flex: 0 0 auto;
+		width: var(--icon-size);
+		height: var(--icon-size);
 	}
 
 	:global([data-design-select-content]) {
-		z-index: var(--mantine-z-index-popover);
+		z-index: var(--z-popover);
 		min-width: 12rem;
-		padding: calc(var(--mantine-spacing-md) * 0.25);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-body);
-		color: var(--mantine-color-text);
-		box-shadow: var(--mantine-shadow-md);
+		padding: var(--space-1);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-fg);
 	}
 
 	:global([data-design-select-viewport]) {
@@ -165,31 +144,22 @@
 
 	:global([data-design-select-item]) {
 		display: flex;
+		min-height: var(--control-height);
 		align-items: center;
-		padding: calc(var(--mantine-spacing-xs) / 1.5) var(--mantine-spacing-sm);
-		border-radius: var(--mantine-radius-sm);
-		font-size: var(--mantine-font-size-sm);
+		padding: 0 var(--space-2);
+		border-radius: var(--radius);
+		font-size: var(--font-size-sm);
 		cursor: pointer;
 		user-select: none;
+		transition: var(--transition);
 	}
 
 	:global([data-design-select-item][data-highlighted]) {
-		background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-4));
+		background: var(--color-hover);
 	}
 
 	:global([data-design-select-item][data-selected]) {
-		background: var(--mantine-primary-color-light);
-		color: var(--mantine-primary-color-light-color);
-	}
-
-	:global([data-design-select-item][data-disabled]) {
-		cursor: not-allowed;
-		opacity: var(--opacity-disabled);
-	}
-
-	@media (max-width: 47.99em) {
-		:global([data-design-select-item]) {
-			min-height: var(--touch-target-min);
-		}
+		background: var(--color-active);
+		font-weight: var(--font-weight-medium);
 	}
 </style>

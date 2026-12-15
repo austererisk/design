@@ -22,7 +22,7 @@
 	[data-dialog-actions] {
 		display: flex;
 		justify-content: flex-end;
-		gap: calc(var(--mantine-spacing-md) * 0.5);
-		margin-top: calc(var(--mantine-spacing-md) * 0.25);
+		gap: var(--space-2);
+		margin-top: var(--space-1);
 	}
 </style>

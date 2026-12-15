@@ -49,20 +49,26 @@ here.
 
 ## Source of truth
 
-- Use Mantine as the visual reference.
-- Copy only the Mantine tokens and declarations our apps use.
-- Do not depend on `mantine-styles`.
-- Do not copy generated Mantine CSS-module classes or hashes.
+- `src/base.css` and `src/components` are the source of truth.
+- Keep the system minimal, monochrome, and flat.
+- Do not re-add Mantine or copy Mantine tokens or classes.
 - Keep the package as raw Svelte source and CSS. There is no package build step.
 
 ## Tokens
 
-- Use Mantine token names and values when they fit.
-- Keep custom tokens in `src/base.css` at the root.
+- Use existing tokens from `src/base.css`.
+- Use `var(--border)` and `var(--radius)` for every border and non-circular
+  radius.
+- Use `var(--color-bg)` as the main surface background and `var(--color-fg)`
+  for text and icons.
+- Use `var(--color-hover)` and `var(--color-active)` for state backgrounds.
+- Use `var(--transition)` for interactive state changes.
+- Do not add box shadows.
 - Prefer `light-dark()` for colors that differ by scheme. Consuming apps must set
   a modern Vite `build.cssTarget`; see the README.
-- Keep palette tokens, semantic tokens, spacing, radius, type, shadows, and
-  z-index tokens in `base.css`.
+- Keep shared color, border, radius, spacing, typography, control, transition,
+  scrollbar, and z-index tokens in `base.css`.
+- Keep only tokens with a real use. Remove a token when its last use goes away.
 - Component-specific geometry belongs in the component, not in `base.css`.
 
 ## Components
@@ -82,6 +88,7 @@ Examples:
 - Field and dialog action row: custom components because Bits UI has no
   matching primitive.
 - Icon button: wrap `bits-ui` `Button`; only the icon geometry is custom.
+- Icons: use `@tabler/icons-svelte-runes`.
 
 ## Styling hooks
 
@@ -116,13 +123,16 @@ using the same naming pattern:
   `data-design-select-trigger`, `data-design-select-chevron`,
   `data-design-select-content`, `data-design-select-viewport`,
   `data-design-select-item`
+- `data-design-table`
 
 Use attributes for variants and custom state too:
 
-- `data-variant="primary"`, `data-variant="destructive"`
+- `data-variant="secondary"`, `data-variant="primary"`,
+  `data-variant="destructive"`
 - `data-full-width`
 - `data-destructive`
 - `data-active`
+- `data-selected`
 - `data-invalid`
 
 Do not use `.primary`, `.destructive`, `.active`, or similar class hooks.
@@ -144,10 +154,11 @@ Follow the component principles in `UI-PRINCIPLES.md`.
 
 - reset and box sizing
 - font stack, type scale, line heights, weights
-- palette and semantic color tokens
-- spacing, radius, shadows, z-index
-- control dimensions, focus ring, disabled opacity, touch target
-- scrollbar styling
+- monochrome color, border, radius, spacing, and z-index tokens
+- control dimensions, transition timing, focus ring, disabled opacity, touch
+  target
+- thin scrollbar styling
+- reduced-motion handling
 - small utilities such as `.sr-only` and `.field-error`
 
 Do not put component styles in `base.css`. Component styles belong in the
@@ -159,7 +170,8 @@ component's `<style>` block.
 2. List the parts and states the component needs.
 3. Use Bits UI data attributes and state attributes. Add missing part attributes
    in the wrapper.
-4. Use existing Mantine-derived tokens. Add a custom token only for a real gap.
+4. Use existing tokens from `src/base.css`. Add a custom token only for a real
+   gap, and remove any token left unused.
 5. Style with `:global([data-*])` selectors scoped to package-owned attributes.
 6. Confirm the component renders during prerender. If it needs a portal or a
    browser API, document it in the client-only list.

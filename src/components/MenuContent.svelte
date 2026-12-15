@@ -27,21 +27,14 @@
 
 <style>
 	:global([data-design-menu-content]) {
-		z-index: var(--mantine-z-index-popover);
+		z-index: var(--z-popover);
 		display: flex;
 		min-width: 200px;
 		flex-direction: column;
-		padding: calc(var(--mantine-spacing-md) * 0.25);
-		border: 1px solid var(--mantine-color-default-border);
-		border-radius: var(--mantine-radius-default);
-		background: var(--mantine-color-body);
-		color: var(--mantine-color-text);
-		box-shadow: var(--mantine-shadow-md);
-	}
-
-	@media (max-width: 47.99em) {
-		:global([data-design-menu-item]) {
-			min-height: var(--touch-target-min);
-		}
+		padding: var(--space-1);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-fg);
 	}
 </style>
