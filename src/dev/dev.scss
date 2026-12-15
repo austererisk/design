@@ -1,0 +1,9 @@
+@use 'vanilla-framework/scss/vanilla' as vf;
+
+@include vf.vf-base;
+@include vf.vf-p-buttons;
+@include vf.vf-p-contextual-menu;
+@include vf.vf-p-modal;
+@include vf.vf-p-tabs;
+@include vf.vf-l-full-width;
+@include vf.vf-u-vertically-center;

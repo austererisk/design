@@ -1,155 +1,83 @@
 # @austererisk/design
 
-Slim design primitives for Austere Risk Svelte apps. The tokens mirror the
-Mantine values the apps use, but the package does not depend on Mantine.
+Headless Svelte behavior primitives that render [Vanilla Framework](https://github.com/canonical/vanilla-framework) markup.
 
-The package is app-agnostic. It holds shared base styles and generic controls.
-App-specific layout, routes, forms, and behavior stay in each app.
+The package is app-agnostic. It does not ship base CSS or visual styling; apps import the Vanilla Framework Sass modules they use. The package holds only interaction shells that native HTML cannot provide.
 
 ## Install
 
-Import the GitHub repository in an app `package.json`:
+Add the GitHub tag to the app `package.json`, along with Vanilla Framework and Sass:
 
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.8.0"
+    "@austererisk/design": "github:austererisk/design#v0.9.0",
+    "vanilla-framework": "^4.62.4"
+  },
+  "devDependencies": {
+    "sass": "^1.84.0"
   }
 }
 ```
 
-## Base styles
+## Styles
 
-Import the base once, before app styles:
+Import only the Vanilla Framework modules the app uses in one Sass entry, for example `src/app.scss`:
 
-```svelte
-<script lang="ts">
-  import '@austererisk/design/base.css';
-</script>
+```scss
+@use 'vanilla-framework/scss/vanilla' as vf;
+
+@include vf.vf-base;
+@include vf.vf-p-buttons;
+@include vf.vf-p-modal;
+@include vf.vf-p-tabs;
+
+:root.is-light {
+  color-scheme: light;
+}
+:root.is-dark {
+  color-scheme: dark;
+}
 ```
 
-`base.css` sets the Mantine-derived palette, font stack, spacing, radius,
-shadows, semantic colors, focus ring, disabled opacity, control height, scrollbar,
-and small utilities such as `.sr-only` and `.field-error`.
-
-Set the color scheme on the root element:
-
-```html
-<html data-mantine-color-scheme="light"></html>
-```
-
-Switch to `dark` for dark mode.
-
-### Vite CSS target
-
-The package uses `light-dark()` and `color-mix()`. Set a modern CSS target in
-the app Vite config:
-
-```ts
-// vite.config.ts
-export default defineConfig({
-  build: {
-    cssTarget: ['chrome123', 'safari17.5', 'firefox120']
-  }
-});
-```
-
-Without this, Lightning CSS can rewrite `light-dark()` into invalid adjacent
-`var()` values, which breaks scheme-aware colors.
+Do not use `@include vanilla` or the prebuilt full stylesheet. Include each pattern module that the markup uses, and remove modules when the app stops using them. Set `is-light` or `is-dark` on the root element.
 
 ## Components
 
 ```svelte
 <script lang="ts">
-  import Button from '@austererisk/design/components/Button';
-  import Field from '@austererisk/design/components/Field';
-  import Input from '@austererisk/design/components/Input';
+  import Dialog from '@austererisk/design/components/Dialog';
+  import DialogActions from '@austererisk/design/components/DialogActions';
 </script>
 
-<Field label="Name">
-  <Input />
-</Field>
-<Button variant="primary">Save</Button>
+<Dialog bind:open title="Example">
+  <p>Dialog body.</p>
+  <DialogActions>
+    <button type="button" class="p-button" onclick={() => (open = false)}>Close</button>
+  </DialogActions>
+</Dialog>
 ```
 
 Available components:
 
-- `Button` — `variant="default" | "primary" | "destructive"`, `fullWidth`.
-- `IconButton` — `label`, square icon button, 28px desktop and 44px mobile.
-- `SegmentedControl` — Bits UI `ToggleGroup` with `items`, `value`, `label`,
-  `onValueChange`.
-- `Tabs` — Bits UI `Tabs` with `items`, `value`, `label`, `onValueChange`, and
-  a `content` snippet that receives each item.
-- `Field` — label, layout, and error wrapper. It does not style descendant
-  controls; use the control components and connect errors with `aria-invalid`
-  and `aria-describedby`.
-- `Input` — Bits UI text input with its own Mantine control styles and a
-  bindable `value`.
-- `PinInput` — Bits UI PIN input with a bindable `value`, `maxlength`, numeric
-  pattern by default, `invalid` and `disabled` states, and Mantine cell styles.
-- `Textarea` — Bits UI textarea with its own Mantine control styles and a
-  bindable `value`.
-- `Checkbox` — Bits UI checkbox with optional `label`, a bindable `checked`
-  state, and Mantine styles.
-- `Select` — Bits UI single select with `items`, a bindable `value`, optional
-  `label` and `placeholder`, `disabled`, `invalid`, `name`, and
-  `onValueChange`.
-- `Dialog` — Bits UI dialog shell with `open`, `title`, `description`,
-  `escapeKeydownBehavior`, `interactOutsideBehavior`.
-- `DialogClose` — close button bridge for `Dialog`.
-- `DialogActions` — right-aligned action row.
-- `MenuRoot`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuSeparator` — Bits UI dropdown menu root, trigger, content, items, and separator.
+- `Dialog` — Bits UI dialog behavior with Vanilla `.p-modal` markup. Props: `open`, `title`, `description`, `escapeKeydownBehavior`, `interactOutsideBehavior`.
+- `DialogClose` — close trigger bridge for `Dialog`.
+- `DialogActions` — Vanilla `.p-modal__footer` action row.
+- `MenuRoot`, `MenuTrigger`, `MenuContent`, `MenuItem` — Bits UI dropdown behavior with Vanilla contextual menu markup.
+- `Tabs` — Bits UI tabs behavior with Vanilla `.p-tabs` markup. Props: `items`, `value`, `label`, `onValueChange`, and a `content` snippet.
 
-Menus use `MenuRoot` and `MenuTrigger` for the Bits UI root and trigger.
+Buttons, inputs, fields, checkboxes, selects, textareas, tables, and segmented controls are plain Vanilla Framework markup. Do not add wrappers for them.
 
-## Styling hooks
+## Data attributes
 
-Components wrap Bits UI primitives where one exists. Styling uses stable
-`data-*` attributes, not internal Bits UI classes.
+The package keeps stable markers for behavior and tests:
 
-```css
-[data-button-root][data-variant='primary'] {
-  background: var(--mantine-primary-color-filled);
-}
-
-[data-design-dialog-content] {
-  background: var(--mantine-color-body);
-}
-
-[data-design-menu-item][data-highlighted] {
-  background: var(--mantine-color-gray-1);
-}
-
-[data-design-menu-item][data-destructive] {
-  color: var(--mantine-color-red-text);
-}
-```
-
-Custom components expose data attributes in the same style:
-
-- `Field` — `data-field`, `data-field-label`, `data-field-error`, `data-invalid`
+- `Dialog` — `data-design-dialog-content`, `data-design-dialog-title`, `data-design-dialog-description`
 - `DialogActions` — `data-dialog-actions`
-- `Dialog` — `data-design-dialog-overlay`, `data-design-dialog-content`,
-  `data-design-dialog-title`, `data-design-dialog-description`
-- `MenuContent` / `MenuItem` / `MenuSeparator` — `data-design-menu-content`,
-  `data-design-menu-item`, `data-design-menu-separator`
-- `IconButton` — `data-icon-button`
-- `SegmentedControl` — `data-segmented-control`, `data-segmented-item`
-- `Tabs` — `data-design-tabs`, `data-design-tabs-list`,
-  `data-design-tabs-trigger`, `data-design-tabs-content`
-- `Input` — `data-input-root`
-- `PinInput` — `data-pin-input-field`, `data-pin-input-cells`,
-  `data-pin-input-caret`; Bits UI `data-pin-input-cell` scoped by the field
-- `Textarea` — `data-textarea-root`
-- `Checkbox` — `data-checkbox-field`, `data-checkbox-label`,
-  `data-checkbox-root`
-- `Select` — `data-design-select`, `data-design-select-label`,
-  `data-design-select-trigger`, `data-design-select-chevron`,
-  `data-design-select-content`, `data-design-select-viewport`,
-  `data-design-select-item`
-- `Button` — `data-variant`, `data-full-width`
+- `MenuContent` / `MenuItem` — `data-design-menu-content`, `data-design-menu-item`
+- `Tabs` — `data-design-tabs`, `data-design-tabs-list`, `data-design-tabs-trigger`, `data-design-tabs-content`
 
-Do not rely on component class names. They are not styling API.
+Do not use these markers as visual style hooks. Style with Vanilla Framework classes.
 
 ## Development
 
@@ -157,21 +85,18 @@ Do not rely on component class names. They are not styling API.
 bun install
 bun run dev
 bun run check
+bun run build
 ```
 
 The playground is at `http://127.0.0.1:5174`.
 
 ## Design rules
 
-- Prefer Bits UI primitives. Build a custom component only when Bits UI has no
-  equivalent.
-- Style Bits UI parts through stable `data-*` and state attributes, not internal
-  classes.
-- Give custom components data attributes in the same style.
-- Prefer Mantine tokens over local values. Add a custom token only where Mantine
-  has no suitable value.
+- Use Vanilla Framework markup and modules first. Add a component only when native HTML plus Vanilla markup cannot provide the behavior.
+- Wrap Bits UI for keyboard, focus, and portal behavior when needed. Do not recreate it.
+- Do not ship CSS, tokens, resets, or visual overrides in this package.
+- Do not override Vanilla Framework internal styles from a consuming app or this package.
 - Keep props and variants small. Add them when a second app needs them.
-- Do not add app names, routes, copy, or behavior to this package.
-- Do not depend on `mantine-styles` or copy generated Mantine classes.
+- Do not add app names, routes, copy, or app-specific behavior to this package.
 
-See `AGENT.md` for the full rules and the new-component checklist.
+See `AGENT.md` for package rules and the new-component checklist.

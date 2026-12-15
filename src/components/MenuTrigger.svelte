@@ -13,6 +13,10 @@
 	let { child, children, class: className = '', ...rest }: Props = $props();
 </script>
 
-<DropdownMenu.Trigger {...rest} {child} class={className || undefined}>
+<DropdownMenu.Trigger
+	{...rest}
+	{child}
+	class={className ? `p-contextual-menu__toggle ${className}` : 'p-contextual-menu__toggle'}
+>
 	{@render children?.()}
 </DropdownMenu.Trigger>
