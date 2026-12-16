@@ -1,0 +1,502 @@
+/*
+ * Shared print styles for websites with printable content (docs topics, consultant CVs, etc.).
+ * Import via global.css. Mark non-printable UI with .no-print.
+ */
+@media print {
+    @page {
+        margin: 0.75in;
+    }
+
+    /*
+     * Spacing / type tokens live in `@media screen` breakpoint sheets.
+     * Print would otherwise leave `--spacing-*` and `--font-size-*` unset,
+     * so component `padding` / `gap` / `calc(50% - var(--spacing-md) / 2)`
+     * become invalid. Values match `breakpoint-desktop.css`.
+     */
+    /*
+     * `html` always carries `data-theme`, and `:root[data-theme='dark']`
+     * outranks a plain `:root` override, so the colour tokens below need
+     * `!important` or dark mode prints its near-white text on white paper.
+     */
+    :root {
+        --font-size-xs: 0.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-md: 1rem;
+        --font-size-lg: 1.2rem;
+        --font-size-xl: 1.425rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 1.75rem;
+        --font-size-4xl: 2rem;
+        --font-size-label: var(--font-size-md);
+        --font-size-button: var(--font-size-md);
+        --font-size-breadcrumb: var(--font-size-md);
+        --spacing-xs: 4px;
+        --spacing-sm: 10px;
+        --spacing-md: 18px;
+        --spacing-lg: 26px;
+        --spacing-xl: 34px;
+        --spacing-2xl: 46px;
+        --spacing-prose: 1.25rem;
+        --color-bg-primary: #ffffff !important;
+        --color-bg-secondary: #ffffff !important;
+        --color-bg-modal: #ffffff !important;
+        --color-text-primary: #000000 !important;
+        --color-text-secondary: #333333 !important;
+        --color-text-link: #000000 !important;
+        --color-border: #c0c0c0 !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    /* Action / chrome buttons — never print.
+	   Keep SelectField triggers (`[data-select-trigger]`) so the selected
+	   label prints; Actions column cells stay empty of icons. */
+    button:not([data-select-trigger]) {
+        display: none !important;
+    }
+
+    /* Form controls: restore readable height (browser print often collapses). */
+    input,
+    textarea,
+    button[data-select-trigger] {
+        box-sizing: border-box !important;
+        min-height: var(--height-field, 2.25rem) !important;
+        height: auto !important;
+        padding: 0.4rem 0.5rem !important;
+        line-height: 1.3 !important;
+        font-size: 0.9rem !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    input[data-view="cell"],
+    textarea[data-view="cell"],
+    button[data-select-trigger][data-view="cell"] {
+        min-height: var(--height-row, 2rem) !important;
+        padding: 0.35rem 0.4rem !important;
+    }
+
+    /* Selected option text; hide chevron chrome. */
+    button[data-select-trigger] {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    button[data-select-trigger] svg {
+        display: none !important;
+    }
+
+    html,
+    body,
+    #root,
+    .layout,
+    .content,
+    .scroll-y {
+        position: static !important;
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
+        width: auto !important;
+        inset: auto !important;
+        color: #000000;
+        background-color: transparent;
+    }
+
+    /* Website shells pin `.content` below a header and give `main` page padding.
+       Header/footer are `.no-print`; without this, print keeps the header gap
+       and clips to one viewport. */
+    main.container {
+        padding: 0 !important;
+        max-width: none;
+        margin: 0;
+    }
+
+    /* Consultant CV uses the full sheet. Reset the fixed shell grid so the
+       empty header row (its height plus border) does not print as a line
+       across the top, and the main pane does not print a scrollbar. */
+    .shell:has(.consultant-print) {
+        position: static !important;
+        display: block !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: 0 !important;
+        background: transparent !important;
+    }
+
+    .shell:has(.consultant-print) > [data-region="header"],
+    .shell:has(.consultant-print) > [data-region="banner"],
+    .shell:has(.consultant-print) > [data-region="breadcrumbs"],
+    .shell:has(.consultant-print) > [data-region="footer"],
+    .shell:has(.consultant-print) > [data-region="mobileNav"] {
+        display: none !important;
+    }
+
+    .shell:has(.consultant-print) > [data-region="main"] {
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
+        scrollbar-gutter: auto !important;
+    }
+
+    /* The CV card carries screen margins for the band rhythm; print starts at
+       the page margin, so drop them. */
+    .shell:has(.consultant-print) .site-main {
+        padding: 0 !important;
+    }
+
+    .shell:has(.consultant-print) .site-main > .consultant-cv {
+        margin: 0 !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        line-height: 1.15;
+        color: #000000 !important;
+    }
+
+    h1 {
+        font-size: 1.75rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+
+    h3 {
+        font-size: 1.25rem !important;
+    }
+
+    h4 {
+        font-size: 1.125rem !important;
+    }
+
+    h5 {
+        font-size: 1rem !important;
+    }
+
+    h6 {
+        font-size: 0.875rem !important;
+    }
+
+    /* Markdown autolink headings wrap text in <a>; inherit heading typography */
+    h1 a,
+    h2 a,
+    h3 a,
+    h4 a,
+    h5 a,
+    h6 a,
+    a.heading-anchor {
+        font-size: inherit !important;
+        line-height: inherit !important;
+        font-weight: inherit !important;
+        color: inherit !important;
+    }
+
+    p,
+    li {
+        color: #000000 !important;
+        font-size: 0.9rem !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Links (mailto:, LinkedIn, in-prose) must print as readable text; the
+       theme link colours assume a screen background. */
+    a,
+    a:visited {
+        color: #000000 !important;
+    }
+
+    p a,
+    li a {
+        font-size: inherit !important;
+        line-height: inherit !important;
+        color: #000000 !important;
+    }
+
+    /* Tables */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: auto !important;
+        display: table !important;
+        overflow: visible !important;
+        page-break-inside: auto;
+    }
+
+    .prose table {
+        display: table !important;
+    }
+
+    thead {
+        display: table-header-group !important;
+    }
+
+    tbody {
+        display: table-row-group !important;
+    }
+
+    tr {
+        display: table-row !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    th,
+    td {
+        display: table-cell !important;
+        border: 1px solid #000000 !important;
+        padding: 0.4rem 0.5rem !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        font-size: 0.9rem !important;
+        line-height: 1.3 !important;
+        color: #000000 !important;
+        vertical-align: top !important;
+    }
+
+    th {
+        font-weight: bold !important;
+        background-color: #eeeeee !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .check-cell {
+        width: 2.75rem !important;
+        min-width: 2.75rem !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+
+    .check-cell:empty::before {
+        content: "";
+        display: inline-block;
+        width: 0.85rem;
+        height: 0.85rem;
+        border: 1px solid #000000;
+    }
+
+    .quantity-cell {
+        width: 4.5rem !important;
+        min-width: 4.5rem !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+    }
+
+    .notes-cell {
+        width: 35% !important;
+        white-space: normal !important;
+    }
+
+    /* Docs app shell */
+    .dashboard {
+        position: static !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    .main-content {
+        overflow: visible !important;
+    }
+
+    /* Printable article documents (e.g. consultant CV).
+       Print viewports are often <768px, so these !important rules keep the
+       on-screen desktop article (photo beside header, half-width columns)
+       instead of the phone stack. Component `@media screen` queries also
+       exclude print. Do not force flex on every `article` — help/docs pages
+       are block prose. */
+    article {
+        font-family: var(--font-family, Arial, Helvetica, sans-serif);
+        color: #000000 !important;
+        position: relative;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    article:has(.consultant-top-row) {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: none !important;
+        max-width: none;
+    }
+
+    article li,
+    article span,
+    article a {
+        font-size: 0.9rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .consultant-header-details-label {
+        gap: 6px;
+    }
+
+    .consultant-header {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 !important;
+        gap: 4px;
+        justify-content: space-between;
+        min-height: 170px;
+    }
+
+    .consultant-header-content {
+        gap: 8px;
+    }
+
+    .consultant-header-title {
+        margin: 0;
+        line-height: 1;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1.5rem !important;
+        font-weight: 700 !important;
+        color: #000000;
+    }
+
+    .consultant-section > h2 {
+        font-size: 1.125rem !important;
+    }
+
+    .consultant-header-description {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        line-height: 1;
+        font-size: 1rem;
+        font-weight: 400;
+        color: #000000;
+    }
+
+    .consultant-top-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 170px;
+    }
+
+    .consultant-header-image {
+        width: 170px !important;
+        height: 170px !important;
+        flex: 0 0 170px !important;
+        margin: 0 !important;
+        object-fit: cover;
+        filter: grayscale(100%);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .consultant-summary {
+        width: 100%;
+        flex: 0 0 100%;
+    }
+
+    .consultant-section-half {
+        width: calc(50% - var(--spacing-md) / 2) !important;
+        flex: 0 0 calc(50% - var(--spacing-md) / 2) !important;
+        min-width: 0 !important;
+    }
+
+    .consultant-header-details a {
+        color: #000000;
+    }
+
+    /* GeoTeams aside print (documents, checklists, …).
+       Aside lives inside dashboard `main` (.sidebar-wrapper), not as a
+       dashboard sibling — never hide `main` with `> :not(aside)`.
+       Team settings nest Wrapper→Main→Wrapper→Aside; hiding every
+       `.sidebar-main` blanks the outer Main that wraps the aside. */
+    .dashboard:has(aside) {
+        position: static !important;
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+        width: auto !important;
+        max-width: none !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+    }
+
+    .dashboard:has(aside) > :not(main) {
+        display: none !important;
+    }
+
+    .dashboard:has(aside) main {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .dashboard:has(aside) .sidebar-wrapper {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Keep ancestor list panes that contain the open aside. */
+    .dashboard:has(aside) .sidebar-main:has(aside) {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+        flex: none !important;
+    }
+
+    /* Hide only the list pane that shares a wrapper with the aside. */
+    .dashboard:has(aside) .sidebar-wrapper:has(> aside) > .sidebar-main {
+        display: none !important;
+    }
+
+    /* Team / collection filter drawers — not part of the printed detail. */
+    .dashboard:has(aside) .sidebar {
+        display: none !important;
+    }
+
+    .dashboard:has(aside) aside {
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        border: none !important;
+        transform: none !important;
+        color: #000000 !important;
+        background: transparent !important;
+    }
+
+    .dashboard:has(aside) .aside-content {
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        color: #000000 !important;
+    }
+
+    .dashboard:has(aside) .aside-content * {
+        color: #000000 !important;
+        background-color: transparent !important;
+    }
+}

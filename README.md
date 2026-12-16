@@ -1,22 +1,49 @@
 # @austererisk/design
 
-Minimal monochrome Svelte design primitives for Austere Risk apps. The system is
-flat, compact on desktop, and built on a small shared token set.
+Shared Svelte 5 UI package for Austere Risk apps: design tokens, global styles,
+bits-ui primitives, app-agnostic components, and SSR-safe layouts. The package
+is app-agnostic; app-specific layout and behavior stay in each app.
 
-The package is app-agnostic. It holds shared base styles and generic controls.
-App-specific layout, routes, forms, and behavior stay in each app.
+See [DESIGN.md](./DESIGN.md) for the design system rules and component usage
+guidelines.
 
 ## Install
 
-Import the GitHub repository in an app `package.json`:
+Use the package from a local checkout while developing:
 
 ```json
 {
   "dependencies": {
-    "@austererisk/design": "github:austererisk/design#v0.9.0"
+    "@austererisk/design": "link:../design"
   }
 }
 ```
+
+Import the global stylesheet once, before app styles:
+
+```svelte
+<script lang="ts">
+  import '@austererisk/design/styles/global.css';
+</script>
+```
+
+Set the theme on the root element:
+
+```html
+<html data-theme="light"></html>
+```
+
+Use `dark` for dark mode.
+
+## Imports
+
+The package exports source files directly:
+
+- `@austererisk/design/styles` and `@austererisk/design/styles/*`
+- `@austererisk/design/primitives/*`
+- `@austererisk/design/components/*`
+- `@austererisk/design/layouts/*`
+- `@austererisk/design/lib/*`
 
 Use `@tabler/icons-svelte-runes` for icons:
 
@@ -24,177 +51,101 @@ Use `@tabler/icons-svelte-runes` for icons:
 import IconPlus from '@tabler/icons-svelte-runes/icons/plus';
 ```
 
-## Base styles
-
-Import the base once, before app styles:
+## Examples
 
 ```svelte
 <script lang="ts">
-  import '@austererisk/design/base.css';
+  import Shell from '@austererisk/design/layouts/Shell.svelte';
+  import Button from '@austererisk/design/primitives/buttons/Button.svelte';
+  import Card from '@austererisk/design/primitives/card/Card.svelte';
+  import TextField from '@austererisk/design/primitives/fields/TextField.svelte';
+  import Textarea from '@austererisk/design/primitives/fields/Textarea.svelte';
+  import SelectField from '@austererisk/design/primitives/fields/SelectField.svelte';
+  import CheckBox from '@austererisk/design/primitives/CheckBox.svelte';
+  import ToggleGroup from '@austererisk/design/primitives/ToggleGroup.svelte';
+  import Tabs from '@austererisk/design/primitives/Tabs.svelte';
+  import DropdownMenu from '@austererisk/design/primitives/DropdownMenu.svelte';
+  import Table from '@austererisk/design/primitives/table/Table.svelte';
 </script>
+
+<Button label="Save" variant="primary" onclick={save} />
 ```
 
-`base.css` starts with a reset. It provides monochrome light and dark tokens,
-one border style, one non-circular radius, dense desktop controls, fast
-transitions, flat surfaces, thin scrollbars, a focus ring, disabled opacity,
-reduced-motion handling, and small utilities such as `.sr-only` and
-`.field-error`.
-
-Set the color scheme on the root element:
-
-```html
-<html data-theme="light"></html>
+```svelte
+<Shell variant="dashboard">
+  {#snippet header()}Header{/snippet}
+  {#snippet sidebar()}Navigation{/snippet}
+  {#snippet main()}Content{/snippet}
+</Shell>
 ```
 
-Use `dark` for dark mode. Omit `data-theme` to follow the system preference. Add
-a color-scheme meta tag so the browser matches native controls:
-
-```html
-<meta name="color-scheme" content="light dark" />
-```
-
-### Vite CSS target
-
-The package uses `light-dark()` and `color-mix()`. Set a modern CSS target in
-the app Vite config:
-
-```ts
-// vite.config.ts
-export default defineConfig({
-  build: {
-    cssTarget: ['chrome123', 'safari17.5', 'firefox120']
-  }
-});
-```
-
-Without this, Lightning CSS can rewrite `light-dark()` into invalid adjacent
-`var()` values, which breaks scheme-aware colors.
-
-## Components
+Rich text uses ProseKit with the shared `.prose` styles:
 
 ```svelte
 <script lang="ts">
-  import Button from '@austererisk/design/components/Button';
-  import Field from '@austererisk/design/components/Field';
-  import Input from '@austererisk/design/components/Input';
+  import RichTextEditor from '@austererisk/design/components/rich-text/RichTextEditor.svelte';
+  import type { RichTextContent } from '@austererisk/design/lib/rich-text.ts';
+
+  let editor = $state<{ getContent(): RichTextContent } | null>(null);
+  const content: RichTextContent = {
+    type: 'doc',
+    content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] }]
+  };
 </script>
 
-<Field label="Name">
-  <Input />
-</Field>
-<Button variant="primary">Save</Button>
+<RichTextEditor bind:this={editor} {content} editable />
 ```
 
-Available components:
+`editable` is read when the editor mounts; remount to switch between editable
+and read-only. Call `editor?.getContent()` to read document JSON for saving.
 
-- `Button` — `variant="secondary" | "primary" | "destructive"`, `fullWidth`.
-  Secondary is the default and has no outline. Primary is outlined.
-  Destructive is inverted monochrome.
-- `IconButton` — `label`, square icon button with no border.
-- `SegmentedControl` — Bits UI `ToggleGroup` with `items`, `value`, `label`,
-  `onValueChange`.
-- `Tabs` — Bits UI `Tabs` with `items`, `value`, `label`, `onValueChange`, and
-  a `content` snippet that receives each item.
-- `Field` — label, layout, and error wrapper. It does not style descendant
-  controls; use the control components and connect errors with `aria-invalid`
-  and `aria-describedby`.
-- `Input` — Bits UI text input with a bindable `value`.
-- `PinInput` — Bits UI PIN input with a bindable `value`, `maxlength`, numeric
-  pattern by default, `invalid` and `disabled` states.
-- `Textarea` — Bits UI textarea with a bindable `value`.
-- `Checkbox` — Bits UI checkbox with optional `label` and a bindable `checked`
-  state.
-- `Select` — Bits UI single select with `items`, a bindable `value`, optional
-  `label` and `placeholder`, `disabled`, `invalid`, `name`, and
-  `onValueChange`.
-- `Dialog` — Bits UI dialog shell with `open`, `title`, `description`,
-  `escapeKeydownBehavior`, `interactOutsideBehavior`.
-- `DialogClose` — close button bridge for `Dialog`.
-- `DialogActions` — right-aligned action row.
-- `Sheet` — side sheet with `side`, `title`, `description`, `actions`, and
-  `onClose`.
-- `MenuRoot`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuSeparator` — Bits
-  UI dropdown menu root, trigger, content, items, and separator.
-- `Table` — bordered table shell with a hidden caption, sticky header, and row
-  states via `data-selected` and `data-name-column`.
+Shared dialog, breadcrumb and settings building blocks:
 
-Menus use `MenuRoot` and `MenuTrigger` for the Bits UI root and trigger.
+```svelte
+<script lang="ts">
+  import Breadcrumbs from '@austererisk/design/components/chrome/Breadcrumbs.svelte';
+  import ConfirmDialog from '@austererisk/design/components/dialogs/ConfirmDialog.svelte';
+  import SettingsPage from '@austererisk/design/components/settings/SettingsPage.svelte';
+  import SettingsNav from '@austererisk/design/components/settings/SettingsNav.svelte';
+  import Dialog from '@austererisk/design/primitives/dialog/Dialog.svelte';
+  import IconHome from '@tabler/icons-svelte-runes/icons/home-2';
 
-## Styling hooks
+  let confirmOpen = $state(false);
+  const items = [
+    { label: 'Home', url: '/', icon: IconHome },
+    { label: 'Settings', url: '/settings' },
+    { label: 'General' }
+  ];
+  const sections = [
+    { label: 'General', href: '/settings/general' },
+    { label: 'Members', href: '/settings/members' }
+  ];
+</script>
 
-Components wrap Bits UI primitives where one exists. Styling uses stable
-`data-*` attributes, not internal Bits UI classes.
-
-```css
-[data-button-root][data-variant='primary'] {
-  border: var(--border);
-}
-
-[data-design-dialog-content] {
-  border: var(--border);
-  background: var(--color-bg);
-}
-
-[data-design-menu-item][data-highlighted] {
-  background: var(--color-hover);
-}
-
-[data-design-menu-item][data-destructive] {
-  font-weight: var(--font-weight-medium);
-}
+<Breadcrumbs {items} />
+<SettingsPage>
+  <SettingsNav items={sections} activePath="/settings/general" />
+</SettingsPage>
+<Dialog bind:open={confirmOpen} title="Title" description="Description">Body</Dialog>
+<ConfirmDialog
+  bind:open={confirmOpen}
+  title="Delete item"
+  description="This cannot be undone."
+  confirmLabel="Delete"
+  onConfirm={remove}
+/>
 ```
 
-Custom components expose data attributes in the same style:
+`Dialog` wraps the native `<dialog>` element with `showModal()` and a
+`bind:open` state. `ConfirmDialog` adds the shared error slot and Cancel /
+confirm actions. `SettingsPage` owns page padding and spacing;
+`SettingsNav` uses `NavLink`.
 
-- `Field` — `data-field`, `data-field-label`, `data-field-error`, `data-invalid`
-- `DialogActions` — `data-dialog-actions`
-- `Dialog` — `data-design-dialog-overlay`, `data-design-dialog-content`,
-  `data-design-dialog-title`, `data-design-dialog-description`
-- `MenuContent` / `MenuItem` / `MenuSeparator` — `data-design-menu-content`,
-  `data-design-menu-item`, `data-design-menu-separator`
-- `IconButton` — `data-icon-button`
-- `SegmentedControl` — `data-segmented-control`, `data-segmented-item`
-- `Tabs` — `data-design-tabs`, `data-design-tabs-list`,
-  `data-design-tabs-trigger`, `data-design-tabs-content`
-- `Input` — `data-input-root`
-- `PinInput` — `data-pin-input-field`, `data-pin-input-cells`,
-  `data-pin-input-caret`; Bits UI `data-pin-input-cell` scoped by the field
-- `Textarea` — `data-textarea-root`
-- `Checkbox` — `data-checkbox-field`, `data-checkbox-label`,
-  `data-checkbox-root`
-- `Select` — `data-design-select`, `data-design-select-label`,
-  `data-design-select-trigger`, `data-design-select-chevron`,
-  `data-design-select-content`, `data-design-select-viewport`,
-  `data-design-select-item`
-- `Table` — `data-design-table`
-- `Button` — `data-variant`, `data-full-width`
+## Scripts
 
-Do not rely on component class names. They are not styling API.
+Run from the package directory with Bun:
 
-## Development
-
-```sh
-bun install
-bun run dev
-bun run check
-```
-
-The playground is at `http://127.0.0.1:5174`.
-
-## Design rules
-
-- Prefer Bits UI primitives. Build a custom component only when Bits UI has no
-  equivalent.
-- Style Bits UI parts through stable `data-*` and state attributes, not internal
-  classes.
-- Give custom components data attributes in the same style.
-- Use the tokens in `base.css`. Add a token only for a real gap, and remove
-  tokens that are no longer used.
-- Keep the visual system monochrome and flat. Use `--border`, `--radius`,
-  `--color-bg`, and `--transition`. Do not add box shadows or extra border and
-  background colors.
-- Use `@tabler/icons-svelte-runes` for icons.
-- Keep props and variants small. Add them when a second app needs them.
-- Do not add app names, routes, copy, or behavior to this package.
-
-See `AGENT.md` for the full rules and the new-component checklist.
+- `bun run dev` — development playground
+- `bun run check` — svelte-check
+- `bun run test` — Vitest
+- `bun run build` — playground production build

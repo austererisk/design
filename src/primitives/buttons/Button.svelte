@@ -1,0 +1,211 @@
+<script lang="ts">
+    import type { ButtonVariant, SeverityTypes } from "../../lib/types/ui.js";
+    import type { HTMLAttributes } from "svelte/elements";
+    import type { UnpluginIcon } from "../../lib/types/ui.js";
+
+    type Props = {
+        label: string;
+        icon?: UnpluginIcon | undefined;
+        svg?: string | undefined;
+        href?: string | undefined;
+        loading?: boolean | undefined;
+        disabled?: boolean | undefined;
+        variant?: ButtonVariant | undefined;
+        severity?: SeverityTypes | undefined;
+        /** `sm` matches compact table/action chrome; default is the standard control height. */
+        size?: "default" | "sm" | undefined;
+        onclick?: ((event: MouseEvent) => unknown) | undefined;
+        fullWidth?: boolean | undefined;
+        /** Icon + label start-aligned (full-width sidebar triggers). Default centers. */
+        alignLeft?: boolean | undefined;
+        type?: "button" | "submit" | "reset" | undefined;
+        target?: string | undefined;
+    } & Omit<HTMLAttributes<HTMLElement>, "label" | "type" | "onclick">;
+    const {
+        label,
+        icon: Icon,
+        svg,
+        href,
+        onclick,
+        loading,
+        disabled,
+        variant = "default",
+        severity = "default",
+        size = "default",
+        fullWidth = false,
+        alignLeft = false,
+        type = "button",
+        target,
+        ...props
+    }: Props = $props();
+
+    const opensNewTab = $derived(Boolean(href?.startsWith("http")));
+
+    function handleClick(e: MouseEvent) {
+        if (loading || disabled) {
+            e.preventDefault();
+            return;
+        }
+
+        void onclick?.(e);
+    }
+</script>
+
+{#snippet iconComponent()}
+    {#if Icon}
+        <Icon />
+    {/if}
+
+    {#if svg}
+        {@html svg}
+    {/if}
+{/snippet}
+
+{#if href && !loading && !disabled}
+    <a
+        {href}
+        target={target ?? (opensNewTab ? "_blank" : undefined)}
+        rel={opensNewTab ? "noopener noreferrer" : undefined}
+        data-variant={variant}
+        data-severity={severity}
+        data-size={size}
+        data-full-width={fullWidth}
+        data-align-left={alignLeft}
+        {...props}
+    >
+        {@render iconComponent()}
+        {label}
+    </a>
+{:else}
+    <button
+        {type}
+        data-variant={variant}
+        data-severity={severity}
+        data-size={size}
+        onclick={handleClick}
+        data-full-width={fullWidth}
+        data-align-left={alignLeft}
+        disabled={loading || disabled}
+        {...props}
+    >
+        {@render iconComponent()}
+        {label}
+    </button>
+{/if}
+
+<style>
+    :is(button, a) {
+        all: unset;
+        box-sizing: border-box;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: var(--gap-button);
+        border-radius: var(--border-radius);
+        border: var(--border-width) solid;
+        font-size: var(--font-size-button);
+        font-weight: var(--font-weight-bold);
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        max-width: 100%;
+        text-decoration: none;
+        /* Grid/flex parents stretch items; a control keeps its content width unless fullWidth. */
+        justify-self: start;
+
+        & :global(svg) {
+            flex-shrink: 0;
+            display: block;
+            width: var(--icon-size-button);
+            height: var(--icon-size-button);
+            color: inherit;
+        }
+        &:hover {
+            opacity: var(--opacity-hover);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    /* Variant styles - shape, borders, padding */
+    [data-variant="default"] {
+        height: var(--height-button);
+        min-height: var(--height-button);
+        padding: var(--padding-button);
+        border: var(--border-width) solid;
+        transition: var(--transition-hover);
+
+        &:active {
+            opacity: var(--opacity-hover);
+        }
+    }
+
+    [data-variant="transparent"] {
+        height: var(--height-button);
+        min-height: var(--height-button);
+        padding: var(--padding-button);
+        border: var(--border-width) solid transparent;
+        background-color: transparent;
+        transition: var(--transition-hover);
+
+        &:active {
+            opacity: var(--opacity-hover);
+        }
+    }
+
+    [data-variant="text"] {
+        height: auto;
+        padding: 0;
+        border: none;
+        background-color: transparent;
+    }
+
+    /*
+	 * Stretch across a column stack (v-stack). Do not use `flex: 1` — in a
+	 * column that grows/shrinks height, and with `overflow: hidden` flex min
+	 * size can collapse below `--height-button` (e.g. accordion content).
+	 */
+    [data-full-width="true"] {
+        width: 100%;
+        justify-self: stretch;
+        flex-shrink: 0;
+        align-self: stretch;
+    }
+
+    [data-align-left="true"] {
+        justify-content: flex-start;
+    }
+
+    [data-size="sm"] {
+        height: var(--height-action-button);
+        min-height: var(--height-action-button);
+        padding: 0 var(--spacing-sm);
+        font-size: var(--font-size-sm);
+        gap: var(--spacing-xs);
+    }
+
+    /* Filled severity: styles/src/severity.css */
+    [data-severity="default"]:not([data-variant="primary"]):not(
+            [data-variant="default"]
+        ):not([data-variant="transparent"]) {
+        color: var(--color-text-secondary);
+    }
+
+    [data-variant="primary"] {
+        height: var(--height-button);
+        min-height: var(--height-button);
+        padding: var(--padding-button);
+        border: var(--border-default);
+        color: var(--color-white);
+        background-color: var(--color-primary);
+        transition: var(--transition-hover);
+
+        &:active {
+            opacity: var(--opacity-hover);
+        }
+    }
+</style>

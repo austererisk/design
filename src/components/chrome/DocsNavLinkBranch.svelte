@@ -1,0 +1,155 @@
+<script lang="ts">
+	import type { SidebarNavLink } from '../../lib/types/configs.js';
+	import { isActive } from '../../lib/helpers/isActive.js';
+	import { navlinksStore } from '../../lib/store/navlinks.svelte.js';
+	import ChevronDownIcon from "@tabler/icons-svelte-runes/icons/chevron-down";
+	import NavLinkBranch from "./DocsNavLinkBranch.svelte";
+
+	type Props = {
+		link: SidebarNavLink;
+		depth?: number | undefined;
+		onclick?: (() => void) | undefined;
+		currentPath?: string | undefined;
+	};
+
+	const { link, depth = 0, onclick, currentPath = "" }: Props = $props();
+
+	function hasActiveDescendant(item: SidebarNavLink): boolean {
+		return (item.children ?? []).some(
+			(child) =>
+				isActive(child.href, currentPath, true) || hasActiveDescendant(child),
+		);
+	}
+
+	function isLinkExpanded(item: SidebarNavLink) {
+		return navlinksStore.isExpanded(item.href, hasActiveDescendant(item));
+	}
+
+	function toggleExpanded(event: MouseEvent, item: SidebarNavLink) {
+		event.preventDefault();
+		event.stopPropagation();
+		navlinksStore.toggle(item.href, hasActiveDescendant(item));
+	}
+</script>
+
+{#if link.children?.length}
+	{@const expanded = isLinkExpanded(link)}
+	<div class="nav-branch">
+		<div class="parent-row">
+			<a
+				href={link.href}
+				data-active={isActive(link.href, currentPath, true)}
+				class:parent={depth === 0}
+				class:child={depth > 0}
+				style:--depth={depth}
+				target={link.newTab ? "_blank" : undefined}
+				rel={link.newTab ? "noopener noreferrer" : undefined}
+				{...onclick ? { onclick } : {}}
+			>
+				{link.label}
+			</a>
+			<button
+				type="button"
+				class="expand-toggle"
+				class:expanded
+				aria-expanded={expanded}
+				aria-label="{expanded ? 'Collapse' : 'Expand'} {link.label}"
+				onclick={(event) => toggleExpanded(event, link)}
+			>
+				<ChevronDownIcon />
+			</button>
+		</div>
+		{#if expanded}
+			<div class="v-stack child-links">
+				{#each link.children as child (child.href)}
+					<NavLinkBranch link={child} depth={depth + 1} {onclick} {currentPath} />
+				{/each}
+			</div>
+		{/if}
+	</div>
+{:else}
+	<a
+		href={link.href}
+		data-active={isActive(link.href, currentPath, true)}
+		class:parent={depth === 0}
+		class:child={depth > 0}
+		style:--depth={depth}
+		target={link.newTab ? "_blank" : undefined}
+		rel={link.newTab ? "noopener noreferrer" : undefined}
+		{...onclick ? { onclick } : {}}
+	>
+		{link.label}
+	</a>
+{/if}
+
+<style>
+	a {
+		text-decoration: none;
+		color: var(--color-text-secondary);
+		border-radius: var(--border-radius);
+		padding: var(--padding-navlink);
+		height: var(--height-navlink);
+		line-height: var(--height-navlink);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		min-width: 0;
+		&[data-active="true"] {
+			background-color: var(--color-bg-action);
+			color: var(--color-text-primary);
+		}
+		&:hover {
+			background-color: var(--color-bg-action);
+		}
+	}
+
+	.parent-row {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-xs);
+		min-width: 0;
+	}
+
+	.parent-row a {
+		flex: 1;
+	}
+
+	.expand-toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: var(--height-navlink);
+		height: var(--height-navlink);
+		padding: 0;
+		border: none;
+		border-radius: var(--border-radius);
+		background: transparent;
+		color: var(--color-text-secondary);
+		cursor: pointer;
+
+		&:hover {
+			background-color: var(--color-bg-action);
+			color: var(--color-text-primary);
+		}
+
+		:global(svg) {
+			transition: transform 150ms ease;
+		}
+
+		&.expanded :global(svg) {
+			transform: rotate(180deg);
+		}
+	}
+
+	a.parent {
+		font-weight: var(--font-weight-bold);
+	}
+
+	a.child {
+		margin-left: calc(var(--spacing-sm) * var(--depth));
+		font-size: var(--font-size-sm);
+		height: 24px;
+		line-height: 24px;
+	}
+</style>

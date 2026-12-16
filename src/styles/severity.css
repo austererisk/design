@@ -1,0 +1,54 @@
+/*
+ * Filled severity surfaces (notices, toasts, default/transparent buttons).
+ * Menu items stay text-only in menu.css. TableActionButton / variant=text
+ * stay color-only in their scoped styles.
+ */
+
+.message-block[data-severity="error"],
+.alert[data-severity="error"],
+:is(button, a)[data-variant="default"][data-severity="error"],
+:is(button, a)[data-variant="transparent"][data-severity="error"] {
+	background-color: var(--color-bg-error);
+	border-color: var(--color-text-error);
+	color: var(--color-text-error);
+}
+
+.message-block[data-severity="warning"],
+.alert[data-severity="warning"],
+:is(button, a)[data-variant="default"][data-severity="warning"],
+:is(button, a)[data-variant="transparent"][data-severity="warning"] {
+	background-color: var(--color-bg-warning);
+	border-color: var(--color-text-warning);
+	color: var(--color-text-warning);
+}
+
+.message-block[data-severity="success"],
+.alert[data-severity="success"],
+:is(button, a)[data-variant="default"][data-severity="success"],
+:is(button, a)[data-variant="transparent"][data-severity="success"] {
+	background-color: var(--color-bg-success);
+	border-color: var(--color-text-success);
+	color: var(--color-text-success);
+}
+
+.message-block[data-severity="info"],
+.alert[data-severity="info"],
+:is(button, a)[data-variant="default"][data-severity="info"],
+:is(button, a)[data-variant="transparent"][data-severity="info"] {
+	background-color: var(--color-bg-info);
+	border-color: var(--color-text-info);
+	color: var(--color-text-info);
+}
+
+.message-block[data-severity="default"] {
+	background-color: var(--color-bg-secondary);
+	color: var(--color-text-secondary);
+}
+
+.alert[data-severity="default"],
+.alert[data-severity="confirm"],
+:is(button, a)[data-variant="default"][data-severity="default"],
+:is(button, a)[data-variant="transparent"][data-severity="default"] {
+	border-color: var(--color-border);
+	color: var(--color-text-secondary);
+}

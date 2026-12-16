@@ -1,0 +1,45 @@
+:root {
+
+    /* Tablet */
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+        --font-size-xs: 0.8125rem;
+        --font-size-sm: 0.9375rem;
+        /* md follows --root-font-size. Add an input-specific 16px floor if iOS zoom matters. */
+        --font-size-md: 1rem;
+        --font-size-label: var(--font-size-md);
+        --font-size-button: var(--font-size-md);
+        --font-size-breadcrumb: var(--font-size-md);
+
+        /* Height */
+        --height-header: 52px;
+        --height-breadcrumbs: 44px;
+        /* 40px touch-target floor. */
+        --height-button: 40px;
+        --height-menu-item: 32px;
+        --height-action-button: 32px;
+        --height-toggle: 28px;
+        --height-navlink: 32px;
+        --height-field: 40px;
+        --height-field-card: calc(var(--height-field) - var(--spacing-md));
+        --height-row: 38px;
+        --height-footer: calc(var(--spacing-sm) * 2 + var(--bottom-drawer-button-height) - var(--border-width));
+        --height-table-head: 28px;
+
+        /* Spacing */
+        --spacing-xs: 6px;
+        --spacing-sm: 12px;
+        --spacing-md: 16px;
+        --spacing-lg: 24px;
+        --spacing-xl: 32px;
+        --spacing-2xl: 40px;
+        --spacing-prose: 1.25rem;
+
+        /* Padding */
+        --table-cell-padding: 0 var(--spacing-sm);
+        --padding-button: 0 var(--spacing-md);
+        --padding-navlink: 0 var(--spacing-sm);
+        --padding-sidebar: var(--spacing-md);
+        --padding-field: 0 var(--spacing-sm);
+
+    }
+}

@@ -1,0 +1,63 @@
+<script lang="ts">
+	type Props = {
+		title: string;
+		description: string;
+		image?: string | undefined;
+	};
+	const { title, description, image }: Props = $props();
+</script>
+
+<div class="page-hero">
+	<div class="page-hero-content">
+		<h1>{title}</h1>
+		<p class="page-hero-description">{description}</p>
+	</div>
+	{#if image}
+		<img class="page-header-image" src={image} alt={title} />
+	{/if}
+</div>
+
+<style>
+	.page-hero {
+		display: flex;
+		gap: var(--spacing-xl);
+
+		@media (max-width: 768px) {
+			flex-direction: column;
+		}
+	}
+
+	.page-hero-content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-xs);
+		justify-content: center;
+	}
+
+	.page-hero h1 {
+		margin: 0;
+		line-height: var(--line-height-heading);
+		font-size: 2.75rem;
+		font-weight: var(--font-weight-bold);
+		color: var(--color-primary);
+	}
+
+	.page-hero-description {
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-normal);
+		line-height: var(--line-height-prose);
+		margin: 0;
+	}
+
+	.page-header-image {
+		object-fit: cover;
+		object-position: center;
+		height: auto;
+		max-width: 250px;
+		width: 100%;
+		@media (max-width: 768px) {
+			max-width: 100%;
+		}
+	}
+</style>

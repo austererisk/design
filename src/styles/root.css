@@ -1,0 +1,403 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: light dark;
+
+    /* Font */
+    --font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji;
+    --font-weight-normal: 400;
+    --font-weight-bold: 500;
+    --font-weight-button: var(--font-weight-bold);
+    /* Per-app rem base. Apps override this in their index.css (e.g. 14px). */
+    --root-font-size: 16px;
+
+    /*
+     * Display type is fluid: min/max are rem (so they follow --root-font-size),
+     * the preferred value adds a small amount of viewport width.
+     * Body/UI sizes stay fixed per breakpoint for readability and input zoom.
+     */
+    --font-size-lg: clamp(1.125rem, 1.06rem + 0.25vi, 1.2rem);
+    --font-size-xl: clamp(1.25rem, 1.15rem + 0.35vi, 1.425rem);
+    --font-size-2xl: clamp(1.5rem, 1.46rem + 0.15vi, 1.55rem);
+    --font-size-3xl: clamp(1.75rem, 1.65rem + 0.4vi, 1.875rem);
+    --font-size-4xl: clamp(2rem, 1.85rem + 0.55vi, 2.25rem);
+
+    /* Line Heights */
+    --line-height: normal;
+    --line-height-prose: 1.5;
+    --line-height-heading: 1.2;
+    /* Single-line ellipsis — never use line-height: 1 with overflow:hidden on text (clips g, p, y). */
+    --line-height-truncate: 1.25;
+
+    /* Height */
+    /* Note: --height-header and --height-breadcrumbs are defined in responsive files (breakpoint-mobile.css, breakpoint-tablet.css, breakpoint-desktop.css) */
+    /* Note: --height-footer for mobile (bottom drawer) is defined in breakpoint-mobile.css */
+    --height-footer: var(--height-header);
+    --bottom-drawer-button-height: calc(var(--height-header) * 0.92);
+    --height-checkbox: 1.375rem;
+    --height-menu-item: 32px;
+    --height-header-website: 64px;
+    --height-header-website-marketing: 90px;
+
+    /* Width */
+    --width-drawer: 260px;
+    --width-drawer-docs: 350px;
+    /* Icon-only table actions — match button height so touch targets stay square. */
+    --width-button: var(--height-button);
+
+    /* Opacity */
+    --opacity-disabled: 0.5;
+    --opacity-hover: 0.8;
+
+    /* Border */
+    --border-radius: 4px;
+    --border-width: 1px;
+    --border-width-thin: 0.5px;
+    --border-default: var(--border-width) solid var(--color-border);
+
+    /* Transition */
+    --transition-hover: opacity 0.035s ease-in-out;
+
+    /* Z-index
+       BlankPage (auth / create-join) uses `--z-index-progress`. Modals and
+       alerts must stack above that or they open invisibly behind onboarding.
+       Portaled selects/menus use `--z-index-dropdown` above modal content.
+       Persistent shell chrome (header, breadcrumbs, bottom nav) uses
+       `--z-index-shell` above page dropdowns so open selects in Main/Aside do
+       not paint over the team header. Alerts and tooltips stay on top. */
+    --z-index-progress: 1003;
+    --z-index-modal-overlay: 1004;
+    --z-index-modal: 1005;
+    --z-index-dropdown: 1006;
+    --z-index-shell: 1007;
+    --z-index-alert: 1008;
+    --z-index-tooltip: 1009;
+
+    /* Modal chrome — fixed across breakpoints (not breakpoint spacing tokens). */
+    --spacing-modal-padding: 24px;
+    --spacing-modal-section-gap: 24px;
+    --spacing-modal-title-icon-gap: 10px;
+
+    /* Universal Colors */
+    --color-white: rgb(255, 255, 255);
+
+    /* Icon Size + stroke (Tabler outline). Unitless 1.5 — do not use px. */
+    --icon-size-default: 18px;
+    --icon-size-button: calc(var(--height-button) * 0.475);
+    --icon-stroke-width: 1.5;
+
+    --gap-button: 11px;
+    /* Focus */
+    --color-focus: var(--color-text-primary);
+}
+
+html,
+body {
+    font-optical-sizing: auto;
+    font-weight: var(--font-weight-normal);
+    font-style: normal;
+    background-color: var(--color-bg-primary, Canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    line-height: var(--line-height);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    text-size-adjust: 100%;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+}
+
+/* rem root. Apps override --root-font-size per brand. */
+html {
+    font-size: var(--root-font-size);
+}
+
+body {
+    font-size: var(--font-size-md);
+}
+
+#root {
+    /* fallback for older browsers */
+    height: 100vh;
+    /* modern browsers */
+    height: 100svh;
+}
+
+/**
+ * Outline Tabler icons from `@tabler/icons-svelte-runes`. Icons set `width`/`height`
+ * to `1.2em` on the `<svg>`, which follows an unscaled parent font. Size them
+ * from `--icon-size-default`. A more specific
+ * rule (`--icon-size-button`, and the other icon size tokens) still wins.
+ * Iconify puts `stroke` on inner shapes, not the `<svg>`. Do not set a local
+ * `stroke-width`.
+ */
+svg[viewBox="0 0 24 24"] {
+    width: var(--icon-size-default);
+    height: var(--icon-size-default);
+}
+
+svg[viewBox="0 0 24 24"] [stroke="currentColor"] {
+    stroke-width: var(--icon-stroke-width);
+}
+
+/* Default icon color for buttons and nav anchors. Severity and primary keep their own color. */
+button:not([data-severity="error"]):not([data-severity="warning"]):not([data-severity="success"]):not([data-severity="info"]):not([data-variant="primary"]) svg[viewBox="0 0 24 24"],
+a[data-variant]:not([data-severity="error"]):not([data-severity="warning"]):not([data-severity="success"]):not([data-severity="info"]):not([data-variant="primary"]) svg[viewBox="0 0 24 24"],
+a[data-active]:not(:has(.avatar)) svg[viewBox="0 0 24 24"] {
+    color: var(--color-text-secondary);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Disabled interactive chrome (buttons / links / Card). Not bare `:disabled`
+ * — that would dim native inputs and select items. */
+button:disabled,
+a[aria-disabled="true"],
+.disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/** Let a wrapper (e.g. `<form>`) disappear from layout so children join the parent grid. */
+.contents {
+    display: contents;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Shared typography utilities (app-neutral). Keep values on the tokens. */
+.text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.text-sm {
+    font-size: var(--font-size-sm);
+}
+
+.text-muted {
+    color: var(--color-text-secondary);
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Visually hidden but available to assistive technology. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: var(--line-height-truncate);
+}
+
+/** Hide on phone widths; keep the node in the DOM for tablet/desktop (see frontend review). */
+@media screen and (max-width: 768px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/** Hide on tablet/desktop; keep the node in the DOM for phones. */
+@media screen and (min-width: 769px) {
+    .hide-desktop {
+        display: none !important;
+    }
+}
+
+/** Hide below large sidebar / desktop drawer width (`viewport.isDesktop`, <1025px). */
+@media screen and (max-width: 1024px) {
+    .hide-until-lg {
+        display: none !important;
+    }
+}
+
+/** Hide at large sidebar / desktop drawer width (`viewport.isDesktop`, ≥1025px). */
+@media screen and (min-width: 1025px) {
+    .hide-lg {
+        display: none !important;
+    }
+}
+
+html,
+body,
+div,
+h1,
+h2,
+h3,
+h4,
+h5,
+img,
+span {
+    margin: 0;
+    padding: 0;
+    /* box-sizing already set by * selector above */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: var(--font-weight-bold);
+    text-wrap: balance;
+}
+
+span,
+p {
+    font-family: var(--font-family);
+    font-size: var(--font-size-md);
+}
+
+.spacer {
+    flex: 1;
+    min-width: 0;
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+}
+
+hr {
+    border: 0;
+    border-top: var(--border-default);
+    margin: 0;
+}
+
+/*
+ * Skip link: first element in an app layout. Parked offscreen until it takes
+ * keyboard focus, then pinned above all chrome.
+ */
+.skip-link {
+    position: fixed;
+    top: var(--spacing-md);
+    left: var(--spacing-md);
+    z-index: var(--z-index-tooltip);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-bg-modal);
+    color: var(--color-text-primary);
+    border: var(--border-default);
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    transform: translateY(calc(-100% - var(--spacing-md)));
+}
+
+.skip-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    transform: none;
+}
+
+/*
+ * Width constraint for readable line length. Put .scroll-y on a full-width ancestor
+ * so the scrollbar sits on the viewport edge; nest .container inside that region.
+ */
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+
+}
+
+.full-width {
+    width: 100%;
+}
+
+li {
+    font-size: var(--font-size-md);
+}
+
+small,
+label {
+    font-size: var(--font-size-label);
+    color: var(--color-text-secondary);
+}
+
+input {
+    font-size: var(--font-size-md);
+    font-family: var(--font-family);
+}
+
+.relative {
+    position: relative;
+}
+
+/*
+ * Vertical scroll region. Reserve gutter space so .container (margin: 0 auto) does not
+ * shift horizontally when overflow appears between routes.
+ */
+.scroll-y {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+/* Scrollbars: standard properties first; WebKit pseudo-elements only as a
+   fallback, because a non-auto scrollbar-color/width disables them. Thumb is
+   ≥3:1 against both the track and the page background (WCAG 1.4.11). */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb, #767676) var(--scrollbar-track, #eeeeee);
+}
+
+@supports not (scrollbar-color: auto) {
+    * {
+        /* Reset thin so the fallback pseudo-elements are not suppressed. */
+        scrollbar-width: auto;
+    }
+
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb, #767676);
+        border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background-color: var(--scrollbar-track, #eeeeee);
+    }
+}

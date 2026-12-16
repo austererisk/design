@@ -1,0 +1,111 @@
+/* 12-column form / content grid. Class is `.form-grid` (not `.grid`) so it
+   stays distinct from `display: grid` on other surfaces. Container name stays
+   `grid` for @container. */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 1fr;
+    gap: var(--spacing-md);
+    grid-auto-flow: row dense;
+    container-name: grid;
+    container-type: inline-size;
+    align-items: stretch;
+}
+
+.child-span-12 {
+    grid-column: span 12;
+
+    /* Collapse only in the narrowest form lane (e.g. Aside compact ~400px).
+	   Middle (~800px) and expanded asides stay above this so span-6 tiles. */
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-11 {
+    grid-column: span 11;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-10 {
+    grid-column: span 10;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-9 {
+    grid-column: span 9;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-8 {
+    grid-column: span 8;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-7 {
+    grid-column: span 7;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-6 {
+    grid-column: span 6;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-5 {
+    grid-column: span 5;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-4 {
+    grid-column: span 4;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-3 {
+    grid-column: span 3;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-2 {
+    grid-column: span 2;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}
+
+.child-span-1 {
+    grid-column: span 1;
+
+    @container grid (max-width: 480px) {
+        grid-column: span 12;
+    }
+}

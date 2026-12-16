@@ -1,0 +1,219 @@
+# UI Design System
+
+Shared tokens, primitives, components and layouts used across Austere Risk apps.
+This file gives high-level guidance; the code owns exact values, props and
+implementation details. App-specific UI belongs in the app.
+
+## Principles
+
+- Use shared tokens, primitives and components; never add one-off colours,
+  spacing, shadows, typography or controls.
+- One control per job: no parallel checkbox, switch, avatar or card styles.
+- Server-render safe: shared layouts use no browser APIs, stores or app imports;
+  responsive behaviour is CSS-only.
+- Minimal UI: no redundant controls and no unexplained empty space.
+
+## Modern web guidance
+
+Use the `modern-web-guidance` skill before writing HTML, CSS or client-side UI.
+Follow its recommended platform patterns and fallbacks instead of adding new
+dependencies, polyfills or parallel controls.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/styles` | Tokens, themes, breakpoints, shared CSS |
+| `src/primitives` | Styled bits-ui wrappers and building blocks |
+| `src/components` | App-agnostic composites |
+| `src/layouts` | SSR-safe page and application shells |
+| `src/lib` | Types, constants, helpers, generic stores |
+
+Consume the package through its public exports. Use relative imports inside
+`src`. Shared modules belong here only once more than one app needs them.
+
+## Tokens
+
+- Use shared tokens for colour, typography, spacing, borders, radii, shadows,
+  motion and stacking. Do not hardcode raw values in components.
+- Use named spacing tokens or the stack utilities for layout rhythm.
+- Type sizes come from responsive token scales. Change type density through the
+  shared root scale, not individual component sizes.
+- The system font stack is the default. Apps may override the font family for a
+  brand; do not ship webfonts or extra weights without a product need.
+- The host app supplies the primary brand colour; package components consume the
+  shared primary token instead of assuming a fixed colour.
+
+## Layout shells
+
+`Shell` owns the shared region layout and fills no content itself. Apps provide
+regions with snippets. Keep route data, app state and client-only chrome in the
+app.
+
+- Variants select which regions are active and how they are arranged. Render
+  inactive regions out of layout without removing them from the document when
+  layout or accessibility relies on their presence.
+- Regions without content remain visible as skeleton placeholders so layout
+  gaps are obvious during development.
+- The shell owns every outer edge and shared separator. Inner chrome must not
+  redraw a separator that belongs to a shell region.
+- Main content has no default gutter; routes and content components own their
+  padding so tables and full-bleed content can sit flush.
+- Responsive region order is defined by the shell and follows the reading order.
+  Apps choose variants deliberately rather than positioning regions locally.
+
+## Typography and prose
+
+- Wrap rendered content in the shared prose container. The prose stylesheet is
+  the single source for headings, lists, tables, links, quotes, code blocks and
+  editor content; do not ship a second editor stylesheet.
+- Use the shared rich-text editor for rich text. It owns its editor chrome and
+  inherits prose typography.
+- Preserve image aspect ratios. Do not crop content images with fixed-height
+  containers or forced cover sizing unless the design calls for a media crop.
+- Use shared breadcrumb, settings and confirmation building blocks instead of
+  recreating their layouts locally.
+
+## Icons
+
+- Use the shared icon set and its stroke token; never set a local stroke width.
+- Use one consistent close/cancel/clear icon everywhere.
+- Filled glyphs use fill; outline glyphs use stroke.
+- Icon-only controls need an accessible label and a tooltip. Visible labels do
+  not need a duplicate tooltip.
+
+## Buttons
+
+- Use the shared button component for actions and navigation links. Keep a
+  label available and choose compact sizing for dense rows.
+- Render navigation as links so routes can preload. Use programmatic navigation
+  only after mutations or when a redirect is unavoidable.
+- Stretch buttons only when they fill a column or tool row; otherwise keep them
+  content-sized.
+- Group related controls when they share one surface. Use tabs for content
+  panels, toggle groups for state, and separate actions for independent
+  operations.
+- Filled primary buttons use the shared primary fill with the shared light
+  foreground. Never hardcode button text colour.
+- Copy controls use the copy icon and switch to a confirmation icon only while
+  copied. Dense table actions use the shared table action button.
+
+## Forms
+
+- Use the shared form grid and span utilities rather than bespoke grid layouts.
+  Spans collapse in narrow containers.
+- Use the select field for a closed, non-growing option set. Use the combobox
+  for searchable or user-grown lists.
+- Let a select own its open state and bind to it. Do not pass a non-bindable
+  fallback that re-closes the control on parent renders.
+- Use the shared checkbox as the only boolean control. Do not add switches, a
+  second native checkbox style or a filled box.
+- Avatars are square, borderless and always use the shared avatar component.
+- Use the shared card as the only card surface instead of local wrappers.
+- Every field accepts an error, renders it through the shared error component
+  and exposes invalid state accessibly. A disabled control needs a visible
+  reason. Keep validators pure and locale-free, and translate messages once.
+- Focus the obvious next field automatically: the first field of a dialog or
+  newly revealed form, the only input in a create form, or the input replacing a
+  committed row. Never autofocus on route load, when focus is already elsewhere,
+  when the field is off-screen or on touch layouts where the keyboard would
+  cover the form. Confirmation dialogs focus the safe action, not a destructive
+  one.
+
+### Editing existing records
+
+Edit in place on blur, check or change; an explicit Save form is the exception.
+
+- Text fields keep a mount-seeded draft and commit on blur when changed and
+  valid. Checkboxes, selects and colours commit immediately.
+- Reseed drafts from the persisted value after remote changes. Do not feed live
+  query values back into an active input, and do not mount before the row loads.
+- Use controlled fields only for create forms, filters, confirm dialogs and
+  explicit Save drafts. Persist changed fields directly and alert on errors only.
+- Keep explicit actions for create, delete, confirm and destructive flows.
+
+## MessageBlock and empty states
+
+Use `MessageBlock` for persistent in-page copy: empty states, permission notices,
+loading hints and state-explaining errors.
+
+- Use a title only for a real heading; severity already conveys tone. Notice
+  actions are text-only.
+- Size message blocks to their content unless they sit in a form row, where
+  they span the available width.
+- Every empty region is explained and distinguishes empty from loading. Center
+  content-sized empty states in both axes.
+- Show a filter/sort control or an empty state for the same empty source list,
+  never both. Keep filters when they match nothing and keep create actions.
+  Dense inline hints are not empty states.
+
+## Alerts
+
+Action outcomes such as success, failure, validation and copy feedback are
+toasts, never inline banners or message blocks.
+
+- Use the shared alert variants: informational, success, warning, error and
+  confirmation.
+- Mount the alert portal once per interactive app root. Never mount it in
+  prerendered pages.
+- Use the shared alert timeout constant and keep the progress indicator paused
+  while hovered or focused.
+
+## Severity
+
+Severity expresses state consistently across message blocks, alerts and
+buttons. Do not invent local severity colours.
+
+- `default` is neutral and most common.
+- `info`, `success` and `warning` convey those states; `error` means failure or
+  destructive confirmation.
+- A field error describes input to fix. A value colour tones only that value
+  and is independent of severity.
+
+## Tables
+
+- Put actions first as an icon-only shared table action control with a tooltip.
+- Let primary text grow; keep actions, numbers, colours and icons compact.
+- Use bordered tables by default. Remove the border only for full-bleed tables.
+  Enable row hover when rows open a record.
+- No textareas in cells; multi-line editing belongs in a detail view. Cell
+  controls use the shared cell field style.
+- Print styles hide chrome controls while keeping select triggers and readable
+  control size. Keep phone-specific rules screen-scoped.
+
+## Mobile
+
+- Use one column and one reading order from top to bottom. Do not place panes
+  side by side; stack content and collapse form grids.
+- Size touch targets from the shared mobile height tokens. Grow the hit area,
+  never shrink the glyph.
+- QR codes use the available width with shared spacing.
+- Navigation items with destinations are links, not buttons, so routes preload.
+
+## Motion and overlays
+
+- Prefer shared transition helpers and motion tokens. Respect reduced-motion
+  preferences and avoid inventing new durations.
+- Detail panels slide in from the edge. Drawers expand while staying mounted;
+  keep surrounding lists mounted beside open details and never swap the whole
+  shell.
+- Menus animate their content. When a primitive needs enter/exit animation,
+  keep content mounted internally rather than replacing the surrounding shell.
+- Use the shared native dialog primitives for app dialogs and confirmations.
+  Never add dialog roles, modal attributes or manual focus traps to a native
+  modal. Mount one host per app and pass route-scoped context from the opener.
+  Use dismiss-only confirmation configuration where needed and keep confirm
+  action errors in the caller.
+- Keep dropdowns above modal surfaces and shell chrome above dropdowns. Use the
+  shared tooltip helper for tooltip delay, dismissal and placement.
+
+## Copy and extras
+
+- User-facing strings never expose library names, storage engines, formats or
+  other internals. Prefer product language. Logs may name internals; visible UI
+  may not.
+- Help links open a registered help document in a modal; omit them when no help
+  content ships.
+- If drag-and-drop is added, keep drop areas mounted and persist ordering in the
+  app.
+- Fixed website shells must unwind to static flow for print.

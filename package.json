@@ -1,18 +1,24 @@
 {
   "name": "@austererisk/design",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Minimal monochrome Svelte design primitives for Austere Risk apps.",
+  "description": "Svelte UI primitives, components, layouts, and styles for Austere Risk apps.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/austererisk/design.git"
   },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    "./base.css": "./src/base.css",
-    "./components/*.svelte": "./src/components/*.svelte",
-    "./components/*": "./src/components/*.svelte"
+    "./styles": "./src/styles/global.css",
+    "./styles/*": "./src/styles/*",
+    "./primitives/*": "./src/primitives/*",
+    "./components/*": "./src/components/*",
+    "./layouts/*": "./src/layouts/*",
+    "./lib/*": "./src/lib/*"
   },
   "files": [
     "src"
@@ -20,20 +26,30 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "check": "svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "svelte": ">=5"
   },
   "dependencies": {
+    "@floating-ui/dom": "1.8.0",
+    "@internationalized/date": "3.12.4",
+    "@svelte-put/async-stack": "1.6.0",
     "@tabler/icons-svelte-runes": "^3.59.0",
-    "bits-ui": "^2.24.0"
+    "bits-ui": "^2.24.0",
+    "es-toolkit": "1.53.2",
+    "fuse.js": "7.5.0",
+    "prosekit": "^0.23.8",
+    "runed": "0.38.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "jsdom": "31.0.1",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.8",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "vitest": "5.1.2"
   }
 }

@@ -1,0 +1,79 @@
+/*
+ * Shared Bits UI select / combobox content and item chrome. Viewport
+ * scrollbars, labels, empty state, width and floating-wrapper rules stay
+ * component-local — select and combobox diverge there.
+ */
+
+[data-select-content],
+[data-combobox-content],
+[data-bits-combobox-content] {
+	background-color: var(--color-bg-modal);
+	border: var(--border-default);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-popover);
+	color: var(--color-text-primary);
+	padding: var(--spacing-sm) 0;
+	z-index: var(--z-index-dropdown);
+	max-height: min(
+		calc(var(--height-button) * 5 + var(--spacing-sm) * 2),
+		var(--bits-floating-available-height, 100dvh)
+	);
+	overflow: hidden;
+}
+
+[data-select-item]:hover,
+[data-combobox-item]:hover,
+[data-bits-combobox-item]:hover {
+	background-color: var(--color-bg-hover);
+	cursor: pointer;
+}
+
+[data-select-item][data-disabled] {
+	opacity: var(--opacity-disabled);
+	cursor: not-allowed;
+}
+
+[data-select-item][data-disabled]:hover {
+	background-color: transparent;
+	cursor: not-allowed;
+}
+
+[data-combobox-item][data-highlighted],
+[data-bits-combobox-item][data-highlighted] {
+	background-color: var(--color-bg-hover);
+}
+
+/* Items rendered by a call-site Bits UI Select/Combobox (outside SelectField). */
+[data-select-item],
+[data-combobox-item],
+[data-bits-combobox-item] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spacing-sm);
+	min-height: var(--height-menu-item);
+	padding: var(--spacing-xs) var(--spacing-sm);
+	border-radius: var(--border-radius);
+	font-size: var(--font-size-sm);
+	outline: none;
+	cursor: default;
+	user-select: none;
+}
+
+[data-select-item][data-highlighted],
+[data-combobox-item][data-highlighted],
+[data-bits-combobox-item][data-highlighted] {
+	background-color: var(--color-bg-hover);
+	color: var(--color-text-primary);
+}
+
+[data-select-item][data-disabled],
+[data-combobox-item][data-disabled],
+[data-bits-combobox-item][data-disabled] {
+	opacity: var(--opacity-disabled);
+}
+
+[data-select-item][data-state="checked"]::after {
+	content: "✓";
+	font-size: var(--font-size-xs);
+}

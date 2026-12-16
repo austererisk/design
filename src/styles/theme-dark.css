@@ -1,0 +1,65 @@
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    /* Dark Theme - maximum neutral separation, highly readable text */
+
+    /* Background Colors */
+    /* Base background used in the majority of the application */
+    --color-bg-primary: #121212;
+    /* Used to indicate a hover state or an active in a list. May be used on top of a primary or secondary background */
+    --color-bg-hover: #404040;
+    /* Secondary background used for subtle emphasis, tables, and other secondary surfaces */
+    --color-bg-secondary: rgb(30, 30, 30);
+    /* Dropdown menus, selects, popups, modals. May be used on top of a primary or secondary background */
+    --color-bg-modal: rgb(40, 40, 40);
+    /* Backdrop scrim behind modal dialogs */
+    --color-overlay: rgb(0 0 0 / 40%);
+    /* Used to indicate an action item such as a button or link. May be used on top of a primary or secondary background. Must be different to hover. */
+    --color-bg-action: #555555;
+    --color-bg-tooltip: #333333;
+    /* Universal border - soft separation on every surface */
+    --color-border: rgb(72, 72, 72);
+
+    /* Primary action fill. */
+    /*--color-primary: #f0f0f0;*/
+
+    /* Shadows */
+    --shadow-popover: 0px 7px 12px 3px rgba(0, 0, 0, 0.3);
+
+    /* Scrollbars (thumb ≥3:1 against track and --color-bg-primary) */
+    --scrollbar-thumb: #9a9a9a;
+    --scrollbar-track: #3a3a3a;
+
+    /* Text Colors */
+    /* Primary text color used in the majority of the application */
+    --color-text-primary: #f0f0f0;
+    /* Secondary text color used to de-emphasize text. May be used on top of a primary or secondary background */
+    --color-text-secondary: #dcdcdc;
+
+    /* Link Colors */
+    --color-text-link: #52a8ff;
+
+    /* Status / Severity Colors (success, info, warning, error) */
+
+    /* Success Colors */
+    --color-text-success: #96e79d;
+    --color-bg-success: #2c3b2d;
+
+    /* Info Colors */
+    --color-text-info: #52a8ff;
+    --color-bg-info: #071a39;
+
+    /* Warning Colors */
+    --color-text-warning: #ff9500;
+    --color-bg-warning: #291800;
+
+    /* Error Colors */
+    --color-text-error: #ff5f61;
+    --color-bg-error: #310c11;
+}
+
+@media (prefers-contrast: more) {
+    :root[data-theme="dark"] {
+        --scrollbar-thumb: #ffffff;
+        --scrollbar-track: #000000;
+    }
+}

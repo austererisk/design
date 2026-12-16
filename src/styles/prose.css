@@ -1,0 +1,464 @@
+.prose {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--color-text-primary);
+    line-height: var(--line-height-prose);
+
+    > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Avoid orphaned last words in running text; headings get `balance` in root.css. */
+    p,
+    li,
+    blockquote {
+        text-wrap: pretty;
+    }
+
+    p,
+    ul,
+    ol,
+    img,
+    hr,
+    figure {
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        line-height: 1.15;
+    }
+
+    h1,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+    }
+
+    h1>a,
+    h2>a,
+    h3>a,
+    h4>a,
+    h5>a,
+    h6>a {
+        text-decoration: none;
+        color: var(--color-text-primary);
+    }
+
+    h1 {
+        font-size: 1.75rem;
+
+        @media screen and (max-width: 768px) {
+            font-size: 1.375rem;
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            font-size: 1.875rem;
+        }
+
+        @media screen and (min-width: 1025px) {
+            font-size: 2rem;
+        }
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-block-start: var(--spacing-prose);
+        margin-block-end: var(--spacing-prose);
+
+        @media screen and (max-width: 768px) {
+            font-size: 1.25rem;
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            font-size: 1.5rem;
+        }
+
+        @media screen and (min-width: 1025px) {
+            font-size: 1.65rem;
+        }
+    }
+
+    h3 {
+        font-size: 1.25rem;
+
+        @media screen and (max-width: 768px) {
+            font-size: 1rem;
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            font-size: 1.25rem;
+        }
+
+        @media screen and (min-width: 1025px) {
+            font-size: 1.425rem;
+        }
+    }
+
+    h4 {
+        font-size: 1.125rem;
+
+        @media screen and (max-width: 768px) {
+            font-size: 0.9375rem;
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            font-size: 1.125rem;
+        }
+
+        @media screen and (min-width: 1025px) {
+            font-size: 1.25rem;
+        }
+    }
+
+    h5 {
+        font-size: 1rem;
+
+        @media screen and (max-width: 768px) {
+            font-size: 0.875rem;
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            font-size: 1rem;
+        }
+
+        @media screen and (min-width: 1025px) {
+            font-size: 1.125rem;
+        }
+    }
+
+    h6 {
+        font-size: 0.875rem;
+
+        @media screen and (max-width: 768px) {
+            font-size: 0.8125rem;
+        }
+
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            font-size: 0.875rem;
+        }
+
+        @media screen and (min-width: 1025px) {
+            font-size: 1rem;
+        }
+    }
+
+
+    a {
+        color: var(--color-text-secondary);
+        text-decoration: underline;
+    }
+
+    table {
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+        margin-inline: auto;
+        border-collapse: collapse;
+        display: block;
+        width: max-content;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding: var(--spacing-sm) var(--spacing-prose);
+        border: var(--border-default);
+        text-align: left;
+    }
+
+    table>thead {
+        background-color: var(--color-bg-secondary);
+    }
+
+    th {
+        font-weight: var(--font-weight-bold);
+        color: var(--color-text-primary);
+        background-color: var(--color-bg-secondary);
+    }
+
+    b,
+    strong {
+        font-weight: var(--font-weight-bold);
+    }
+
+    sup {
+        font-size: 0.6rem;
+        vertical-align: super;
+        line-height: 0;
+        color: var(--color-text-secondary);
+    }
+
+    code {
+        background-color: var(--color-bg-secondary);
+        color: var(--color-text-primary);
+    }
+
+    pre {
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+        padding: var(--spacing-md);
+        border: var(--border-default);
+        border-radius: var(--border-radius);
+        background-color: var(--color-bg-secondary);
+        color: var(--color-text-primary);
+        font-size: var(--font-size-sm);
+        overflow-x: auto;
+        white-space: pre;
+    }
+
+    pre code {
+        background-color: transparent;
+    }
+
+    hr {
+        border: 0;
+        border-top: var(--border-default);
+    }
+
+    figure {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+        padding: 0;
+    }
+
+    figure img {
+        width: auto;
+        max-width: 80%;
+        height: auto;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    figcaption {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: var(--spacing-xs);
+    }
+
+    /*
+     * Lists — markdown (`ul`/`ol`/`li`) and ProseKit flat-list (`.prosemirror-flat-list`)
+     * share the same spacing so read + edit look identical. Do not import
+     * `prosekit/extensions/list/style.css`; keep list look here.
+     */
+    ol,
+    ul {
+        padding-inline-start: 40px;
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+
+        @media screen and (max-width: 768px) {
+            padding-inline-start: 25px;
+        }
+    }
+
+    ol li p,
+    ul li p,
+    .prosemirror-flat-list .list-content>p {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ProseKit / prosemirror-flat-list item (sibling items = one visual list). */
+    .prosemirror-flat-list {
+        position: relative;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        padding-inline-start: 40px;
+
+        @media screen and (max-width: 768px) {
+            padding-inline-start: 25px;
+        }
+    }
+
+    /* Collapse flex/block gaps between consecutive flat-list items. */
+    .prosemirror-flat-list+.prosemirror-flat-list {
+        margin-block-start: 0;
+    }
+
+    /* Prose margin after a run of flat-list items (like `ul`/`ol` margin-end). */
+    .prosemirror-flat-list:not(:has(+ .prosemirror-flat-list)) {
+        margin-block-end: var(--spacing-prose);
+    }
+
+    .prosemirror-flat-list>.list-marker {
+        position: absolute;
+        inset-inline-start: 0;
+        width: 40px;
+        height: 1lh;
+        text-align: center;
+
+        @media screen and (max-width: 768px) {
+            width: 25px;
+        }
+    }
+
+    .prosemirror-flat-list>.list-content {
+        margin-inline-start: 0;
+        min-width: 0;
+    }
+
+    .prosemirror-flat-list[data-list-kind="bullet"]>.list-marker,
+    .prosemirror-flat-list[data-list-kind="toggle"]>.list-marker {
+        background-color: currentColor;
+        mask-position: center;
+        mask-size: contain;
+        mask-repeat: no-repeat;
+    }
+
+    .prosemirror-flat-list[data-list-kind="bullet"]>.list-marker {
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='2.5' fill='currentColor'/%3E%3C/svg%3E");
+    }
+
+    .prosemirror-flat-list[data-list-kind="toggle"]>.list-marker {
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='8,10 12,14 16,10' fill='currentColor'/%3E%3C/svg%3E");
+    }
+
+    .prosemirror-flat-list[data-list-kind="toggle"][data-list-collapsable][data-list-collapsed]>.list-marker {
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='10,8 14,12 10,16' fill='currentColor'/%3E%3C/svg%3E");
+    }
+
+    .prosemirror-flat-list[data-list-kind="ordered"]>* {
+        contain: style;
+    }
+
+    .prosemirror-flat-list[data-list-kind="ordered"] {
+        counter-increment: prosemirror-flat-list-counter;
+    }
+
+    .prosemirror-flat-list[data-list-kind="ordered"]::before {
+        content: counter(prosemirror-flat-list-counter, decimal) ". ";
+        font-variant-numeric: tabular-nums;
+        position: absolute;
+        inset-inline-start: 0;
+        width: 40px;
+        text-align: end;
+        box-sizing: border-box;
+        padding-inline-end: 0.35em;
+
+        @media screen and (max-width: 768px) {
+            width: 25px;
+        }
+    }
+
+    .prosemirror-flat-list[data-list-kind="ordered"]:first-child,
+    :not(.prosemirror-flat-list[data-list-kind="ordered"])+.prosemirror-flat-list[data-list-kind="ordered"] {
+        counter-reset: prosemirror-flat-list-counter;
+    }
+
+    @supports (counter-set: prosemirror-flat-list-counter 1) {
+
+        :is(.prosemirror-flat-list[data-list-kind="ordered"]:first-child,
+            :not(.prosemirror-flat-list[data-list-kind="ordered"]) + .prosemirror-flat-list[data-list-kind="ordered"])[data-list-order] {
+            counter-set: prosemirror-flat-list-counter var(--prosemirror-flat-list-order);
+        }
+    }
+
+    @supports not (counter-set: prosemirror-flat-list-counter 1) {
+
+        :is(.prosemirror-flat-list[data-list-kind="ordered"]:first-child,
+            :not(.prosemirror-flat-list[data-list-kind="ordered"]) + .prosemirror-flat-list[data-list-kind="ordered"])[data-list-order] {
+            counter-increment: prosemirror-flat-list-counter var(--prosemirror-flat-list-order);
+        }
+    }
+
+    .prosemirror-flat-list[data-list-kind="task"]>.list-marker,
+    .prosemirror-flat-list[data-list-kind="task"]>.list-marker * {
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .prosemirror-flat-list[data-list-kind="toggle"][data-list-collapsable]>.list-marker {
+        cursor: pointer;
+    }
+
+    .prosemirror-flat-list[data-list-kind="toggle"]:not([data-list-collapsable])>.list-marker {
+        opacity: var(--opacity-disabled);
+        pointer-events: none;
+    }
+
+    .prosemirror-flat-list[data-list-kind="toggle"][data-list-collapsable][data-list-collapsed]>.list-content> :nth-child(n + 2) {
+        display: none;
+    }
+
+    img {
+        display: block;
+        height: auto;
+        width: auto;
+        max-width: 100%;
+        min-width: 0;
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+        margin-inline: auto;
+    }
+
+    img:has(+ figcaption),
+    table:has(+ figcaption) {
+        margin-block-end: 0;
+    }
+
+    blockquote {
+        border-left: 6px solid var(--color-border);
+        background-color: var(--color-bg-secondary);
+        padding: var(--spacing-md);
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+        margin-inline-start: 0;
+        margin-inline-end: 0;
+    }
+
+    blockquote p {
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Admonition */
+    aside {
+        background-color: var(--color-bg-secondary);
+        padding: var(--spacing-md);
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+        margin-inline-start: 0;
+        margin-inline-end: 0;
+        border: var(--border-default);
+        border-radius: var(--border-radius);
+    }
+
+    /* Markdown / misc wrappers — not ProseKit list items (those space as a list). */
+    >div:not(.prosemirror-flat-list) {
+        margin-block-start: 0;
+        margin-block-end: var(--spacing-prose);
+
+        &:last-child {
+            margin-block-end: 0;
+        }
+    }
+
+    /* Last / only child: do not stack trailing margin on the container padding. */
+    :last-child {
+        margin-block-end: 0;
+    }
+}
