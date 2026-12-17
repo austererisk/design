@@ -77,7 +77,7 @@
 		align-items: center;
 		height: 100%;
 		padding: 0 var(--spacing-md);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 	.demo-nav {
 		display: flex;

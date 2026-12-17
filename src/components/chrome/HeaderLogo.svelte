@@ -50,6 +50,6 @@
         font-size: inherit;
         font-weight: inherit;
         font-size: var(--font-size-xl);
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-semibold);
     }
 </style>

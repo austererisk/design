@@ -45,10 +45,6 @@
 
 	const validatedSize = $derived(Math.max(0, size) || 40);
 
-	const fallbackFontSize = $derived(
-		`${validatedSize * 0.45}px`,
-	);
-
 	const showImage = $derived(!!resolvedSrc && resolvedSrc !== failedSrc);
 
 	const initials = $derived(
@@ -99,9 +95,7 @@
 			<Icon />
 		</span>
 	{:else}
-		<span class="avatar-fallback" style:font-size={fallbackFontSize}
-			>{initials}</span
-		>
+		<span class="avatar-fallback">{initials}</span>
 	{/if}
 </div>
 
@@ -121,7 +115,8 @@
 
 	.avatar-fallback {
 		color: var(--avatar-fallback-fg, var(--color-text-primary));
-		font-weight: var(--font-weight-bold);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-medium);
 		text-transform: uppercase;
 		line-height: 1;
 		text-align: center;

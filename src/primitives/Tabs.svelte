@@ -127,7 +127,7 @@
 		color: var(--color-text-primary);
 		background-color: var(--color-bg-modal);
 		border-color: var(--color-border);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	:global([data-tabs-content]) {

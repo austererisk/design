@@ -37,10 +37,19 @@ Consume the package through its public exports. Use relative imports inside
 - Use shared tokens for colour, typography, spacing, borders, radii, shadows,
   motion and stacking. Do not hardcode raw values in components.
 - Use named spacing tokens or the stack utilities for layout rhythm.
-- Type sizes come from responsive token scales. Change type density through the
-  shared root scale, not individual component sizes.
-- The system font stack is the default. Apps may override the font family for a
-  brand; do not ship webfonts or extra weights without a product need.
+- Content text (body, data, controls and interactables) is 14px across
+  breakpoints. Use heading/subheading display tokens for 16px and larger; do not
+  scale content text up. Change shared type scale through tokens, not local
+  component sizes.
+- Never change font tracking or letter spacing. Headings use sentence case;
+  keep product names title-cased and do not apply `text-transform` to headings.
+- Use semibold (600) for headings and medium (500) for bold inline emphasis.
+  Never use bold (700).
+- Keep related text closer together than surrounding content, and make vertical
+  text spacing slightly tighter than horizontal spacing using line-height.
+- The shared font family is Inter. The package bundles the latin 400, 500 and
+  600 files with fallbacks to the system font stack; do not add weights or
+  subsets without a product need.
 - The host app supplies the primary brand colour; package components consume the
   shared primary token instead of assuming a fixed colour.
 
@@ -73,10 +82,15 @@ app.
   containers or forced cover sizing unless the design calls for a media crop.
 - Use shared breadcrumb, settings and confirmation building blocks instead of
   recreating their layouts locally.
+- Inline monospaced text inside regular copy uses 0.9em; code blocks inherit
+  their block size.
+- Align inline icons with the first line of text. Multi-line icons use a one
+  line-height box centered to the first line, never a fixed pixel offset.
 
 ## Icons
 
 - Use the shared icon set and its stroke token; never set a local stroke width.
+- Icons beside text optically match the text size and align to its first line.
 - Use one consistent close/cancel/clear icon everywhere.
 - Filled glyphs use fill; outline glyphs use stroke.
 - Icon-only controls need an accessible label and a tooltip. Visible labels do
@@ -175,7 +189,8 @@ buttons. Do not invent local severity colours.
 - Put actions first as an icon-only shared table action control with a tooltip.
 - Let primary text grow; keep actions, numbers, colours and icons compact.
 - Use bordered tables by default. Remove the border only for full-bleed tables.
-  Enable row hover when rows open a record.
+  Enable row hover when rows open a record. Sticky table headers and sticky card
+  headers use a border to separate them from scrolling content.
 - No textareas in cells; multi-line editing belongs in a detail view. Cell
   controls use the shared cell field style.
 - Print styles hide chrome controls while keeping select triggers and readable
@@ -194,6 +209,10 @@ buttons. Do not invent local severity colours.
 
 - Prefer shared transition helpers and motion tokens. Respect reduced-motion
   preferences and avoid inventing new durations.
+- Never transition colours on hover; colour changes are immediate. Animate
+  opacity, transform or size instead.
+- Collapsible content keeps its content size while closing so surrounding
+  content does not shift.
 - Detail panels slide in from the edge. Drawers expand while staying mounted;
   keep surrounding lists mounted beside open details and never swap the whole
   shell.
@@ -203,7 +222,8 @@ buttons. Do not invent local severity colours.
   Never add dialog roles, modal attributes or manual focus traps to a native
   modal. Mount one host per app and pass route-scoped context from the opener.
   Use dismiss-only confirmation configuration where needed and keep confirm
-  action errors in the caller.
+  action errors in the caller. Never conditionally render a dialog; keep it
+  mounted and drive visibility with its open prop.
 - Keep dropdowns above modal surfaces and shell chrome above dropdowns. Use the
   shared tooltip helper for tooltip delay, dismissal and placement.
 

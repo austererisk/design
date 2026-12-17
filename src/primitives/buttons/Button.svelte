@@ -104,7 +104,7 @@
         border-radius: var(--border-radius);
         border: var(--border-width) solid;
         font-size: var(--font-size-button);
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-medium);
         cursor: pointer;
         white-space: nowrap;
         overflow: hidden;

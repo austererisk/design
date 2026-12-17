@@ -34,7 +34,6 @@
 <style>
 	.title {
 		font-size: var(--font-size-lg);
-		text-transform: capitalize;
 		line-height: var(--line-height-heading);
 		color: var(--color-text-primary);
 		flex-wrap: nowrap;
@@ -45,6 +44,5 @@
 	.title-lead {
 		font: inherit;
 		color: inherit;
-		text-transform: none;
 	}
 </style>

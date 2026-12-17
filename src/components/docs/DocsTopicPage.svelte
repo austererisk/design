@@ -49,7 +49,7 @@
 	{/if}
 	{#if topic.references?.length}
 		<div class="prose references">
-			<h2>References/Further Reading</h2>
+			<h2>References and further reading</h2>
 			<ul>
 				{#each topic.references as reference (reference.url)}
 					<li>

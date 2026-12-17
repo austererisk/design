@@ -2,10 +2,10 @@
 
     /* Tablet */
     @media screen and (min-width: 769px) and (max-width: 1024px) {
-        --font-size-xs: 0.8125rem;
-        --font-size-sm: 0.9375rem;
-        /* md follows --root-font-size. Add an input-specific 16px floor if iOS zoom matters. */
-        --font-size-md: 1rem;
+        /* Content text stays 14px across breakpoints; headings use display tokens. */
+        --font-size-xs: 14px;
+        --font-size-sm: 14px;
+        --font-size-md: 14px;
         --font-size-label: var(--font-size-md);
         --font-size-button: var(--font-size-md);
         --font-size-breadcrumb: var(--font-size-md);

@@ -76,7 +76,7 @@
         gap: var(--gap-button);
         padding: var(--spacing-xs);
         font-size: var(--font-size-button);
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-medium);
         cursor: pointer;
         white-space: nowrap;
         overflow: hidden;

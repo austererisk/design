@@ -38,7 +38,7 @@
 <style>
 	th {
 		padding: var(--table-cell-padding);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 		font-size: var(--font-size-md);
 		color: var(--color-text-secondary);
 		/* Shrink-wrap compact columns (Actions, icons, short fields). */

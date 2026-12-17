@@ -63,7 +63,6 @@
         border: var(--border-default);
         border-radius: var(--border-radius);
         text-decoration: none;
-        transition: background-color 0.2s ease;
     }
 
     a.client-cell:hover {

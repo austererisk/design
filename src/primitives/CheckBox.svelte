@@ -94,7 +94,7 @@
 
 	.checkbox-row.checked {
 		color: var(--color-text-primary);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	.checkbox-row :global(label) {

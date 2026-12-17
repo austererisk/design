@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { Dialog } from "bits-ui";
-	import { defaultFade, defaultScale } from '../lib/helpers/transitions.js';
 	import { modals } from '../lib/store/modals.svelte.js';
-	import { fade, scale } from "svelte/transition";
 	import FormActions from "../primitives/form/FormActions.svelte";
 	import TitleDescriptionIcon from "./TitleDescriptionIcon.svelte";
 	import Button from "../primitives/buttons/Button.svelte";
@@ -132,9 +130,7 @@
 	<Dialog.Portal disabled>
 		<Dialog.Overlay forceMount>
 			{#snippet child({ props, open })}
-				{#if open}
-					<div {...props} class="app-modal-overlay" transition:fade={defaultFade}></div>
-				{/if}
+				<div {...props} class="app-modal-overlay" hidden={!open}></div>
 			{/snippet}
 		</Dialog.Overlay>
 		<Dialog.Content
@@ -143,32 +139,31 @@
 			onEscapeKeydown={handleEscapeKeydown}
 		>
 			{#snippet child({ props, open })}
-				{#if open}
-					<div {...props} class="app-modal-content">
-						<div class="modal-stack" transition:scale={defaultScale}>
-							{#if modal}
-								<Dialog.Title level={1}>
-									{#snippet child({ props: titleProps })}
-										{#if modal.description}
-											<Dialog.Description>
-												{#snippet child({
-													props: descriptionProps,
-												})}
-													<TitleDescriptionIcon
-														title={modal.title}
-														description={
-															modal.description
-														}
-														icon={modal.icon}
-														helpDocId={
-															modal.helpDocId
-														}
-														helpHash={
-															modal.helpHash
-														}
-														{titleProps}
-														{descriptionProps}
-													/>
+				<div {...props} class="app-modal-content" hidden={!open}>
+					<div class="modal-stack">
+						{#if modal}
+							<Dialog.Title level={1}>
+								{#snippet child({ props: titleProps })}
+									{#if modal.description}
+										<Dialog.Description>
+											{#snippet child({
+												props: descriptionProps,
+											})}
+												<TitleDescriptionIcon
+													title={modal.title}
+													description={
+														modal.description
+													}
+													icon={modal.icon}
+													helpDocId={
+														modal.helpDocId
+													}
+													helpHash={
+														modal.helpHash
+													}
+													{titleProps}
+													{descriptionProps}
+												/>
 												{/snippet}
 											</Dialog.Description>
 										{:else}
@@ -289,7 +284,6 @@
 							{/if}
 						</div>
 					</div>
-				{/if}
 			{/snippet}
 		</Dialog.Content>
 	</Dialog.Portal>

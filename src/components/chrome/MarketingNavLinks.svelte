@@ -25,7 +25,7 @@
 	.nav-link {
 		text-decoration: none;
 		color: var(--color-text-secondary);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-heading);
 		font-size: var(--font-size-sm);
 		&:hover {

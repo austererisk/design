@@ -158,7 +158,7 @@
 	.alert[data-kind="notice"] {
 		align-items: center;
 		justify-content: space-between;
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	.alert[data-kind="confirm"] {
@@ -193,7 +193,7 @@
 
 	.alert-title {
 		margin: 0;
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-semibold);
 		color: var(--color-text-primary);
 	}
 

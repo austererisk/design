@@ -65,7 +65,7 @@
 	}
 
 	.first-level {
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 	.second-level {
 		font-weight: var(--font-weight-normal);

@@ -143,7 +143,7 @@
 	}
 
 	a.parent {
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	a.child {

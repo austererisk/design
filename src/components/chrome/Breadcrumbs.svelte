@@ -146,7 +146,7 @@
 	.separator {
 		flex: 0 0 auto;
 		color: var(--color-text-secondary);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	.breadcrumbs-end {
@@ -164,8 +164,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		font-weight: var(--font-weight-bold);
-		text-transform: capitalize;
+		font-weight: var(--font-weight-medium);
 		color: var(--color-text-primary);
 		flex: 0 1 auto;
 		min-width: 0;

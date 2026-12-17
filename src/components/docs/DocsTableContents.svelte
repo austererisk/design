@@ -76,7 +76,7 @@
 		text-decoration: none;
 		font-size: var(--font-size-sm);
 		color: var(--color-text-secondary);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	.toc-link:hover {

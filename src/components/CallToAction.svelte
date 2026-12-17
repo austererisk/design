@@ -57,7 +57,7 @@
 	.cta-text h2 {
 		margin: 0;
 		font-size: var(--font-size-lg);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-heading);
 		@media screen and (max-width: 768px) {
 			text-align: center;

@@ -70,7 +70,6 @@
 		min-width: 0;
 		overflow: hidden;
 		text-decoration: none;
-		text-transform: capitalize;
 		width: 100%;
 		border-radius: var(--border-radius);
 		color: var(--color-text-primary);
@@ -83,7 +82,7 @@
 		}
 		&[data-active="true"] {
 			background-color: var(--color-bg-hover);
-			font-weight: var(--font-weight-bold);
+			font-weight: var(--font-weight-medium);
 		}
 		&[data-child="true"] {
 			margin-left: var(--spacing-md);

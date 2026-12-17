@@ -88,7 +88,6 @@
 		text-overflow: ellipsis;
 		text-decoration: none;
 		color: var(--color-text-primary);
-		text-transform: capitalize;
 	}
 
 	:global([data-button-group]:not([data-orientation="vertical"])
@@ -147,6 +146,6 @@
 		color: var(--color-white);
 		background-color: var(--color-primary);
 		border-color: var(--color-primary);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 </style>

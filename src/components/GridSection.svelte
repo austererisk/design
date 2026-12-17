@@ -82,7 +82,7 @@
 						<ul class="grid-section-item-features v-stack-xs">
 							{#each object.features as feature (feature)}
 								<li class="grid-section-item-feature">
-									<CheckIcon />
+									<span class="grid-section-item-feature-icon h-lh"><CheckIcon /></span>
 									{feature}
 								</li>
 							{/each}
@@ -117,7 +117,6 @@
 		border-radius: var(--border-radius);
 		text-decoration: none;
 		color: var(--color-text-primary);
-		transition: background-color 0.2s ease;
 	}
 
 	.grid-section-item:hover {
@@ -141,7 +140,6 @@
 		background-color: var(--color-bg-hover);
 		opacity: 0;
 		pointer-events: none;
-		transition: opacity 0.2s ease;
 	}
 
 	.grid-section-item:hover .grid-section-item-media::after,
@@ -155,7 +153,7 @@
 
 	.grid-section-item-title {
 		font-size: var(--font-size-lg);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-semibold);
 		margin: 0;
 		color: var(--color-text-primary);
 		line-height: var(--line-height-heading);
@@ -193,7 +191,6 @@
 	.grid-section-item-tag {
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-normal);
-		text-transform: capitalize;
 		padding: var(--spacing-xs) var(--spacing-sm);
 		background-color: var(--color-bg-hover);
 		border-radius: var(--border-radius);
@@ -201,12 +198,17 @@
 		line-height: var(--line-height-truncate);
 	}
 
-	:global(.grid-section-item-feature > svg) {
+	.grid-section-item-feature-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 1lh;
 		flex-shrink: 0;
+	}
+
+	:global(.grid-section-item-feature-icon > svg) {
 		display: block;
 		margin: 0;
-		align-self: flex-start;
-		margin-top: 0.1em;
 	}
 
 	.grid-section-item :global(picture) {

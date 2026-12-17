@@ -87,7 +87,6 @@
 	.search-result-item {
 		text-decoration: none;
 		padding: var(--spacing-xs) var(--spacing-sm);
-		transition: background-color 0.1s ease-in-out;
 	}
 
 	a.search-result-item:hover {

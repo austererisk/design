@@ -77,7 +77,7 @@
 		<div class="content-column" class:v-stack-sm={showTitle}>
 			{#if showTitle}
 				<div class="h-stack">
-					<b>{title?.trim()}</b>
+					<span class="message-title">{title?.trim()}</span>
 				</div>
 			{/if}
 			<div class="message-row" data-has-action={hasAction}>
@@ -93,6 +93,10 @@
 </div>
 
 <style>
+	.message-title {
+		font-weight: var(--font-weight-semibold);
+	}
+
 	/*
 	 * Default: content-sized (`max-content`), capped at the parent lane
 	 * (`max-width: 100%`). Wrap only when the parent is actually too narrow.

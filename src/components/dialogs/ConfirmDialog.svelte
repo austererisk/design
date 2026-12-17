@@ -57,7 +57,7 @@
 		min-height: 1lh;
 		color: var(--color-text-error);
 		font-size: var(--font-size-sm);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	.dialog-actions {

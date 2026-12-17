@@ -142,7 +142,7 @@
         font-size: 0.875rem;
 
         @media screen and (max-width: 768px) {
-            font-size: 0.8125rem;
+            font-size: 0.875rem;
         }
 
         @media screen and (min-width: 769px) and (max-width: 1024px) {
@@ -183,18 +183,18 @@
     }
 
     th {
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-medium);
         color: var(--color-text-primary);
         background-color: var(--color-bg-secondary);
     }
 
     b,
     strong {
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-medium);
     }
 
     sup {
-        font-size: 0.6rem;
+        font-size: inherit;
         vertical-align: super;
         line-height: 0;
         color: var(--color-text-secondary);
@@ -203,6 +203,7 @@
     code {
         background-color: var(--color-bg-secondary);
         color: var(--color-text-primary);
+        font-size: 0.9em;
     }
 
     pre {
@@ -220,6 +221,7 @@
 
     pre code {
         background-color: transparent;
+        font-size: inherit;
     }
 
     hr {

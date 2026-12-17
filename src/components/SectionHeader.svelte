@@ -16,7 +16,7 @@
 <style>
     .grid-section-title {
         font-size: var(--font-size-xl);
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--font-weight-semibold);
         margin: 0;
         color: var(--color-text-primary);
     }

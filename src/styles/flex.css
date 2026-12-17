@@ -53,6 +53,11 @@
     min-width: 0;
 }
 
+/* Height of one text line for first-line icon alignment. */
+.h-lh {
+    height: 1lh;
+}
+
 .h-stack-xs {
     display: flex;
     align-items: center;

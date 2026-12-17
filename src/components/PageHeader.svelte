@@ -59,7 +59,7 @@
 		margin: 0;
 		line-height: var(--line-height-heading);
 		font-size: var(--font-size-4xl);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-semibold);
 		color: var(--color-text-primary);
 		@media screen and (max-width: 768px) {
 			font-size: var(--font-size-3xl);

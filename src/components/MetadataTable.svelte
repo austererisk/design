@@ -29,7 +29,7 @@
 				<div class="metadata-table-label">
 					{#if item.icon}
 						{@const Icon = item.icon}
-						<Icon />
+						<span class="metadata-table-icon h-lh"><Icon /></span>
 					{/if}
 					{item.label}
 				</div>
@@ -69,10 +69,10 @@
 		}
 	}
 	.metadata-table-label {
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 		display: flex;
 		flex-direction: row;
-		align-items: start;
+		align-items: flex-start;
 		gap: var(--spacing-sm);
 		max-width: 250px;
 		text-overflow: ellipsis;
@@ -80,7 +80,6 @@
 		white-space: nowrap;
 		color: var(--color-text-secondary);
 		line-height: var(--line-height-truncate);
-		text-transform: capitalize;
 		padding-right: var(--spacing-sm);
 		@media (max-width: 768px) {
 			max-width: none;
@@ -89,6 +88,19 @@
 			margin-bottom: 0;
 		}
 	}
+	.metadata-table-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 1lh;
+		flex-shrink: 0;
+		line-height: 1;
+	}
+
+	.metadata-table-icon :global(svg) {
+		display: block;
+	}
+
 	.metadata-table-value {
 		min-width: 0;
 		line-height: var(--line-height-truncate);

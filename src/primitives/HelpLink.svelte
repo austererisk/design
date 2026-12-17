@@ -59,7 +59,7 @@
 		flex-shrink: 0;
 		cursor: pointer;
 		font-family: var(--font-family);
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-medium);
 	}
 
 	.help-link:hover {

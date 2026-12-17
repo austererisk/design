@@ -61,7 +61,6 @@
 
     .form-field-label {
         color: var(--color-text-secondary);
-        text-transform: capitalize;
         font-size: var(--font-size-md);
     }
 

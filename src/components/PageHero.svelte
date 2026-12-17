@@ -38,13 +38,13 @@
 		margin: 0;
 		line-height: var(--line-height-heading);
 		font-size: 2.75rem;
-		font-weight: var(--font-weight-bold);
+		font-weight: var(--font-weight-semibold);
 		color: var(--color-primary);
 	}
 
 	.page-hero-description {
 		color: var(--color-text-secondary);
-		font-size: var(--font-size-lg);
+		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-normal);
 		line-height: var(--line-height-prose);
 		margin: 0;

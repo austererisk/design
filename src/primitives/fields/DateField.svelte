@@ -446,7 +446,7 @@
             background-color: var(--color-bg-success);
             border: var(--border-width) solid var(--color-text-success);
             color: var(--color-text-success);
-            font-weight: var(--font-weight-bold);
+            font-weight: var(--font-weight-medium);
         }
         &[data-disabled] {
             opacity: var(--opacity-disabled);

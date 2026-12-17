@@ -2,8 +2,6 @@
   import Association from "./Association.svelte";
   import NavLinks from "./DocsNavLinks.svelte";
   import type { WebsiteConfig } from '../../lib/types/configs.js';
-  import { fly, fade } from "svelte/transition";
-  import { cubicOut } from "svelte/easing";
   import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
   import CloseIcon from "@tabler/icons-svelte-runes/icons/x";
 
@@ -21,47 +19,37 @@
       onClose?.();
     }
   }
-
-  const drawerSlide = { x: -300, duration: 300, easing: cubicOut };
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
 
-{#if open}
-  <nav
-    id="docs-drawer"
-    class={["drawer", "no-print", "v-stack"]}
-    in:fly={drawerSlide}
-    out:fly={drawerSlide}
-  >
-    <div class="drawer-close-button-wrapper">
-      <ButtonAction
-        label="Close menu"
-        icon={CloseIcon}
-        onclick={() => onClose?.()}
-      />
+<nav
+  id="docs-drawer"
+  class={["drawer", "no-print", "v-stack"]}
+  hidden={!open}
+  inert={!open}
+>
+  <div class="drawer-close-button-wrapper">
+    <ButtonAction
+      label="Close menu"
+      icon={CloseIcon}
+      onclick={() => onClose?.()}
+    />
+  </div>
+  <div class="drawer-content">
+    <div class="v-stack">
+      <NavLinks {config} {currentPath} drawerLayout onclick={() => onClose?.()} />
     </div>
-    <div class="drawer-content">
-      <div
-        class="v-stack"
-        in:fade={{ duration: 150, delay: 100, easing: cubicOut }}
-      >
-        <NavLinks {config} {currentPath} drawerLayout onclick={() => onClose?.()} />
-      </div>
 
-      {#if config.site.sidebar?.associations}
-        <div
-          class="footer-associations sidebar-associations"
-          in:fade={{ duration: 150, delay: 150, easing: cubicOut }}
-        >
-          {#each config.site.sidebar.associations as item (item.href)}
-            <Association {...item} />
-          {/each}
-        </div>
-      {/if}
-    </div>
-  </nav>
-{/if}
+    {#if config.site.sidebar?.associations}
+      <div class="footer-associations sidebar-associations">
+        {#each config.site.sidebar.associations as item (item.href)}
+          <Association {...item} />
+        {/each}
+      </div>
+    {/if}
+  </div>
+</nav>
 
 <style>
   .drawer-close-button-wrapper {
