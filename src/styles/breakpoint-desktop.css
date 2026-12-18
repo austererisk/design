@@ -3,6 +3,7 @@
     /* Desktop */
     @media screen and (min-width: 1025px) {
         /* Height */
+        --height-button: 34px;
         --height-action-button: 28px;
         --height-navlink: 30px;
         --height-breadcrumbs: 42px;
