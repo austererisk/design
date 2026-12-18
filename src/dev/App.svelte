@@ -40,6 +40,7 @@
 					<div class="v-stack-md">
 						<label for="demo-name">Name</label>
 						<TextField
+							id="demo-name"
 							name="name"
 							value={name}
 							oninput={(event) => (name = (event.target as HTMLInputElement).value)}

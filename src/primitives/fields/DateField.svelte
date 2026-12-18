@@ -8,8 +8,6 @@
     import {
         CalendarDateTime,
         fromDate,
-        parseDate,
-        parseZonedDateTime,
         toCalendarDate,
         today,
         toZoned,
@@ -18,6 +16,7 @@
     } from "@internationalized/date";
     import { localeStore } from '../../lib/store/locale.svelte.js';
     import { timezoneShort } from '../../lib/constants/timezones.js';
+    import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
     import type { TimezoneType } from '../../lib/types/timezone.js';
     import Spacer from "../Spacer.svelte";
     import Error from "../Error.svelte";
@@ -34,11 +33,10 @@
 
     type Props = {
         name: string;
-        /** ZonedDateTime preferred; strings remain accepted for app compatibility. */
-        value: DateValue | string | undefined;
+        value: ZonedDateTime | undefined;
         onchange: (value: ZonedDateTime) => void;
         view?: FieldViewType | undefined;
-        /** `"day"`: date only (YYYY-MM-DD). `"minute"`: date + time (ZonedDateTime string). */
+        /** `"day"`: date only. `"minute"`: date + time. */
         granularity?: "day" | "minute" | undefined;
         /** When set, used instead of `timezoneStore.current` for parse/format/`toZoned`. */
         timeZone?: string | undefined;
@@ -63,6 +61,8 @@
         error?: string | undefined;
         /** Text tone for the value — an overdue due date uses `error`. */
         color?: SeverityTypes | undefined;
+        /** Accessible name and tooltip for the icon-only calendar trigger. */
+        triggerLabel?: string | undefined;
     };
 
     const {
@@ -78,7 +78,11 @@
         calendarLabel = "Due date",
         error,
         color = "default",
+        triggerLabel = "Open calendar",
     }: Props = $props();
+
+    const uid = $props.id();
+    const errorId = $derived(error ? `${uid}-error` : undefined);
 
     let editableTimeZone = $state<TimezoneType>(timezoneStore.current);
     /** Short-code button until click — then SelectField + items mount. */
@@ -87,18 +91,8 @@
     let TzSelectField = $state<typeof SelectFieldType | null>(null);
     let tzSelectItems = $state<TzSelectItem[] | null>(null);
 
-    function zoneFromValue(raw: DateValue | string | undefined): string | undefined {
-        if (raw == null || raw === "") return undefined;
-        if (typeof raw === "string") {
-            try {
-                return parseZonedDateTime(raw).timeZone;
-            } catch {
-                return undefined;
-            }
-        }
-        return "timeZone" in raw && typeof raw.timeZone === "string"
-            ? raw.timeZone
-            : undefined;
+    function zoneFromValue(raw: ZonedDateTime | undefined): string | undefined {
+        return raw?.timeZone;
     }
 
     /** Existing values keep their stored zone; the account zone is only a default. */
@@ -123,25 +117,10 @@
             : (toZoned(today(validationTimeZone), timezone) as ZonedDateTime),
     );
 
-    function asDateValue(raw: DateValue | string | undefined): DateValue | undefined {
-        if (raw == null || raw === "") return undefined;
-        if (typeof raw !== "string") return raw;
-        try {
-            return parseZonedDateTime(raw);
-        } catch {
-            try {
-                return parseDate(raw);
-            } catch {
-                return undefined;
-            }
-        }
-    }
-
     function getValue(): ZonedDateTime | undefined {
-        const dateValue = asDateValue(value);
-        if (!dateValue || !timezone) return undefined;
+        if (!value || !timezone) return undefined;
         try {
-            return toZoned(dateValue, timezone) as ZonedDateTime;
+            return toZoned(value, timezone) as ZonedDateTime;
         } catch {
             return undefined;
         }
@@ -180,14 +159,24 @@
     );
     const pickerValue = $derived(getValue());
 
+    let tzPickerLoading = false;
+
     async function openTimezonePicker() {
+        if (tzPickerLoading) return;
         if (!TzSelectField || !tzSelectItems) {
-            const [selectMod, tzMod] = await Promise.all([
-                import("./SelectField.svelte"),
-                import("../../lib/constants/timezones.js"),
-            ]);
-            TzSelectField = selectMod.default;
-            tzSelectItems = tzMod.dateFieldTimezonesMap;
+            tzPickerLoading = true;
+            try {
+                const [selectMod, tzMod] = await Promise.all([
+                    import("./SelectField.svelte"),
+                    import("../../lib/constants/timezones.js"),
+                ]);
+                TzSelectField = selectMod.default;
+                tzSelectItems = tzMod.dateFieldTimezonesMap;
+            } catch {
+                return;
+            } finally {
+                tzPickerLoading = false;
+            }
         }
         tzPickerReady = true;
         tzPickerOpen = true;
@@ -219,6 +208,7 @@
             {name}
             data-date-field-input
             aria-invalid={error ? true : undefined}
+            aria-describedby={errorId}
         >
             {#snippet children({ segments })}
                 {#each segments as { part, value: segmentValue }, i (part + i)}
@@ -256,8 +246,12 @@
                     {/if}
                 </span>
                 <DatePicker.Trigger
-                    id="date-field-trigger"
+                    id={`${uid}-trigger`}
                     class="date-field-calendar-trigger"
+                    aria-label={triggerLabel}
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={errorId}
+                    {@attach tooltip(triggerLabel)}
                 >
                     <CalendarIcon />
                 </DatePicker.Trigger>
@@ -314,7 +308,7 @@
     </DatePicker.Content>
 </DatePicker.Root>
 
-<Error {error} />
+<Error {error} id={errorId} role="alert" />
 
 <style>
     .date-field-wrapper {
@@ -361,6 +355,10 @@
         &:hover {
             opacity: var(--opacity-hover);
         }
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 
     .date-field-tz :global([data-select-trigger]) {
@@ -378,6 +376,10 @@
         font-size: var(--font-size-md);
         line-height: 1;
         font-variant-numeric: tabular-nums;
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 
     .date-field-tz :global([data-select-trigger] svg) {
@@ -399,6 +401,10 @@
         width: 100%;
         line-height: 1;
         min-height: 0;
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 
     .date-field-wrapper :global([data-segment]) {
@@ -459,7 +465,7 @@
         align-items: center;
         justify-content: space-between;
     }
-    .date-field-wrapper :global([data-popover-trigger]#date-field-trigger) {
+    .date-field-wrapper :global([data-popover-trigger].date-field-calendar-trigger) {
         flex-shrink: 0;
         display: flex;
         align-items: center;
@@ -474,12 +480,16 @@
             opacity: var(--opacity-hover);
             color: var(--color-text-primary);
         }
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 
-    .date-field-wrapper :global([data-popover-trigger]#date-field-trigger svg) {
+    .date-field-wrapper :global([data-popover-trigger].date-field-calendar-trigger svg) {
         display: block;
-        width: 1em;
-        height: 1em;
+        width: var(--icon-size-default);
+        height: var(--icon-size-default);
     }
 
     :global([data-calendar-prev-button]),
@@ -494,9 +504,17 @@
         &:hover {
             opacity: var(--opacity-hover);
         }
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 
     .date-field-wrapper :global(button[data-segment="trigger"]) {
         all: unset;
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 </style>

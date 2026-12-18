@@ -1,4 +1,5 @@
 import type { ImageSource } from '../types/configs.js';
+import { resolveSiteUrl } from "./absolutePageUrl.js";
 
 export type SeoImage = ImageSource | undefined;
 
@@ -18,9 +19,14 @@ function toAbsoluteUrl(siteBase: string, src: string): string {
   ) {
     return src;
   }
-  const base = siteBase.replace(/\/$/, "");
-  const path = src.startsWith("/") ? src : `/${src}`;
-  return `${base}${path}`;
+  if (src.startsWith("//")) {
+    try {
+      return new URL(src, `${siteBase.replace(/\/+$/, "")}/`).href;
+    } catch {
+      return src;
+    }
+  }
+  return resolveSiteUrl(siteBase, src);
 }
 
 /** Resolves a Vite asset path or Picture import to an absolute URL for meta tags. */

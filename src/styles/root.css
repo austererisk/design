@@ -61,26 +61,42 @@
     --font-size-h2: var(--font-size-xl);
     --font-size-h3: var(--font-size-lg);
 
+    /* Content text stays 14px across breakpoints; headings use display tokens. */
+    --font-size-xs: 14px;
+    --font-size-sm: 14px;
+    --font-size-md: 14px;
+    --font-size-label: var(--font-size-md);
+    --font-size-button: var(--font-size-md);
+    --font-size-breadcrumb: var(--font-size-md);
+
     /* Line Heights */
     --line-height: normal;
     --line-height-prose: 1.5;
     --line-height-heading: 1.2;
+    --line-height-tooltip: 1.4;
     /* Single-line ellipsis — never use line-height: 1 with overflow:hidden on text (clips g, p, y). */
     --line-height-truncate: 1.25;
 
     /* Height */
-    /* Note: --height-header and --height-breadcrumbs are defined in responsive files (breakpoint-mobile.css, breakpoint-tablet.css, breakpoint-desktop.css) */
-    /* Note: --height-footer for mobile (bottom drawer) is defined in breakpoint-mobile.css */
+    /* Note: --height-breadcrumbs is defined in responsive files (breakpoint-mobile.css, breakpoint-tablet.css, breakpoint-desktop.css) */
+    /* Note: --height-footer for mobile/tablet (bottom drawer) is defined in breakpoint-mobile.css and breakpoint-tablet.css */
     --height-footer: var(--height-header);
     --bottom-drawer-button-height: calc(var(--height-header) * 0.92);
     --height-checkbox: 1.375rem;
     --height-menu-item: 32px;
+    --height-header: 52px;
+    --height-button: 40px;
+    --height-table-head: 28px;
+    --height-toggle: 28px;
+    --height-field-card: calc(var(--height-field) - var(--spacing-md));
     --height-header-website: 64px;
     --height-header-website-marketing: 90px;
 
     /* Width */
     --width-drawer: 260px;
     --width-drawer-docs: 350px;
+    --width-tooltip: 250px;
+    --size-tooltip-arrow: 8px;
     /* Icon-only table actions — match button height so touch targets stay square. */
     --width-button: var(--height-button);
 
@@ -94,31 +110,43 @@
     --border-width-thin: 0.5px;
     --border-default: var(--border-width) solid var(--color-border);
 
+    /* Shadows */
+    --shadow-tooltip: 0 2px 8px rgb(0 0 0 / 15%);
+
     /* Transition */
     --transition-hover: opacity 0.035s ease-in-out;
     --transition-view-duration: 150ms;
     --transition-view-easing: cubic-bezier(0.2, 0, 0, 1);
 
     /* Z-index
-       BlankPage (auth / create-join) uses `--z-index-progress`. Modals and
-       alerts must stack above that or they open invisibly behind onboarding.
-       Portaled selects/menus use `--z-index-dropdown` above modal content.
-       Persistent shell chrome (header, breadcrumbs, bottom nav) uses
-       `--z-index-shell` above page dropdowns so open selects in Main/Aside do
-       not paint over the team header. Alerts and tooltips stay on top. */
+       BlankPage (auth / create-join) uses `--z-index-progress`. Root feedback
+       (toasts and overlay panels) must stack above that so messages stay
+       visible and clickable on onboarding screens. Modals, dropdowns, shell
+       chrome, alerts and tooltips stack above feedback. Portaled selects/menus
+       use `--z-index-dropdown` above modal content. Persistent shell chrome
+       (header, breadcrumbs, bottom nav) uses `--z-index-shell` above page
+       dropdowns so open selects in Main/Aside do not paint over the team
+       header. Alerts and tooltips stay on top. */
     --z-index-progress: 1003;
-    --z-index-modal-overlay: 1004;
-    --z-index-modal: 1005;
-    --z-index-dropdown: 1006;
-    --z-index-shell: 1007;
-    --z-index-alert: 1008;
-    --z-index-tooltip: 1009;
+    --z-index-feedback: 1004;
+    --z-index-modal-overlay: 1005;
+    --z-index-modal: 1006;
+    --z-index-dropdown: 1007;
+    --z-index-shell: 1008;
+    --z-index-alert: 1009;
+    --z-index-tooltip: 1010;
+    --z-index-behind: -1;
     --z-index-raised: 1;
     --z-index-page-overlay: 5;
-    --z-index-panel: 20;
     --z-index-overlay: 40;
     --z-index-drawer: 50;
-    --z-index-feedback: 70;
+
+    /* Spacing / padding shared across breakpoints (breakpoint tokens are added in breakpoint-*.css). */
+    --spacing-prose: 1.25rem;
+    --table-cell-padding: 0 var(--spacing-sm);
+    --padding-button: 0 var(--spacing-md);
+    --padding-navlink: 0 var(--spacing-sm);
+    --padding-field: 0 var(--spacing-sm);
 
     /* Modal chrome — fixed across breakpoints (not breakpoint spacing tokens). */
     --spacing-modal-padding: 24px;
@@ -452,5 +480,24 @@ input {
 
     ::-webkit-scrollbar-track {
         background-color: var(--scrollbar-track, #eeeeee);
+    }
+}
+
+/* Respect reduced-motion preferences: stop smooth scrolling, transitions and animations. */
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-delay: 0ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

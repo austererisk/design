@@ -60,8 +60,9 @@
 		...restProps
 	}: Props = $props();
 
+	const uid = $props.id();
 	const effectiveAriaInvalid = $derived(error ? true : ariaInvalid);
-	const errorId = $derived(error ? `${id ?? name}-error` : undefined);
+	const errorId = $derived(error ? `${id ?? name ?? uid}-error` : undefined);
 	const effectiveAriaDescribedBy = $derived(
 		error ? [ariaDescribedBy, errorId].filter(Boolean).join(' ') : ariaDescribedBy
 	);
@@ -127,6 +128,10 @@
 		gap: var(--spacing-sm);
 		font-family: var(--font-family);
 		font-size: var(--font-size-md);
+		&:focus-visible {
+			outline: 2px solid var(--color-focus);
+			outline-offset: 2px;
+		}
 
 		/* form / cell / focus chrome: styles/src/field.css */
 		&[data-view="form"] {

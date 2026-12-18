@@ -13,10 +13,7 @@
 		/** Compiled HTML for the body. */
 		content?: string | undefined;
 		cta: CTA;
-		/**
-		 * Adds page-level title, description, canonical, image and JSON-LD.
-		 * Omit to keep the site defaults (legacy marketing pages).
-		 */
+		/** Adds page-level title, description, canonical, image and JSON-LD. */
 		seo?:
 			| {
 					pathname?: string | undefined;

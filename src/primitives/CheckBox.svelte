@@ -2,14 +2,15 @@
 	import {
 		Checkbox,
 		Label,
-		useId,
 		type WithoutChildrenOrChild,
 	} from "bits-ui";
 
 	import CheckIcon from "@tabler/icons-svelte-runes/icons/check";
 
+	const uid = $props.id();
+
 	let {
-		id = useId(),
+		id = uid,
 		checked = $bindable(false),
 		indeterminate = $bindable(false),
 		ref = $bindable(null),
@@ -123,6 +124,10 @@
 		border: var(--border-default);
 		border-radius: var(--border-radius);
 		color: var(--color-text-primary);
+		&:focus-visible {
+			outline: 2px solid var(--color-focus);
+			outline-offset: 2px;
+		}
 	}
 
 	:global([data-checkbox-root] svg) {

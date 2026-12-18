@@ -84,7 +84,7 @@
 				aria-label={secondaryCloseLabel}
 				onclick={secondaryOnClose}
 			>
-				<IconX size={18} stroke={1.5} aria-hidden="true" />
+				<IconX size={18} aria-hidden="true" />
 				<span>{secondaryCloseLabel}</span>
 			</button>
 		{/if}
@@ -351,19 +351,20 @@
 			grid-template-rows:
 				var(--height-header-website)
 				minmax(0, 1fr)
+				auto
 				auto;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-areas:
 				"header"
 				"main"
+				"footer"
 				"mobileNav";
 		}
 
 		.shell[data-variant="website"] > :global([data-region="sidebar"]),
 		.shell[data-variant="website"] > :global([data-region="toc"]),
 		.shell[data-variant="website"] > :global([data-region="banner"]),
-		.shell[data-variant="website"] > :global([data-region="breadcrumbs"]),
-		.shell[data-variant="website"] > :global([data-region="footer"]) {
+		.shell[data-variant="website"] > :global([data-region="breadcrumbs"]) {
 			display: none;
 		}
 

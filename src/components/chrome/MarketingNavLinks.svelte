@@ -1,16 +1,24 @@
 <script lang="ts">
 	import type { WebsiteConfig } from '../../lib/types/configs.js';
+	import { isActive } from '../../lib/helpers/isActive.js';
 
 	type Props = {
 		config: WebsiteConfig;
+		currentPath?: string | undefined;
 	};
 
-	const { config }: Props = $props();
+	const { config, currentPath = "" }: Props = $props();
 </script>
 
 <div class="nav-links">
 	{#each config.site.header.links as item (item.href)}
-		<a href={item.href} class="nav-link">
+		{@const active = isActive(item.href, currentPath)}
+		<a
+			href={item.href}
+			class="nav-link"
+			data-active={active || undefined}
+			aria-current={active ? "page" : undefined}
+		>
 			{item.label}
 		</a>
 	{/each}
@@ -31,5 +39,12 @@
 		&:hover {
 			color: var(--color-text-primary);
 		}
+	}
+
+	.nav-link[data-active] {
+		text-decoration: underline;
+		color: var(--color-text-primary);
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 4px;
 	}
 </style>

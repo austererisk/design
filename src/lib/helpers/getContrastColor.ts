@@ -1,12 +1,25 @@
-export function getContrastColor(hexColor: string): "#FFFFFF" | "#000000" {
-	const hex = hexColor.replace(/^#/, "");
+const FALLBACK_COLOR = "#000000" as const;
 
-	if (!/^[0-9A-Fa-f]{6}$/.test(hex)) {
-		throw new Error("Invalid hex color format. Expected format: #RRGGBB");
+export function getContrastColor(hexColor: string): "#FFFFFF" | "#000000" {
+	const trimmed = typeof hexColor === "string" ? hexColor.trim() : "";
+	const hex = trimmed.replace(/^#/, "");
+
+	if (!/^[0-9A-Fa-f]{3}$/.test(hex) && !/^[0-9A-Fa-f]{6}$/.test(hex)) {
+		// CSS expressions such as var(...) cannot be measured here; use a safe
+		// default instead of crashing the render.
+		return FALLBACK_COLOR;
 	}
 
+	const expanded =
+		hex.length === 3
+			? hex
+					.split("")
+					.map((digit) => digit + digit)
+					.join("")
+			: hex;
+
 	const [r, g, b] = [0, 2, 4].map((offset) =>
-		parseInt(hex.substring(offset, offset + 2), 16) / 255,
+		parseInt(expanded.substring(offset, offset + 2), 16) / 255,
 	) as [number, number, number];
 
 	const linear = (channel: number) =>

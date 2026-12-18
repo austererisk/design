@@ -23,7 +23,7 @@
         disabled?: boolean | undefined;
     };
 
-    type Props = DropdownMenu.RootProps & {
+    type Props = Omit<DropdownMenu.RootProps, "children"> & {
         items?: DropdownMenuItem[] | undefined;
         groups?: DropdownMenuGroup[] | undefined;
         contentProps?: WithoutChild<DropdownMenu.ContentProps> | undefined;
@@ -33,7 +33,6 @@
 
     let {
         open = $bindable(false),
-        children: _children,
         triggerProps,
         align = "start",
         items = [],

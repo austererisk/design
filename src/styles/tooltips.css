@@ -5,20 +5,20 @@
     border: var(--border-default);
     color: var(--color-text-primary);
     font-size: var(--font-size-sm);
-    line-height: 1.4;
+    line-height: var(--line-height-tooltip);
     /* box-shadow, not filter — filter creates a containing block that can skew
        position:fixed floating-ui coordinates in some engines. */
-    box-shadow: 0 2px 8px hsla(0, 0%, 0%, 0.15);
+    box-shadow: var(--shadow-tooltip);
     width: max-content;
-    max-width: 250px;
+    max-width: var(--width-tooltip);
     word-wrap: break-word;
     white-space: normal;
 }
 
 .tooltip-arrow {
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: var(--size-tooltip-arrow);
+    height: var(--size-tooltip-arrow);
     background-color: var(--color-bg-tooltip);
     transform: rotate(45deg);
     pointer-events: none;

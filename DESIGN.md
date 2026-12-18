@@ -36,6 +36,10 @@ Consume the package through its public exports. Use relative imports inside
 
 - Use shared tokens for colour, typography, spacing, borders, radii, shadows,
   motion and stacking. Do not hardcode raw values in components.
+- Root feedback (toasts and overlay panels) stacks above `BlankPage` progress
+  surfaces so messages stay visible and clickable during opening and error
+  screens. Modals, dropdowns, shell chrome, alerts and tooltips stack above
+  feedback; use the shared stacking tokens instead of local z-index values.
 - Use named spacing tokens or the stack utilities for layout rhythm.
 - Content text (body, data, controls and interactables) is 14px across
   breakpoints. Use heading/subheading display tokens for 16px and larger; do not
@@ -100,6 +104,8 @@ app.
 - Icons beside text optically match the text size and align to its first line.
 - Use one consistent close/cancel/clear icon everywhere.
 - Filled glyphs use fill; outline glyphs use stroke.
+- Raw SVG strings passed to shared `svg` props are trusted markup; sanitize
+  config-provided strings before passing them to shared controls.
 - Icon-only controls need an accessible label and a tooltip. Visible labels do
   not need a duplicate tooltip.
 
@@ -211,6 +217,9 @@ buttons. Do not invent local severity colours.
   never shrink the glyph.
 - QR codes use the available width with shared spacing.
 - Navigation items with destinations are links, not buttons, so routes preload.
+- `MobileNav` is an approved non-modal drawer exception: it uses a native
+  `<dialog>` opened with `show()`, so surrounding shell chrome stays interactive,
+  and moves, traps and restores focus with the shared focus trap helper.
 
 ## Motion and overlays
 

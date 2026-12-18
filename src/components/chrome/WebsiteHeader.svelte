@@ -28,7 +28,7 @@
 		right: 0;
 		background-color: var(--color-bg-secondary);
 		height: var(--height-header-website);
-		z-index: 100;
+		z-index: var(--z-index-shell);
 	}
 
 	.header-content {

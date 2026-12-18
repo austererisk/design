@@ -27,7 +27,7 @@ function deserializeTheme(raw: string): (typeof THEME_OPTIONS)[number] {
 }
 
 function getSystemPreference(): "light" | "dark" {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
     return "light";
   }
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -81,10 +81,20 @@ class ThemeStore extends PersistedState<ThemeTypes> {
 
 export const themeStore = new ThemeStore();
 
-export function setInitialTheme() {
-  if (typeof window === "undefined" || typeof document === "undefined") return;
+let cleanupThemeListener: (() => void) | undefined;
 
+export function setInitialTheme(): () => void {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return () => {};
+  }
+
+  cleanupThemeListener?.();
+  cleanupThemeListener = undefined;
   themeStore.apply();
+
+  if (typeof window.matchMedia !== "function") {
+    return () => {};
+  }
 
   const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const handleChange = () => {
@@ -93,4 +103,13 @@ export function setInitialTheme() {
     }
   };
   mediaQuery.addEventListener("change", handleChange);
+
+  const cleanup = () => {
+    mediaQuery.removeEventListener("change", handleChange);
+    if (cleanupThemeListener === cleanup) {
+      cleanupThemeListener = undefined;
+    }
+  };
+  cleanupThemeListener = cleanup;
+  return cleanup;
 }

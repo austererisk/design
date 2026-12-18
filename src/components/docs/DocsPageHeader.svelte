@@ -1,15 +1,21 @@
 <script lang="ts">
+	import { sanitizeSvgMarkup } from "../safeSvg.js";
+
 	type Props = {
 		title: string;
+		/** Config-provided SVG markup; sanitized before rendering. */
 		icon?: string | undefined;
 	};
 
 	const { title, icon }: Props = $props();
+	const safeIcon = $derived(sanitizeSvgMarkup(icon));
 </script>
 
 <div class="page-header">
-	{#if icon}
-		<span class="page-header-icon">{@html icon}</span>
+	{#if safeIcon}
+		<span class="page-header-icon">{@html safeIcon}</span>
+	{:else if icon}
+		<span class="page-header-icon">{icon}</span>
 	{/if}
 	<h1>{title}</h1>
 </div>

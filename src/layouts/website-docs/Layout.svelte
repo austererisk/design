@@ -63,10 +63,5 @@
 			}}
 			{currentPath}
 		/>
-		{#if typeof window !== "undefined"}
-			{#await import("../../components/Modal.svelte") then { default: Modal }}
-				<Modal />
-			{/await}
-		{/if}
 	{/snippet}
 </Shell>

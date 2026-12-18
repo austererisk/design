@@ -4,6 +4,7 @@
 	import { navlinksStore } from '../../lib/store/navlinks.svelte.js';
 	import ChevronDownIcon from "@tabler/icons-svelte-runes/icons/chevron-down";
 	import NavLinkBranch from "./DocsNavLinkBranch.svelte";
+	import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
 
 	type Props = {
 		link: SidebarNavLink;
@@ -34,6 +35,7 @@
 
 {#if link.children?.length}
 	{@const expanded = isLinkExpanded(link)}
+	{@const toggleLabel = `${expanded ? 'Collapse' : 'Expand'} ${link.label}`}
 	<div class="nav-branch">
 		<div class="parent-row">
 			<a
@@ -53,7 +55,8 @@
 				class="expand-toggle"
 				class:expanded
 				aria-expanded={expanded}
-				aria-label="{expanded ? 'Collapse' : 'Expand'} {link.label}"
+				aria-label={toggleLabel}
+				{@attach tooltip(toggleLabel)}
 				onclick={(event) => toggleExpanded(event, link)}
 			>
 				<ChevronDownIcon />
@@ -134,7 +137,7 @@
 		}
 
 		:global(svg) {
-			transition: transform 150ms ease;
+			transition: transform var(--transition-view-duration) var(--transition-view-easing);
 		}
 
 		&.expanded :global(svg) {
@@ -149,7 +152,7 @@
 	a.child {
 		margin-left: calc(var(--spacing-sm) * var(--depth));
 		font-size: var(--font-size-sm);
-		height: 24px;
-		line-height: 24px;
+		height: calc(var(--height-navlink) * 0.75);
+		line-height: calc(var(--height-navlink) * 0.75);
 	}
 </style>

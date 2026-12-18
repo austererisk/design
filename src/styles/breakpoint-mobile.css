@@ -2,31 +2,17 @@
 
     /* Mobile */
     @media screen and (max-width: 768px) {
-        /* Content text stays 14px across breakpoints; headings use display tokens. */
-        --font-size-xs: 14px;
-        --font-size-sm: 14px;
-        --font-size-md: 14px;
-        --font-size-label: var(--font-size-md);
-        --font-size-button: var(--font-size-md);
-        --font-size-breadcrumb: var(--font-size-md);
-
         /* Height */
-        --height-header: 52px;
         --height-breadcrumbs: 44px;
-        /* Compact mobile target; primary controls stay around 40px. */
-        --height-button: 40px;
         --height-menu-item: 36px;
         --height-action-button: 30px;
         --height-navlink: 32px;
-        --height-toggle: 28px;
         --height-field: 38px;
-        --height-field-card: calc(var(--height-field) - var(--spacing-md));
         --height-row: 38px;
         --height-footer: calc(
             var(--spacing-sm) * 2 + var(--bottom-drawer-button-height) -
                 var(--border-width)
         );
-        --height-table-head: 28px;
 
         /* Spacing */
         --spacing-xs: 4px;
@@ -35,13 +21,8 @@
         --spacing-lg: 16px;
         --spacing-xl: 24px;
         --spacing-2xl: 32px;
-        --spacing-prose: 1.25rem;
 
         /* Padding */
-        --table-cell-padding: 0 var(--spacing-sm);
-        --padding-button: 0 var(--spacing-md);
-        --padding-navlink: 0 var(--spacing-sm);
         --padding-sidebar: var(--spacing-md);
-        --padding-field: 0 var(--spacing-sm);
     }
 }

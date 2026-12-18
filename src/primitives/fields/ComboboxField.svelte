@@ -4,6 +4,7 @@
     import DownIcon from "@tabler/icons-svelte-runes/icons/chevron-down";
     import CheckIcon from "@tabler/icons-svelte-runes/icons/check";
     import type { UnpluginIcon } from '../../lib/types/ui.js';
+    import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
     import Error from "../Error.svelte";
     import { keyboardOverlapPx } from "./keyboard-overlap.js";
 
@@ -23,6 +24,8 @@
         error?: string | undefined;
         /** Empty-result copy; defaults to English. Apps pass their translated string. */
         emptyLabel?: string | undefined;
+        /** Accessible name and tooltip for the icon-only options trigger. */
+        triggerLabel?: string | undefined;
     };
 
     /** Spread props for Root; omit keys we pass explicitly or bind. */
@@ -40,8 +43,23 @@
         type,
         error,
         emptyLabel = "No results found",
+        triggerLabel = "Open options",
+        onOpenChange,
         ...restProps
     }: Props = $props();
+
+    const uid = $props.id();
+    const errorId = $derived(error ? `${uid}-error` : undefined);
+    const effectiveAriaInvalid = $derived(
+        error ? true : inputProps?.["aria-invalid"],
+    );
+    const effectiveAriaDescribedBy = $derived(
+        error
+            ? [inputProps?.["aria-describedby"], errorId]
+                  .filter(Boolean)
+                  .join(" ")
+            : inputProps?.["aria-describedby"],
+    );
 
     let searchValue = $state("");
     /** Bumps when the keyboard resizes the visual viewport so bits-ui repositions. */
@@ -103,6 +121,7 @@
     }
 
     function handleOpenChange(newOpen: boolean) {
+        onOpenChange?.(newOpen);
         searchValue = "";
         if (!newOpen) {
             syncInputFromValue();
@@ -180,9 +199,14 @@
             data-field
             data-view="form"
             {...mergedInputProps}
-            aria-invalid={error ? true : undefined}
+            aria-invalid={effectiveAriaInvalid}
+            aria-describedby={effectiveAriaDescribedBy}
         />
-        <Combobox.Trigger class="combobox-trigger" aria-label="Open options">
+        <Combobox.Trigger
+            class="combobox-trigger"
+            aria-label={triggerLabel}
+            {@attach tooltip(triggerLabel)}
+        >
             <DownIcon />
         </Combobox.Trigger>
         <Combobox.Portal>
@@ -219,7 +243,7 @@
     </Combobox.Root>
 </div>
 
-<Error {error} />
+<Error {error} id={errorId} role="alert" />
 
 <style>
     .combobox {
@@ -239,11 +263,17 @@
         color: var(--color-text-primary);
         width: 100%;
         min-width: 0;
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 
     /* Beat shared `padding` shorthand so the chevron keeps room. */
     :global(.combobox-input[data-field][data-view="form"]) {
-        padding-right: 2.25em;
+        padding-right: calc(
+            var(--spacing-sm) + var(--icon-size-default) + var(--spacing-xs)
+        );
     }
 
     .combobox :global(.combobox-input::placeholder) {
@@ -263,6 +293,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
     }
 
     :global(

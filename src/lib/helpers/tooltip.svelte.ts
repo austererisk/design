@@ -21,10 +21,17 @@ function loadFloating(): Promise<FloatingModule> {
 	return floatingModule;
 }
 
+let nextTooltipId = 0;
+
+function createTooltipId(): string {
+	nextTooltipId += 1;
+	return `tooltip-${nextTooltipId}`;
+}
+
 /**
- * Hover tooltip (mouseenter only — not focus). 400 ms show delay; dismiss on
- * click / blur / mouseleave. Uses `@floating-ui/dom` (already in the bits-ui
- * graph) instead of tippy / Popper.
+ * Hover and focus tooltip. 400 ms hover show delay; focus shows immediately.
+ * Dismiss on click / blur / mouseleave / Escape. Uses `@floating-ui/dom`
+ * (already in the bits-ui graph) instead of tippy / Popper.
  */
 export function tooltip(content: string | undefined): Attachment {
 	return (element) => {
@@ -34,28 +41,66 @@ export function tooltip(content: string | undefined): Attachment {
 		let arrowEl: HTMLDivElement | undefined;
 		let showTimer: ReturnType<typeof setTimeout> | undefined;
 		let stopAutoUpdate: (() => void) | undefined;
+		let describedById: string | undefined;
+		let documentKeydownAttached = false;
 
-		const clearShowTimer = () => {
+		function clearShowTimer() {
 			if (showTimer === undefined) return;
 			clearTimeout(showTimer);
 			showTimer = undefined;
-		};
+		}
 
-		const hide = () => {
+		function addDescribedBy(id: string) {
+			const existing = element.getAttribute("aria-describedby");
+			const tokens = existing?.split(/\s+/).filter(Boolean) ?? [];
+			if (!tokens.includes(id)) tokens.push(id);
+			element.setAttribute("aria-describedby", tokens.join(" "));
+			describedById = id;
+		}
+
+		function removeDescribedBy() {
+			if (describedById === undefined) return;
+			const id = describedById;
+			describedById = undefined;
+			const existing = element.getAttribute("aria-describedby");
+			if (existing === null) return;
+			const remaining = existing.split(/\s+/).filter((token) => token && token !== id);
+			if (remaining.length > 0) {
+				element.setAttribute("aria-describedby", remaining.join(" "));
+			} else {
+				element.removeAttribute("aria-describedby");
+			}
+		}
+
+		function removeDocumentKeydown() {
+			if (!documentKeydownAttached || typeof document === "undefined") return;
+			document.removeEventListener("keydown", onDocumentKeydown);
+			documentKeydownAttached = false;
+		}
+
+		function onDocumentKeydown(event: KeyboardEvent) {
+			if (event.key === "Escape") hide();
+		}
+
+		function hide() {
 			clearShowTimer();
 			stopAutoUpdate?.();
 			stopAutoUpdate = undefined;
+			removeDocumentKeydown();
+			removeDescribedBy();
 			floating?.remove();
 			floating = undefined;
 			arrowEl = undefined;
-		};
+		}
 
 		const updatePosition = async (floatingLib: FloatingModule) => {
-			if (floating === undefined || arrowEl === undefined) return;
+			const tip = floating;
+			const arrow = arrowEl;
+			if (tip === undefined || arrow === undefined) return;
 
 			const { x, y, placement, middlewareData } = await floatingLib.computePosition(
 				element,
-				floating,
+				tip,
 				{
 					// Start-aligned: full-width labels/triggers would otherwise
 					// center the tip in the middle of the lane (far from the text).
@@ -65,12 +110,16 @@ export function tooltip(content: string | undefined): Attachment {
 						floatingLib.offset(ARROW_SIZE_PX),
 						floatingLib.flip(),
 						floatingLib.shift({ padding: 8 }),
-						floatingLib.arrow({ element: arrowEl, padding: 4 }),
+						floatingLib.arrow({ element: arrow, padding: 4 }),
 					],
 				},
 			);
 
-			Object.assign(floating.style, {
+			// The tooltip may have been hidden or replaced while computePosition
+			// was pending; never touch detached nodes.
+			if (floating !== tip || arrowEl !== arrow) return;
+
+			Object.assign(tip.style, {
 				left: `${x}px`,
 				top: `${y}px`,
 				// The tip is appended at 0,0 and the module load can take a
@@ -89,7 +138,7 @@ export function tooltip(content: string | undefined): Attachment {
 							: "left";
 
 			const arrowData = middlewareData.arrow;
-			Object.assign(arrowEl.style, {
+			Object.assign(arrow.style, {
 				left: arrowData?.x != null ? `${arrowData.x}px` : "",
 				top: arrowData?.y != null ? `${arrowData.y}px` : "",
 				right: "",
@@ -100,10 +149,14 @@ export function tooltip(content: string | undefined): Attachment {
 
 		const show = () => {
 			if (floating !== undefined) return;
+			if (typeof document === "undefined") return;
+			clearShowTimer();
 
-			floating = document.createElement("div");
-			floating.setAttribute("role", "tooltip");
-			Object.assign(floating.style, {
+			const id = createTooltipId();
+			const tip = document.createElement("div");
+			tip.id = id;
+			tip.setAttribute("role", "tooltip");
+			Object.assign(tip.style, {
 				position: "fixed",
 				top: "0",
 				left: "0",
@@ -116,21 +169,28 @@ export function tooltip(content: string | undefined): Attachment {
 			box.className = "tooltip";
 			box.textContent = content;
 
-			arrowEl = document.createElement("div");
-			arrowEl.className = "tooltip-arrow";
-			arrowEl.setAttribute("aria-hidden", "true");
+			const arrow = document.createElement("div");
+			arrow.className = "tooltip-arrow";
+			arrow.setAttribute("aria-hidden", "true");
 
-			floating.append(box, arrowEl);
-			document.body.appendChild(floating);
+			tip.append(box, arrow);
+			floating = tip;
+			arrowEl = arrow;
+			document.body.appendChild(tip);
+			addDescribedBy(id);
 
-			const tip = floating;
+			if (!documentKeydownAttached) {
+				document.addEventListener("keydown", onDocumentKeydown);
+				documentKeydownAttached = true;
+			}
+
 			void loadFloating()
 				.then((floatingLib) => {
 					// The pointer may have left and a new tip been created
 					// while the module was loading, so check this show's node
 					// rather than the shared `floating` reference.
-					if (floating !== tip) return;
-					stopAutoUpdate = floatingLib.autoUpdate(element, floating, () => {
+					if (floating !== tip || arrowEl !== arrow) return;
+					stopAutoUpdate = floatingLib.autoUpdate(element, tip, () => {
 						void updatePosition(floatingLib);
 					});
 				})
@@ -139,25 +199,38 @@ export function tooltip(content: string | undefined): Attachment {
 				});
 		};
 
-		const scheduleShow = () => {
+		function scheduleShow() {
 			clearShowTimer();
 			showTimer = setTimeout(show, SHOW_DELAY_MS);
-		};
+		}
 
-		const dismiss = () => {
+		function dismiss() {
 			hide();
-		};
+		}
+
+		function onFocus() {
+			clearShowTimer();
+			show();
+		}
+
+		function onElementKeydown(event: Event) {
+			if ((event as KeyboardEvent).key === "Escape") dismiss();
+		}
 
 		element.addEventListener("mouseenter", scheduleShow);
 		element.addEventListener("mouseleave", dismiss);
 		element.addEventListener("click", dismiss);
+		element.addEventListener("focus", onFocus);
 		element.addEventListener("blur", dismiss);
+		element.addEventListener("keydown", onElementKeydown);
 
 		return () => {
 			element.removeEventListener("mouseenter", scheduleShow);
 			element.removeEventListener("mouseleave", dismiss);
 			element.removeEventListener("click", dismiss);
+			element.removeEventListener("focus", onFocus);
 			element.removeEventListener("blur", dismiss);
+			element.removeEventListener("keydown", onElementKeydown);
 			hide();
 		};
 	};

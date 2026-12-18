@@ -56,8 +56,12 @@
 	}: Props = $props();
 
 	const siteBase = $derived(config.site.canonical || config.site.url);
-	const resolvedPathname = $derived(pathname ?? "");
-	const pageUrl = $derived(absolutePageUrl(siteBase, resolvedPathname));
+	const resolvedPathname = $derived(pathname?.trim() || undefined);
+	const pageUrl = $derived(
+		resolvedPathname !== undefined
+			? absolutePageUrl(siteBase, resolvedPathname)
+			: undefined,
+	);
 
 	const seo = $derived({
 		title: title ? `${title} - ${config.site.title}` : config.site.title,
@@ -92,7 +96,7 @@
 		}
 
 		const name = schemaTitle ?? title;
-		if (!name) return undefined;
+		if (!name || resolvedPathname === undefined) return undefined;
 
 		const options = {
 			config,
@@ -129,7 +133,9 @@
 	<title>{seo.title}</title>
 	<meta name="description" content={seo.description} />
 	<meta name="author" content={seo.author} />
-	<link rel="canonical" href={seo.canonical} />
+	{#if seo.canonical}
+		<link rel="canonical" href={seo.canonical} />
+	{/if}
 
 	<!-- Open Graph -->
 	<meta property="og:title" content={seo.title} />
@@ -148,7 +154,9 @@
 			content={String(ogImageDimensions.height)}
 		/>
 	{/if}
-	<meta property="og:url" content={seo.url} />
+	{#if seo.url}
+		<meta property="og:url" content={seo.url} />
+	{/if}
 	<meta property="og:type" content={resolvedOgType} />
 	<meta property="og:site_name" content={config.site.title} />
 	{#if ogLocale}
@@ -163,7 +171,9 @@
 		<meta name="twitter:image" content={seo.image} />
 		<meta name="twitter:image:alt" content={imageAlt ?? seo.title} />
 	{/if}
-	<meta name="twitter:url" content={seo.url} />
+	{#if seo.url}
+		<meta name="twitter:url" content={seo.url} />
+	{/if}
 	<meta name="twitter:site" content={twitterSite} />
 	{#if config.site.twitterHandle}
 		<meta name="twitter:creator" content={config.site.twitterHandle} />

@@ -13,8 +13,6 @@
 
 	type Props = {
 		lesson: Lesson;
-		/** Kept for call-site compatibility; layout owns the column span. */
-		span?: number | undefined;
 	};
 
 	const { lesson }: Props = $props();

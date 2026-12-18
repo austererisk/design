@@ -12,9 +12,12 @@ export function clampMetaDescription(
   max = 160,
 ): string {
   const normalized = (text ?? "").replace(/\s+/g, " ").trim();
-  if (normalized.length <= max) return normalized;
+  const characters = Array.from(normalized);
+  if (characters.length <= max) return normalized;
 
-  const cut = normalized.slice(0, Math.max(1, max - ELLIPSIS.length));
+  const cut = characters
+    .slice(0, Math.max(1, max - ELLIPSIS.length))
+    .join("");
   const boundary = cut.lastIndexOf(" ");
   const clipped = (
     boundary >= Math.floor(max * MIN_WORD_BOUNDARY_RATIO)

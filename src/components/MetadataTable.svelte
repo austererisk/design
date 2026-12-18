@@ -16,10 +16,6 @@
 	};
 
 	const { items }: Props = $props();
-
-	function isHtml(str: string): boolean {
-		return /<[^>]*>/.test(str);
-	}
 </script>
 
 <div class="metadata-table">
@@ -34,9 +30,7 @@
 					{item.label}
 				</div>
 				<div class="metadata-table-value">
-					{#if isHtml(item.value)}
-						{@html item.value}
-					{:else if item.href}
+					{#if item.href}
 						<a href={item.href}>{item.value}</a>
 					{:else}
 						{item.value}

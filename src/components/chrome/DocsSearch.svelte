@@ -1,28 +1,31 @@
 <script lang="ts">
-	import type { Component } from "svelte";
-		import type { SearchIndexItem } from '../../lib/types/search.js';
-	import { modals } from '../../lib/store/modals.svelte.js';
+	import type { SearchIndexItem } from '../../lib/types/search.js';
 	import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
-	import SearchModalBody from "./DocsSearchModalBody.svelte";
+	import Dialog from "../../primitives/dialog/Dialog.svelte";
+	import DocsSearchModalBody from "./DocsSearchModalBody.svelte";
 	import SearchIcon from "@tabler/icons-svelte-runes/icons/search";
+	import CloseIcon from "@tabler/icons-svelte-runes/icons/x";
 
 	type Props = {
 		searchIndex: SearchIndexItem[];
 	};
 	const { searchIndex }: Props = $props();
 
-	function openSearch() {
-		modals.open({
-			title: "Search",
-			hideCancel: true,
-			confirmLabel: "Close",
-			onConfirm: () => {},
-			Body: SearchModalBody as Component<Record<string, unknown>>,
-			bodyProps: { searchIndex },
-		});
-	}
+	let open = $state(false);
 </script>
 
-{#if typeof window !== "undefined"}
-	<ButtonAction label="search" onclick={openSearch} icon={SearchIcon} />
-{/if}
+<ButtonAction label="Search" onclick={() => (open = true)} icon={SearchIcon} />
+
+<Dialog bind:open title="Search">
+	{#snippet headerActions()}
+		<ButtonAction
+			label="Close"
+			icon={CloseIcon}
+			variant="transparent"
+			onclick={() => (open = false)}
+		/>
+	{/snippet}
+	{#if open}
+		<DocsSearchModalBody {searchIndex} onClose={() => (open = false)} />
+	{/if}
+</Dialog>

@@ -58,6 +58,9 @@
 		"aria-label": ariaLabel,
 	}: Props = $props();
 
+	const uid = $props.id();
+	const errorId = $derived(error ? `${id ?? name ?? uid}-error` : undefined);
+
 	const selectedItem = $derived(
 		type === "single" && typeof value === "string"
 			? items?.find((item) => item.value === value)
@@ -156,7 +159,7 @@
 			data-full-width={fullWidth ? "true" : "false"}
 			aria-label={ariaLabel}
 			aria-invalid={error ? true : undefined}
-			aria-describedby={error ? `${id ?? name ?? 'select'}-error` : undefined}
+			aria-describedby={errorId}
 		>
 			<span
 				class="select-trigger-text"
@@ -192,7 +195,7 @@
 	</Select.Root>
 </svelte:boundary>
 
-<Error {error} id={error ? `${id ?? name ?? 'select'}-error` : undefined} role="alert" />
+<Error {error} id={errorId} role="alert" />
 
 <style>
 	:global([data-select-trigger]) {
@@ -208,6 +211,10 @@
 		color: var(--color-text-primary);
 		width: 100%;
 		min-width: 12em;
+		&:focus-visible {
+			outline: 2px solid var(--color-focus);
+			outline-offset: 2px;
+		}
 		/* form / cell / focus chrome: styles/src/field.css */
 		&[data-view="form"] {
 			width: 100%;

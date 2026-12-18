@@ -2,6 +2,8 @@
 	import CheckIcon from "@tabler/icons-svelte-runes/icons/check";
 	import type { GridItem } from '../lib/types/content.js';
 	import { isEnhancedImage } from '../lib/helpers/isEnhancedImage.js';
+	import Card from "../primitives/card/Card.svelte";
+	import MessageBlock from "../primitives/MessageBlock.svelte";
 	import SectionHeader from "./SectionHeader.svelte";
 
 	type Props = {
@@ -19,6 +21,8 @@
 		fallbackHref = "/",
 		highPriority = false,
 	}: Props = $props();
+
+	const itemHeading = $derived(title ? "h3" : "h2");
 </script>
 
 <section class="grid-section v-stack-lg">
@@ -26,72 +30,80 @@
 		<SectionHeader {title} {description} />
 	{/if}
 
-	<div class="grid-four-columns">
-		{#each objects as object, index (object._meta.path || object.title)}
-			{@const href = object.externalUrl
-				? object.externalUrl
-				: object._meta.path
-					? `/${object._meta.path}`
-					: fallbackHref}
-			{@const isPriority = highPriority && index === 0}
-			<a
-				{href}
-				target={object.externalUrl ? "_blank" : "_self"}
-				rel={object.externalUrl ? "noopener noreferrer" : undefined}
-				class="grid-section-item"
-			>
-				{#if object.image}
-					{@const imageAlt = object.alt || object.title}
-					<div class="grid-section-item-media">
-						{#if isEnhancedImage(object.image)}
-							<enhanced:img
-								src={object.image}
-								alt={imageAlt}
-								class="grid-section-item-image"
-								loading={isPriority ? "eager" : "lazy"}
-								fetchpriority={isPriority ? "high" : "low"}
-								sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 240px"
-							/>
-						{:else}
-							<img
-								src={typeof object.image === "string" ? object.image : object.image.img.src}
-								alt={imageAlt}
-								class="grid-section-item-image"
-								loading={isPriority ? "eager" : "lazy"}
-								fetchpriority={isPriority ? "high" : "low"}
-							/>
+	{#if objects.length === 0}
+		<MessageBlock message="No items available." />
+	{:else}
+		<div class="grid-four-columns">
+			{#each objects as object, index (object._meta.path || object.title)}
+				{@const href = object.externalUrl
+					? object.externalUrl
+					: object._meta.path
+						? `/${object._meta.path}`
+						: fallbackHref}
+				{@const isPriority = highPriority && index === 0}
+				<Card surface contentPadding="0">
+					<a
+						{href}
+						target={object.externalUrl ? "_blank" : "_self"}
+						rel={object.externalUrl ? "noopener noreferrer" : undefined}
+						class="grid-section-item"
+					>
+						{#if object.image}
+							{@const imageAlt = object.alt || object.title}
+							<div class="grid-section-item-media">
+								{#if isEnhancedImage(object.image)}
+									<enhanced:img
+										src={object.image}
+										alt={imageAlt}
+										class="grid-section-item-image"
+										loading={isPriority ? "eager" : "lazy"}
+										fetchpriority={isPriority ? "high" : "low"}
+										sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 240px"
+									/>
+								{:else}
+									<img
+										src={typeof object.image === "string" ? object.image : object.image.img.src}
+										alt={imageAlt}
+										class="grid-section-item-image"
+										loading={isPriority ? "eager" : "lazy"}
+										fetchpriority={isPriority ? "high" : "low"}
+									/>
+								{/if}
+							</div>
 						{/if}
-					</div>
-				{/if}
-				<div class="grid-section-item-content v-stack-sm">
-					<h3 class="grid-section-item-title">{object.title}</h3>
-					{#if object.description}
-						<p class="grid-section-item-description">
-							{object.description}
-						</p>
-					{/if}
-					{#if object.tags}
-						<div class="grid-section-item-tags">
-							{#each object.tags as tag (tag)}
-								<span class="grid-section-item-tag">#{tag}</span
-								>
-							{/each}
+						<div class="grid-section-item-content v-stack-sm">
+							<svelte:element this={itemHeading} class="grid-section-item-title"
+								>{object.title}</svelte:element
+							>
+							{#if object.description}
+								<p class="grid-section-item-description">
+									{object.description}
+								</p>
+							{/if}
+							{#if object.tags}
+								<div class="grid-section-item-tags">
+									{#each object.tags as tag (tag)}
+										<span class="grid-section-item-tag">#{tag}</span
+										>
+									{/each}
+								</div>
+							{/if}
+							{#if object.features}
+								<ul class="grid-section-item-features v-stack-xs">
+									{#each object.features as feature (feature)}
+										<li class="grid-section-item-feature">
+											<span class="grid-section-item-feature-icon h-lh"><CheckIcon /></span>
+											{feature}
+										</li>
+									{/each}
+								</ul>
+							{/if}
 						</div>
-					{/if}
-					{#if object.features}
-						<ul class="grid-section-item-features v-stack-xs">
-							{#each object.features as feature (feature)}
-								<li class="grid-section-item-feature">
-									<span class="grid-section-item-feature-icon h-lh"><CheckIcon /></span>
-									{feature}
-								</li>
-							{/each}
-						</ul>
-					{/if}
-				</div>
-			</a>
-		{/each}
-	</div>
+					</a>
+				</Card>
+			{/each}
+		</div>
+	{/if}
 </section>
 
 <style>
@@ -109,12 +121,15 @@
 		}
 	}
 
+	.grid-four-columns > :global(.card) {
+		grid-column: auto;
+		width: 100%;
+	}
+
 	.grid-section-item {
 		display: flex;
 		flex-direction: column;
-		background-color: var(--color-bg-secondary);
-		border: var(--border-default);
-		border-radius: var(--border-radius);
+		height: 100%;
 		text-decoration: none;
 		color: var(--color-text-primary);
 	}

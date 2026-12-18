@@ -19,7 +19,7 @@
 	thead[data-sticky] {
 		position: sticky;
 		top: 0;
-		z-index: 1;
+		z-index: var(--z-index-raised);
 		background-color: var(--color-bg-primary);
 		border-bottom: var(--border-default);
 	}

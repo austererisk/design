@@ -4,9 +4,10 @@
 
 	type Props = {
 		config: WebsiteConfig;
+		currentPath?: string | undefined;
 	};
 
-	const { config }: Props = $props();
+	const { config, currentPath = "" }: Props = $props();
 </script>
 
 <header class="no-print">
@@ -22,7 +23,7 @@
 			{/if}
 		</a>
 		{#if config.site.header.links.length > 0}
-			<NavLinks {config} />
+			<NavLinks {config} {currentPath} />
 		{/if}
 	</div>
 </header>
@@ -35,7 +36,7 @@
 		right: 0;
 		background-color: var(--color-bg-secondary);
 		height: var(--height-header-website-marketing);
-		z-index: 100;
+		z-index: var(--z-index-shell);
 	}
 
 	.header-content {

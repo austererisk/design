@@ -15,36 +15,61 @@
 
 	const {
 		href,
-		disabled,
+		disabled = false,
 		ariaCurrent,
 		onclick,
 		children,
 		download = undefined,
 	}: Props = $props();
 
+	const isExternalHttp = $derived(Boolean(href && /^https?:/i.test(href)));
+
 	function handleClick(e: MouseEvent) {
 		if (disabled) {
 			e.preventDefault();
 			return;
 		}
-
-		if (href) {
-			e.preventDefault();
-			window.open(href, "_blank");
-		} else {
-			onclick?.();
-		}
+		onclick?.();
 	}
 </script>
 
-{#if isAppHref(href) && !disabled}
-	<a {href} {download} aria-current={ariaCurrent} class={["common"]}>
-		{@render children?.()}
-	</a>
+{#if href && !disabled}
+	{#if isAppHref(href)}
+		<a
+			{href}
+			{download}
+			aria-current={ariaCurrent}
+			class="common"
+			onclick={onclick ? handleClick : undefined}
+		>
+			{@render children?.()}
+		</a>
+	{:else}
+		<a
+			{href}
+			{download}
+			target={isExternalHttp ? "_blank" : undefined}
+			rel={isExternalHttp ? "noopener noreferrer" : undefined}
+			aria-current={ariaCurrent}
+			class="common"
+			onclick={onclick ? handleClick : undefined}
+		>
+			{#if isExternalHttp}
+				<ExternalIcon aria-hidden="true" />
+			{/if}
+			{@render children?.()}
+		</a>
+	{/if}
 {:else}
-	<button onclick={handleClick} {disabled} aria-current={ariaCurrent} class={["common"]}>
-		{#if href?.startsWith("http")}
-			<ExternalIcon />
+	<button
+		type="button"
+		{disabled}
+		aria-current={ariaCurrent}
+		class="common"
+		onclick={onclick ? handleClick : undefined}
+	>
+		{#if isExternalHttp}
+			<ExternalIcon aria-hidden="true" />
 		{/if}
 		{@render children?.()}
 	</button>
@@ -57,11 +82,15 @@
 		color: var(--color-text-secondary);
 		display: inline-flex;
 		align-items: center;
-		gap: 2px;
+		gap: var(--spacing-xs);
 		text-decoration: underline;
 		cursor: pointer;
 		&:hover {
 			color: var(--color-text-primary);
+		}
+		&:focus-visible {
+			outline: 2px solid var(--color-focus);
+			outline-offset: 2px;
 		}
 	}
 </style>

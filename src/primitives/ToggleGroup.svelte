@@ -9,12 +9,25 @@
 		icon?: UnpluginIcon | undefined;
 	};
 
-	type Props = WithoutChildrenOrChild<ToggleGroup.RootProps> & {
+	type BaseProps = Omit<
+		WithoutChildrenOrChild<ToggleGroup.RootProps>,
+		"type" | "value" | "onValueChange"
+	> & {
 		items: Item[];
-		value: string;
-		type?: "single" | "multiple" | undefined;
 		fullWidth?: boolean | undefined;
 	};
+
+	type Props =
+		| (BaseProps & {
+				type?: "single" | undefined;
+				value?: string | undefined;
+				onValueChange?: ((value: string) => void) | undefined;
+		  })
+		| (BaseProps & {
+				type: "multiple";
+				value?: string[] | undefined;
+				onValueChange?: ((value: string[]) => void) | undefined;
+		  });
 
 	let {
 		value = $bindable(""),
@@ -22,22 +35,12 @@
 		items,
 		fullWidth = true,
 		type = "single",
+		onValueChange,
 		...restProps
 	}: Props = $props();
-
-	// $derived ensures restProps updates propagate; assertion avoids TS "union type too complex"
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- bits-ui discriminated union
-	const typedRestProps = $derived(restProps) as any;
 </script>
 
-<ToggleGroup.Root
-	{type}
-	bind:value
-	bind:ref
-	{...typedRestProps}
-	data-button-group
-	data-full-width={fullWidth}
->
+{#snippet itemsList()}
 	{#each items as item (item.value)}
 		<ToggleGroup.Item
 			value={item.value}
@@ -52,7 +55,43 @@
 			{item.label}
 		</ToggleGroup.Item>
 	{/each}
-</ToggleGroup.Root>
+{/snippet}
+
+{#if type === "multiple"}
+	<ToggleGroup.Root
+		type="multiple"
+		value={Array.isArray(value) ? value : []}
+		onValueChange={(next) => {
+			value = next;
+			if (typeof onValueChange === "function") {
+				(onValueChange as (value: string[]) => void)(next);
+			}
+		}}
+		bind:ref
+		{...restProps}
+		data-button-group
+		data-full-width={fullWidth}
+	>
+		{@render itemsList()}
+	</ToggleGroup.Root>
+{:else}
+	<ToggleGroup.Root
+		type="single"
+		value={typeof value === "string" ? value : ""}
+		onValueChange={(next) => {
+			value = next;
+			if (typeof onValueChange === "function") {
+				(onValueChange as (value: string) => void)(next);
+			}
+		}}
+		bind:ref
+		{...restProps}
+		data-button-group
+		data-full-width={fullWidth}
+	>
+		{@render itemsList()}
+	</ToggleGroup.Root>
+{/if}
 
 <style>
 	:global([data-button-group]) {
@@ -137,12 +176,12 @@
 	:global([data-button-group-item]:focus-visible) {
 		outline: 2px solid var(--color-focus);
 		outline-offset: 2px;
-		z-index: 1;
+		z-index: var(--z-index-raised);
 	}
 
 	:global([data-button-group-item][data-state="on"]) {
 		position: relative;
-		z-index: 1;
+		z-index: var(--z-index-raised);
 		color: var(--color-white);
 		background-color: var(--color-primary);
 		border-color: var(--color-primary);

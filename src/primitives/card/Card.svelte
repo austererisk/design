@@ -51,6 +51,13 @@
 		if (maxHeight) styles.push(`max-height: ${maxHeight}`);
 		return styles.join("; ");
 	});
+
+	function handleLinkClick(event: MouseEvent) {
+		if (disabled) {
+			event.preventDefault();
+			event.stopPropagation();
+		}
+	}
 </script>
 
 {#snippet header()}
@@ -58,7 +65,9 @@
 		<div class="card-header">
 			<div class="card-header-content">
 				<div class="v-stack-xs">
-					<Title icon={icon ?? undefined}>{title}</Title>
+					{#if title}
+						<Title icon={icon ?? undefined}>{title}</Title>
+					{/if}
 					{#if description}
 						<Description>{description}</Description>
 					{/if}
@@ -95,10 +104,14 @@
 		class={[classes, "card-link", active && "card-link-active"]}
 		data-surface={surface || undefined}
 		class:disabled
+		aria-disabled={disabled ? "true" : undefined}
+		tabindex={disabled ? -1 : undefined}
+		onclick={disabled ? handleLinkClick : undefined}
 		{style}
 	>
 		{@render header()}
 		{@render content()}
+		{@render footer()}
 	</a>
 {:else}
 	<div class={[classes]} {style} data-surface={surface || undefined} class:disabled>
@@ -130,7 +143,7 @@
 		flex: 0;
 		position: sticky;
 		top: 0;
-		z-index: 1;
+		z-index: var(--z-index-raised);
 		width: 100%;
 	}
 

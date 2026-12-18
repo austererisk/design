@@ -119,11 +119,22 @@
 }
 
 [data-dropdown-menu-item]:hover,
+[data-dropdown-menu-item][data-highlighted],
 [data-context-menu-item]:hover,
+[data-context-menu-item][data-highlighted],
 [data-dropdown-menu-sub-trigger]:hover,
+[data-dropdown-menu-sub-trigger][data-highlighted],
 .menu-item:hover,
 .menu-item[data-highlighted] {
 	background-color: var(--color-bg-hover);
+}
+
+[data-dropdown-menu-item]:focus-visible,
+[data-context-menu-item]:focus-visible,
+[data-dropdown-menu-sub-trigger]:focus-visible,
+.menu-item:focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: -2px;
 }
 
 [data-dropdown-menu-item][data-severity="error"],
@@ -152,7 +163,9 @@
 }
 
 [data-dropdown-menu-item][data-severity="default"]:hover,
-[data-dropdown-menu-sub-trigger][data-severity="default"]:hover {
+[data-dropdown-menu-item][data-severity="default"][data-highlighted],
+[data-dropdown-menu-sub-trigger][data-severity="default"]:hover,
+[data-dropdown-menu-sub-trigger][data-severity="default"][data-highlighted] {
 	color: var(--color-text-primary);
 }
 

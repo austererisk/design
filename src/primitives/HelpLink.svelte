@@ -8,8 +8,7 @@
 		/** Optional heading slug within the doc when no dedicated article exists. */
 		hash?: string | undefined;
 		size?: "compact" | "default" | undefined;
-		/** Prefer `icon` (`?` only). `default` = ? + “Help” (legacy; avoid). */
-		variant?: "icon" | "default" | undefined;
+		variant?: "icon" | undefined;
 		label?: string | undefined;
 	};
 
@@ -38,9 +37,6 @@
 	onclick={handleClick}
 >
 	<span class="help-mark" aria-hidden="true"><span class="help-glyph">?</span></span>
-	{#if variant === "default"}
-		<span class="help-link-text">{label}</span>
-	{/if}
 </button>
 
 <style>
@@ -60,6 +56,10 @@
 		cursor: pointer;
 		font-family: var(--font-family);
 		font-weight: var(--font-weight-medium);
+		&:focus-visible {
+			outline: 2px solid var(--color-focus);
+			outline-offset: 2px;
+		}
 	}
 
 	.help-link:hover {
@@ -96,12 +96,12 @@
 	}
 
 	.help-link[data-size="compact"] .help-mark {
-		width: 0.8125rem;
-		height: 0.8125rem;
+		width: calc(var(--icon-size-default) * 0.72);
+		height: calc(var(--icon-size-default) * 0.72);
 	}
 
 	.help-link[data-size="compact"] .help-glyph {
-		font-size: 0.5rem;
+		font-size: calc(var(--icon-size-default) * 0.44);
 	}
 
 	.help-link[data-size="default"] {
@@ -115,14 +115,5 @@
 
 	.help-link[data-size="default"] .help-glyph {
 		font-size: calc(var(--icon-size-button) * 0.5);
-	}
-
-	.help-link[data-variant="default"][data-size="default"] {
-		/* Match text-button footers: readable control, not icon-only chrome. */
-		padding: 0;
-	}
-
-	.help-link-text {
-		white-space: nowrap;
 	}
 </style>

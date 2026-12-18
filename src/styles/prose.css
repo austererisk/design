@@ -1,10 +1,15 @@
 .prose {
+    --prose-list-indent: 40px;
     display: flex;
     flex-direction: column;
     min-width: 0;
     max-width: 100%;
     color: var(--color-text-primary);
     line-height: var(--line-height-prose);
+
+    @media screen and (max-width: 768px) {
+        --prose-list-indent: 25px;
+    }
 
     > * {
         min-width: 0;
@@ -34,7 +39,7 @@
     h4,
     h5,
     h6 {
-        line-height: 1.15;
+        line-height: var(--line-height-heading);
     }
 
     h1,
@@ -57,101 +62,27 @@
     }
 
     h1 {
-        font-size: 1.75rem;
-
-        @media screen and (max-width: 768px) {
-            font-size: 1.375rem;
-        }
-
-        @media screen and (min-width: 769px) and (max-width: 1024px) {
-            font-size: 1.875rem;
-        }
-
-        @media screen and (min-width: 1025px) {
-            font-size: 2rem;
-        }
+        font-size: var(--font-size-h1);
     }
 
     h2 {
-        font-size: 1.5rem;
+        font-size: var(--font-size-h2);
         margin-block-start: var(--spacing-prose);
         margin-block-end: var(--spacing-prose);
-
-        @media screen and (max-width: 768px) {
-            font-size: 1.25rem;
-        }
-
-        @media screen and (min-width: 769px) and (max-width: 1024px) {
-            font-size: 1.5rem;
-        }
-
-        @media screen and (min-width: 1025px) {
-            font-size: 1.65rem;
-        }
     }
 
     h3 {
-        font-size: 1.25rem;
-
-        @media screen and (max-width: 768px) {
-            font-size: 1rem;
-        }
-
-        @media screen and (min-width: 769px) and (max-width: 1024px) {
-            font-size: 1.25rem;
-        }
-
-        @media screen and (min-width: 1025px) {
-            font-size: 1.425rem;
-        }
+        font-size: var(--font-size-h3);
     }
 
-    h4 {
-        font-size: 1.125rem;
-
-        @media screen and (max-width: 768px) {
-            font-size: 0.9375rem;
-        }
-
-        @media screen and (min-width: 769px) and (max-width: 1024px) {
-            font-size: 1.125rem;
-        }
-
-        @media screen and (min-width: 1025px) {
-            font-size: 1.25rem;
-        }
-    }
-
+    /* Lower headings use the content scale so prose never shrinks body text. */
+    h4,
     h5 {
-        font-size: 1rem;
-
-        @media screen and (max-width: 768px) {
-            font-size: 0.875rem;
-        }
-
-        @media screen and (min-width: 769px) and (max-width: 1024px) {
-            font-size: 1rem;
-        }
-
-        @media screen and (min-width: 1025px) {
-            font-size: 1.125rem;
-        }
+        font-size: var(--font-size-md);
     }
 
     h6 {
-        font-size: 0.875rem;
-
-        @media screen and (max-width: 768px) {
-            font-size: 0.875rem;
-        }
-
-        @media screen and (min-width: 769px) and (max-width: 1024px) {
-            font-size: 0.875rem;
-        }
-
-        @media screen and (min-width: 1025px) {
-            font-size: 1rem;
-        }
+        font-size: var(--font-size-sm);
     }
 
 
@@ -262,14 +193,15 @@
      * `prosekit/extensions/list/style.css`; keep list look here.
      */
     ol,
+    ul,
+    .prosemirror-flat-list {
+        padding-inline-start: var(--prose-list-indent);
+    }
+
+    ol,
     ul {
-        padding-inline-start: 40px;
         margin-block-start: 0;
         margin-block-end: var(--spacing-prose);
-
-        @media screen and (max-width: 768px) {
-            padding-inline-start: 25px;
-        }
     }
 
     ol li p,
@@ -283,13 +215,9 @@
     .prosemirror-flat-list {
         position: relative;
         margin: 0;
-        padding: 0;
+        padding-block: 0;
+        padding-inline-end: 0;
         list-style: none;
-        padding-inline-start: 40px;
-
-        @media screen and (max-width: 768px) {
-            padding-inline-start: 25px;
-        }
     }
 
     /* Collapse flex/block gaps between consecutive flat-list items. */
@@ -305,13 +233,9 @@
     .prosemirror-flat-list>.list-marker {
         position: absolute;
         inset-inline-start: 0;
-        width: 40px;
+        width: var(--prose-list-indent);
         height: 1lh;
         text-align: center;
-
-        @media screen and (max-width: 768px) {
-            width: 25px;
-        }
     }
 
     .prosemirror-flat-list>.list-content {
@@ -352,14 +276,10 @@
         font-variant-numeric: tabular-nums;
         position: absolute;
         inset-inline-start: 0;
-        width: 40px;
+        width: var(--prose-list-indent);
         text-align: end;
         box-sizing: border-box;
         padding-inline-end: 0.35em;
-
-        @media screen and (max-width: 768px) {
-            width: 25px;
-        }
     }
 
     .prosemirror-flat-list[data-list-kind="ordered"]:first-child,

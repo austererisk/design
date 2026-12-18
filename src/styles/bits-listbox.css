@@ -28,19 +28,9 @@
 	cursor: pointer;
 }
 
-[data-select-item][data-disabled] {
-	opacity: var(--opacity-disabled);
-	cursor: not-allowed;
-}
-
 [data-select-item][data-disabled]:hover {
 	background-color: transparent;
 	cursor: not-allowed;
-}
-
-[data-combobox-item][data-highlighted],
-[data-bits-combobox-item][data-highlighted] {
-	background-color: var(--color-bg-hover);
 }
 
 /* Items rendered by a call-site Bits UI Select/Combobox (outside SelectField). */

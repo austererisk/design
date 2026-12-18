@@ -3,6 +3,7 @@
 	import type { CTA } from '../lib/types/configs.js';
 	import { getContrastColor } from '../lib/helpers/getContrastColor.js';
 	import Button from "../primitives/buttons/Button.svelte";
+	import { sanitizeSvgMarkup } from './safeSvg.js';
 
 	type Props = {
 		cta: CTA;
@@ -10,13 +11,24 @@
 	const { cta }: Props = $props();
 
 	const resolved = $derived(cta.actionIcon ?? MailIcon);
-	const svg = $derived(typeof resolved === "string" ? resolved : undefined);
-	const icon = $derived(typeof resolved === "string" ? undefined : resolved);
-	const buttonStyle = $derived(
-		cta.color
-			? `background-color: ${cta.color}; color: ${getContrastColor(cta.color)}; border-color: ${cta.color};`
-			: undefined,
+	// Config-provided icon strings are sanitized before reaching Button's trusted `svg` prop.
+	const svg = $derived(
+		typeof resolved === "string" ? sanitizeSvgMarkup(resolved) : undefined,
 	);
+	const icon = $derived(typeof resolved === "string" ? undefined : resolved);
+	const validColor = $derived.by(() => {
+		const color = cta.color?.trim();
+		return color && /^#[0-9A-Fa-f]{6}$/.test(color) ? color : undefined;
+	});
+	const buttonStyle = $derived.by(() => {
+		if (!validColor) return undefined;
+		try {
+			const foreground = getContrastColor(validColor);
+			return `background-color: ${validColor}; color: ${foreground}; border-color: ${validColor};`;
+		} catch {
+			return undefined;
+		}
+	});
 </script>
 
 <section class="no-print">

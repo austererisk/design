@@ -118,15 +118,15 @@
 		type="button"
 		class="mobile-nav-button"
 		class:active={open}
-		aria-label={open ? 'Close navigation' : 'Open navigation'}
+		aria-label={open ? `Close ${menuLabel}` : `Open ${menuLabel}`}
 		aria-expanded={open}
 		aria-controls={dialogId}
 		onclick={toggleNavigation}
 	>
 		{#if open}
-			<IconX size={20} stroke={1.5} aria-hidden="true" />
+			<IconX size={20} aria-hidden="true" />
 		{:else}
-			<IconMenu2 size={20} stroke={1.5} aria-hidden="true" />
+			<IconMenu2 size={20} aria-hidden="true" />
 		{/if}
 		<span class="mobile-nav-label">{menuLabel}</span>
 	</button>
@@ -141,7 +141,7 @@
 			onclick={navigate}
 		>
 			{#if Icon}
-				<Icon size={20} stroke={1.5} aria-hidden="true" />
+				<Icon size={20} aria-hidden="true" />
 			{/if}
 			<span class="mobile-nav-label">{item.label}</span>
 		</a>
@@ -153,15 +153,15 @@
 		class="mobile-nav-button"
 		class:active={secondaryOpen}
 		disabled={!hasSecondary}
-		aria-label={secondaryOpen ? 'Close section menu' : 'Open section menu'}
+		aria-label={secondaryOpen ? `Close ${sectionLabel}` : `Open ${sectionLabel}`}
 		aria-expanded={secondaryOpen}
 		aria-controls={secondaryId}
 		onclick={toggleSecondary}
 	>
 		{#if secondaryOpen}
-			<IconX size={20} stroke={1.5} aria-hidden="true" />
+			<IconX size={20} aria-hidden="true" />
 		{:else}
-			<IconMenu2 size={20} stroke={1.5} aria-hidden="true" />
+			<IconMenu2 size={20} aria-hidden="true" />
 		{/if}
 		<span class="mobile-nav-label">{sectionLabel}</span>
 	</button>
@@ -170,7 +170,7 @@
 <button
 	type="button"
 	class="mobile-drawer-backdrop"
-	aria-label={secondaryOpen ? 'Close section menu' : 'Close navigation'}
+	aria-label={secondaryOpen ? `Close ${sectionLabel}` : `Close ${menuLabel}`}
 	hidden={!(open || secondaryOpen)}
 	onclick={onBackdrop}
 ></button>
@@ -195,7 +195,7 @@
 						onclick={navigate}
 					>
 						{#if Icon}
-							<Icon size={20} stroke={1.5} aria-hidden="true" />
+							<Icon size={20} aria-hidden="true" />
 						{/if}
 						<span class="mobile-nav-label">{item.label}</span>
 					</a>

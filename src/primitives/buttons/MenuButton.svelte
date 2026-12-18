@@ -20,7 +20,7 @@
 	{onclick}
 >
 	<span class="menu-button-label">{label}</span>
-	<IconChevronDown size={16} stroke={1.5} aria-hidden="true" />
+	<IconChevronDown aria-hidden="true" />
 </button>
 
 <style>
@@ -32,7 +32,7 @@
 		max-width: min(38ch, 50vw);
 		min-height: var(--height-button);
 		padding: 0 var(--spacing-sm);
-		border: 1px solid transparent;
+		border: var(--border-width) solid transparent;
 		border-radius: var(--border-radius);
 		background: transparent;
 		color: var(--color-text-primary);

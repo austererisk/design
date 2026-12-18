@@ -1,17 +1,17 @@
 <script lang="ts">
-		import { searchDebounceDuration } from '../../lib/constants/ui.js';
+	import { searchDebounceDuration } from '../../lib/constants/ui.js';
 	import Tag from "../Tag.svelte";
 	import type { SearchIndexItem } from '../../lib/types/search.js';
-	import { modals } from '../../lib/store/modals.svelte.js';
 	import Fuse from "fuse.js";
 	import { Debounced } from "runed";
 	import type { Attachment } from "svelte/attachments";
 
 	type Props = {
 		searchIndex: SearchIndexItem[];
+		onClose?: (() => void) | undefined;
 	};
 
-	const { searchIndex }: Props = $props();
+	const { searchIndex, onClose }: Props = $props();
 
 	let searchQuery = $state("");
 
@@ -26,11 +26,12 @@
 	);
 
 	const debounced = new Debounced(() => searchQuery, searchDebounceDuration);
+	const effectiveQuery = $derived(debounced.current.trim());
 
 	const results = $derived(
-		!fuse || !debounced.current.trim()
+		!fuse || !effectiveQuery
 			? []
-			: fuse.search(debounced.current.trim()).map((result) => result.item),
+			: fuse.search(effectiveQuery).map((result) => result.item),
 	);
 
 	const autofocus: Attachment<HTMLElement> = (node) => {
@@ -39,44 +40,42 @@
 
 	function reset() {
 		searchQuery = "";
-		modals.close();
+		onClose?.();
 	}
 </script>
 
-{#if typeof window !== "undefined"}
-	<div class="v-stack-md">
-		<input
-			type="text"
-			class={["text-field", "search-input"]}
-			bind:value={searchQuery}
-			placeholder="Search…"
-			{@attach autofocus}
-		/>
-		{#if results.length > 0}
-			<div class={["search-results", "v-stack-xs"]}>
-				{#each results as result (result.id)}
-					<a
-						href={result.href}
-						class="search-result-item"
-						onclick={reset}
-					>
-						<span>{result.title}</span>
-						{#if result.description}
-							<Tag label={result.description} />
-						{/if}
-						{#if result.parentTitle}
-							<Tag label={result.parentTitle} />
-						{/if}
-					</a>
-				{/each}
-			</div>
-		{:else if searchQuery.length > 0}
-			<div class="no-results">No results found</div>
-		{/if}
-	</div>
-{:else}
-	<p>Search is only available in the browser.</p>
-{/if}
+<div class="v-stack-md">
+	<label for="docs-search-input" class="visually-hidden">Search</label>
+	<input
+		id="docs-search-input"
+		type="text"
+		class={["text-field", "search-input"]}
+		bind:value={searchQuery}
+		placeholder="Search…"
+		{@attach autofocus}
+	/>
+	{#if results.length > 0}
+		<div class={["search-results", "v-stack-xs"]}>
+			{#each results as result (result.id)}
+				<a
+					href={result.href}
+					class="search-result-item"
+					onclick={reset}
+				>
+					<span>{result.title}</span>
+					{#if result.description}
+						<Tag label={result.description} />
+					{/if}
+					{#if result.parentTitle}
+						<Tag label={result.parentTitle} />
+					{/if}
+				</a>
+			{/each}
+		</div>
+	{:else if effectiveQuery.length > 0}
+		<div class="no-results">No results found</div>
+	{/if}
+</div>
 
 <style>
 	.search-results {

@@ -24,10 +24,7 @@
 	);
 
 	const handleClick = (event: MouseEvent) => {
-		if (onclick) {
-			event.preventDefault();
-			onclick(event);
-		}
+		onclick?.(event);
 	};
 </script>
 

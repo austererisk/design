@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Button from "../primitives/buttons/Button.svelte";
 	import type { ButtonVariant, UnpluginIcon } from '../lib/types/ui.js';
+	import { sanitizeSvgMarkup } from './safeSvg.js';
 
 	type SocialLink = {
 		label: string;
@@ -41,7 +42,7 @@
 			<Button
 				href={social.href}
 				label={social.label}
-				svg={typeof social.icon === "string" ? social.icon : undefined}
+				svg={typeof social.icon === "string" ? sanitizeSvgMarkup(social.icon) : undefined}
 				icon={typeof social.icon === "string" ? undefined : social.icon}
 				{variant}
 			/>

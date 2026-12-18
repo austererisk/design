@@ -4,7 +4,6 @@
 	import { createEditor, union, type Extension } from 'prosekit/core';
 	import { defineReadonly } from 'prosekit/extensions/readonly';
 	import { ProseKit } from 'prosekit/svelte';
-	import 'prosekit/basic/style.css';
 	import type { RichTextContent } from '../../lib/rich-text.js';
 
 	type Props = {
@@ -58,18 +57,23 @@
 		box-sizing: border-box;
 		width: 100%;
 		min-height: 100%;
-		outline: none;
 		font-size: var(--font-size-md);
+		white-space: pre-wrap;
+		word-wrap: break-word;
+		font-variant-ligatures: none;
+		font-feature-settings: "liga" 0;
+		position: relative;
 	}
 
-	.rich-text-editor:focus {
-		outline: none;
+	.rich-text-editor:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
 	}
 
-	:global(prosekit-autocomplete-positioner),
-	:global(prosekit-autocomplete-popup),
-	:global(prosekit-inline-popover-positioner),
-	:global(prosekit-inline-popover-popup) {
+	.rich-text-editor :global(prosekit-autocomplete-positioner),
+	.rich-text-editor :global(prosekit-autocomplete-popup),
+	.rich-text-editor :global(prosekit-inline-popover-positioner),
+	.rich-text-editor :global(prosekit-inline-popover-popup) {
 		border: none;
 		outline: none;
 		background: none;

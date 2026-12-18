@@ -249,5 +249,11 @@
 		}
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.icon-column[data-loading="true"] :global(svg) {
+			animation: none;
+		}
+	}
+
 	/* Filled severity: styles/src/severity.css */
 </style>

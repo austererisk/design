@@ -2,26 +2,12 @@
 
     /* Desktop */
     @media screen and (min-width: 1025px) {
-        /* Content text stays 14px across breakpoints; headings use display tokens. */
-        --font-size-xs: 14px;
-        --font-size-sm: 14px;
-        --font-size-md: 14px;
-        --font-size-label: var(--font-size-md);
-        --font-size-button: var(--font-size-md);
-        --font-size-breadcrumb: var(--font-size-md);
-
         /* Height */
-        --height-button: 40px;
-        --height-menu-item: 32px;
         --height-action-button: 28px;
         --height-navlink: 30px;
-        --height-toggle: 28px;
         --height-breadcrumbs: 42px;
-        --height-header: 52px;
         --height-field: 36px;
-        --height-field-card: calc(var(--height-field) - var(--spacing-md));
         --height-row: 32px;
-        --height-table-head: 28px;
 
         /* Spacing */
         --spacing-xs: 4px;
@@ -30,13 +16,8 @@
         --spacing-lg: 26px;
         --spacing-xl: 34px;
         --spacing-2xl: 46px;
-        --spacing-prose: 1.25rem;
 
         /* Padding */
-        --table-cell-padding: 0 var(--spacing-sm);
-        --padding-button: 0 var(--spacing-md);
-        --padding-navlink: 0 var(--spacing-sm);
         --padding-sidebar: var(--spacing-md) var(--spacing-sm);
-        --padding-field: 0 var(--spacing-sm);
     }
 }

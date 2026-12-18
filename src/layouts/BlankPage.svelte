@@ -42,22 +42,22 @@
 		z-index: var(--z-index-progress);
 		background-color: var(--color-bg-primary);
 		padding: var(--spacing-lg);
-		padding-top: 4vh;
+		padding-top: var(--spacing-xl);
 	}
 
 	.progress-logo-box {
 		flex-shrink: 0;
-		/* Balanced bounds: wide logos capped at 180px, tall at 120px, square at 120×120 */
-		width: 180px;
-		height: 120px;
-		max-height: 120px;
+		/* Balanced bounds: wide logos capped at 4:3, tall and square capped by height. */
+		width: calc(var(--spacing-2xl) * 4);
+		height: calc(var(--spacing-2xl) * 3);
+		max-height: calc(var(--spacing-2xl) * 3);
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
 		transition:
-			opacity 0.2s,
-			max-height 0.2s;
+			opacity var(--transition-view-duration) var(--transition-view-easing),
+			max-height var(--transition-view-duration) var(--transition-view-easing);
 	}
 
 	/* Hide logo when viewport shrinks (mobile keyboard open) so children get priority */
@@ -77,10 +77,9 @@
 	}
 
 	.progress-content {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
+		position: static;
+		transform: none;
+		margin-block: auto;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -88,5 +87,6 @@
 		width: min(100%, var(--blank-page-max-width, 32rem));
 		padding: 0 var(--spacing-lg);
 		box-sizing: border-box;
+		flex-shrink: 0;
 	}
 </style>

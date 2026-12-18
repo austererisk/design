@@ -120,7 +120,7 @@
 		outline: 2px solid var(--color-focus);
 		outline-offset: 2px;
 		position: relative;
-		z-index: 1;
+		z-index: var(--z-index-raised);
 	}
 
 	:global([data-tabs-trigger][data-state="active"]) {

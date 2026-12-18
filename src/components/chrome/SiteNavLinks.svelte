@@ -2,6 +2,7 @@
 	import { isActive } from '../../lib/helpers/isActive.js';
 	import type { WebsiteConfig } from '../../lib/types/configs.js';
 	import BurgerIcon from "@tabler/icons-svelte-runes/icons/menu-2";
+	import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
 
 	type Props = {
 		config: WebsiteConfig;
@@ -70,6 +71,7 @@
 		bind:this={menuButton}
 		aria-expanded={menuVisible}
 		aria-label="Menu"
+		{@attach tooltip("Menu")}
 	>
 		<BurgerIcon />
 	</button>
@@ -112,7 +114,7 @@
 
 	.dropdown-menu {
 		position: relative;
-		z-index: 101;
+		z-index: var(--z-index-raised);
 		@media (min-width: 769px) {
 			display: none;
 		}
@@ -127,7 +129,7 @@
 		right: 0;
 		background-color: var(--color-bg-modal);
 		padding: var(--spacing-md) var(--spacing-lg);
-		z-index: 1000;
+		z-index: var(--z-index-dropdown);
 		border: var(--border-default);
 		border-radius: var(--border-radius);
 	}
@@ -139,8 +141,8 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-width: 44px;
-		min-height: 44px;
+		min-width: var(--height-button);
+		min-height: var(--height-button);
 		&:hover {
 			opacity: var(--opacity-hover);
 		}

@@ -4,6 +4,7 @@
 	import type { WebsiteConfig } from '../../lib/types/configs.js';
 	import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
 	import ThemeToggleAction from "./ThemeToggleAction.svelte";
+	import { sanitizeSvgMarkup } from "../safeSvg.js";
 
 	type Props = {
 		config: WebsiteConfig;
@@ -54,7 +55,7 @@
 					href={item.href}
 					target={item.href.startsWith("http") ? "_blank" : "_self"}
 					label={item.label}
-					svg={item.icon}
+					svg={sanitizeSvgMarkup(item.icon)}
 				/>
 			{/each}
 		</div>

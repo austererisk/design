@@ -17,10 +17,7 @@
 			  }
 			| undefined;
 		cta: CTA;
-		/**
-		 * Adds page-level title, description, canonical and JSON-LD.
-		 * Omit to keep the site defaults (legacy marketing pages).
-		 */
+		/** Adds page-level title, description, canonical and JSON-LD. */
 		seo?:
 			| {
 					pathname?: string | undefined;

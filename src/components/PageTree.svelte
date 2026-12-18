@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconChevronRight from '@tabler/icons-svelte-runes/icons/chevron-right';
+	import { tooltip } from '../lib/helpers/tooltip.svelte.js';
 
 	export interface PageTreeItem {
 		id: string;
@@ -22,6 +23,7 @@
 	interface Row {
 		node: PageTreeItem;
 		depth: number;
+		key: string;
 	}
 
 	function isOpen(node: PageTreeItem): boolean {
@@ -33,16 +35,27 @@
 	}
 
 	function findPath(node: PageTreeItem, href: string): PageTreeItem[] | null {
-		const stack = [{ node, path: [node], depth: 0 }];
+		const stack = [
+			{
+				node,
+				path: [node],
+				depth: 0,
+				trail: new Set<PageTreeItem>([node]),
+			},
+		];
 		while (stack.length > 0) {
 			const frame = stack.pop()!;
-			if (frame.depth >= maxDepth) {
-				throw new Error(`Tree is deeper than ${maxDepth} levels at ${frame.node.id}`);
-			}
+			if (frame.depth >= maxDepth) continue;
 			if (frame.node.href === href) return frame.path;
 			for (let index = frame.node.children?.length ?? 0; index > 0; index -= 1) {
 				const child = frame.node.children![index - 1]!;
-				stack.push({ node: child, path: [...frame.path, child], depth: frame.depth + 1 });
+				if (frame.trail.has(child)) continue;
+				stack.push({
+					node: child,
+					path: [...frame.path, child],
+					depth: frame.depth + 1,
+					trail: new Set(frame.trail).add(child),
+				});
 			}
 		}
 		return null;
@@ -50,16 +63,23 @@
 
 	const rows = $derived.by(() => {
 		const result: Row[] = [];
-		const stack = [{ node: root, depth: 0 }];
+		const stack = [
+			{ node: root, depth: 0, key: root.id, trail: new Set<PageTreeItem>([root]) },
+		];
 		while (stack.length > 0) {
-			const { node, depth } = stack.pop()!;
-			if (depth >= maxDepth) {
-				throw new Error(`Tree is deeper than ${maxDepth} levels at ${node.id}`);
-			}
-			result.push({ node, depth });
+			const { node, depth, key, trail } = stack.pop()!;
+			if (depth >= maxDepth) continue;
+			result.push({ node, depth, key });
 			if ((node.children?.length ?? 0) > 0 && isOpen(node)) {
 				for (let index = node.children!.length - 1; index >= 0; index -= 1) {
-					stack.push({ node: node.children![index]!, depth: depth + 1 });
+					const child = node.children![index]!;
+					if (trail.has(child)) continue;
+					stack.push({
+						node: child,
+						depth: depth + 1,
+						key: `${key}/${child.id}`,
+						trail: new Set(trail).add(child),
+					});
 				}
 			}
 		}
@@ -81,17 +101,20 @@
 </script>
 
 <nav class="page-tree" aria-label={label}>
-	{#each rows as row (row.node.id)}
+	{#each rows as row (row.key)}
+		{@const open = isOpen(row.node)}
+		{@const toggleLabel = `${open ? 'Collapse' : 'Expand'} ${row.node.label}`}
 		<div class="page-row" style={`padding-left: calc(var(--spacing-md) * ${row.depth})`}>
 			{#if (row.node.children?.length ?? 0) > 0}
 				<button
 					type="button"
 					class="tree-toggle"
-					aria-expanded={isOpen(row.node)}
-					aria-label={`${isOpen(row.node) ? 'Collapse' : 'Expand'} ${row.node.label}`}
+					aria-expanded={open}
+					aria-label={toggleLabel}
+					{@attach tooltip(toggleLabel)}
 					onclick={() => toggle(row.node)}
 				>
-					<IconChevronRight size={12} stroke={1.5} aria-hidden="true" />
+					<IconChevronRight size={12} aria-hidden="true" />
 				</button>
 			{:else}
 				<span class="tree-toggle-spacer" aria-hidden="true"></span>

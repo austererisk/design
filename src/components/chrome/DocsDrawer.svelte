@@ -4,6 +4,7 @@
   import type { WebsiteConfig } from '../../lib/types/configs.js';
   import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
   import CloseIcon from "@tabler/icons-svelte-runes/icons/x";
+  import { trapTabKey } from "../../lib/helpers/focusTrap.js";
 
   type Props = {
     config: WebsiteConfig;
@@ -14,8 +15,34 @@
 
   const { config, open = false, onClose, currentPath = "" }: Props = $props();
 
+  let drawer = $state<HTMLElement | null>(null);
+  let previouslyFocused: HTMLElement | null = null;
+  let wasOpen = false;
+
+  $effect(() => {
+    if (open) {
+      if (!wasOpen) {
+        previouslyFocused =
+          document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        wasOpen = true;
+        drawer?.querySelector<HTMLElement>("a[href], button")?.focus();
+      }
+    } else if (wasOpen) {
+      wasOpen = false;
+      const target = previouslyFocused;
+      previouslyFocused = null;
+      if (target?.isConnected) target.focus();
+    }
+  });
+
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key === "Escape" && open) {
+    if (!open) return;
+    if (event.key === "Tab" && drawer) {
+      trapTabKey(event, drawer);
+      return;
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
       onClose?.();
     }
   }
@@ -28,6 +55,7 @@
   class={["drawer", "no-print", "v-stack"]}
   hidden={!open}
   inert={!open}
+  bind:this={drawer}
 >
   <div class="drawer-close-button-wrapper">
     <ButtonAction
@@ -56,7 +84,7 @@
     position: absolute;
     right: var(--spacing-md);
     top: var(--spacing-md);
-    z-index: calc(var(--z-index-modal) + 1);
+    z-index: var(--z-index-raised);
   }
 
   nav.drawer {
@@ -68,7 +96,7 @@
     bottom: 0;
     width: 100vw;
     background-color: var(--color-bg-primary);
-    z-index: calc(var(--z-index-modal) + 1);
+    z-index: var(--z-index-shell);
   }
 
   .drawer-content {
@@ -85,5 +113,4 @@
     margin-bottom: var(--spacing-md);
     padding: var(--spacing-sm) var(--padding-sidebar);
   }
-
 </style>

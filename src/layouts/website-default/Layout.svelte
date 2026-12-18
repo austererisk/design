@@ -24,8 +24,11 @@
 			<div class="site-main container v-stack-2xl">
 				{@render children()}
 			</div>
-			<SiteFooter {config} />
 		</div>
+	{/snippet}
+
+	{#snippet footer()}
+		<SiteFooter {config} />
 	{/snippet}
 </Shell>
 
@@ -36,17 +39,14 @@
 		min-height: 100%;
 	}
 
-	.main-column:focus {
-		outline: none;
+	.main-column:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: -2px;
 	}
 
 	.site-main {
 		flex: 1 0 auto;
 		padding-top: var(--spacing-2xl);
 		padding-bottom: var(--spacing-2xl);
-	}
-
-	.main-column :global(footer.no-print) {
-		border-top: var(--border-default);
 	}
 </style>

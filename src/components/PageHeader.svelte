@@ -52,7 +52,7 @@
 		/* Same title-to-description gap as SectionHeader at every width. */
 		gap: var(--spacing-sm);
 		padding-left: var(--spacing-md);
-		border-left: 10px solid;
+		border-left: var(--spacing-sm) solid;
 	}
 
 	.page-header-title {

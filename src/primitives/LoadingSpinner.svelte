@@ -4,14 +4,17 @@
     type Props = {
         /** Optional status under the ring. Omit when the parent already shows copy. */
         message?: string | undefined;
+        /** Accessible name announced for the loading status. */
+        label?: string | undefined;
     };
 
-    const { message }: Props = $props();
+    const { message, label = "Loading" }: Props = $props();
 </script>
 
 <Center>
-    <div class="loading">
-        <div class="lds-ring">
+    <div class="loading" role="status">
+        <span class="visually-hidden">{label}</span>
+        <div class="lds-ring" aria-hidden="true">
             <div></div>
             <div></div>
             <div></div>
@@ -57,7 +60,7 @@
         position: absolute;
         width: 45px;
         height: 45px;
-        margin: 6px;
+        margin: var(--spacing-xs);
         border: 6px solid currentColor;
         border-radius: 50%;
         animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
@@ -78,6 +81,11 @@
         }
         100% {
             transform: rotate(360deg);
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .lds-ring div {
+            animation: none;
         }
     }
 </style>

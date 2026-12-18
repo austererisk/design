@@ -1,17 +1,18 @@
 <script lang="ts">
-    import type { HTMLButtonAttributes } from "svelte/elements";
+    import type { HTMLAttributes } from "svelte/elements";
     import { isAppHref } from '../../lib/helpers/isAppHref.js';
     import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
     import type { SeverityTypes } from '../../lib/types/ui.js';
     import type { UnpluginIcon } from '../../lib/types/ui.js';
     import HelpIcon from "@tabler/icons-svelte-runes/icons/help";
 
-    type Props = HTMLButtonAttributes & {
+    type Props = Omit<HTMLAttributes<HTMLElement>, "onclick"> & {
         label: string;
         icon?: UnpluginIcon | undefined;
         href?: string | undefined;
         disabled?: boolean | undefined;
         severity?: SeverityTypes | undefined;
+        onclick?: ((event: MouseEvent) => void) | undefined;
     };
 
     const {
@@ -19,38 +20,39 @@
         icon: Icon = HelpIcon,
         href,
         onclick,
-        disabled,
+        disabled = false,
         severity = "default",
+        ...restProps
     }: Props = $props();
 
-    function handleClick(
-        e: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement },
-    ) {
+    const isExternalHttp = $derived(Boolean(href && /^https?:/i.test(href)));
+
+    function handleClick(e: MouseEvent) {
         if (disabled) {
             e.preventDefault();
             return;
         }
-
-        if (href) {
-            window.open(href, "_blank");
-        } else {
-            onclick?.(e);
-        }
+        onclick?.(e);
     }
 </script>
 
-{#if isAppHref(href) && !disabled}
+{#if href && !disabled}
     <a
+        {...restProps}
         {href}
+        target={isExternalHttp ? "_blank" : undefined}
+        rel={isExternalHttp ? "noopener noreferrer" : undefined}
         {@attach tooltip(label)}
         aria-label={label}
         data-variant="text"
         data-severity={severity}
+        onclick={onclick ? handleClick : undefined}
     >
         <Icon />
     </a>
 {:else}
     <button
+        {...restProps}
         type="button"
         {@attach tooltip(label)}
         aria-label={label}

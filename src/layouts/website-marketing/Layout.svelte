@@ -16,7 +16,7 @@
 
 <Shell variant="marketing" collapseEmpty>
 	{#snippet header()}
-		<MarketingHeader {config} />
+		<MarketingHeader {config} {currentPath} />
 	{/snippet}
 
 	{#snippet main()}

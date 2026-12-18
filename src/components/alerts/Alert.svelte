@@ -22,6 +22,7 @@
 <script lang="ts">
 	import { fly } from "svelte/transition";
 	import { defaultTransitionTime } from "../../lib/helpers/transitions.js";
+	import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
 	import Button from "../../primitives/buttons/Button.svelte";
 	import Spacer from "../../primitives/Spacer.svelte";
 
@@ -45,18 +46,33 @@
 	// svelte-ignore state_referenced_locally
 	const playSpeed = showProgress ? `${(1 - playProgress) * item.config.timeout}ms` : "0ms";
 
-	function pauseTimer(event: MouseEvent | FocusEvent) {
-		if (event.currentTarget instanceof HTMLElement) {
-			event.currentTarget.style.setProperty("--play-state", "paused");
-		}
-		item.pause();
+	let hovered = $state(false);
+	let focused = $state(false);
+	let paused = false;
+	let alertElement = $state<HTMLElement>();
+
+	function syncTimer() {
+		const shouldPause = hovered || focused;
+		if (shouldPause === paused) return;
+		paused = shouldPause;
+		alertElement?.style.setProperty("--play-state", paused ? "paused" : "running");
+		if (paused) item.pause();
+		else item.resume();
 	}
 
-	function resumeTimer(event: MouseEvent | FocusEvent) {
-		if (event.currentTarget instanceof HTMLElement) {
-			event.currentTarget.style.setProperty("--play-state", "running");
-		}
-		item.resume();
+	function handleMouseEnter() {
+		hovered = true;
+		syncTimer();
+	}
+
+	function handleMouseLeave() {
+		hovered = false;
+		syncTimer();
+	}
+
+	function handleFocusIn() {
+		focused = true;
+		syncTimer();
 	}
 
 	/** Keep the timer paused while focus moves between controls inside the alert. */
@@ -69,7 +85,8 @@
 		) {
 			return;
 		}
-		resumeTimer(event);
+		focused = false;
+		syncTimer();
 	}
 
 	function dismiss(confirmed = false) {
@@ -84,22 +101,29 @@
 		onConfirm?.();
 		dismiss(true);
 	}
+
+	const reducedMotion =
+		typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const enterTransition = reducedMotion
+		? { duration: 0 }
+		: { duration: defaultTransitionTime, y: -20 };
 </script>
 
 <div
 	class="alert-wrapper"
-	in:fly|global={{ duration: defaultTransitionTime, y: -20 }}
+	in:fly|global={enterTransition}
 >
 	<div
+		bind:this={alertElement}
 		class="alert"
 		data-severity={item.config.variant}
 		data-kind={isConfirm ? "confirm" : "notice"}
 		role={isConfirm ? "group" : undefined}
 		style:--play-progress={playProgress}
 		style:--play-speed={playSpeed}
-		onmouseenter={pauseTimer}
-		onmouseleave={resumeTimer}
-		onfocusin={pauseTimer}
+		onmouseenter={handleMouseEnter}
+		onmouseleave={handleMouseLeave}
+		onfocusin={handleFocusIn}
 		onfocusout={handleFocusOut}
 	>
 		{#if isConfirm}
@@ -126,6 +150,7 @@
 			class="alert-close"
 			onclick={() => dismiss(false)}
 			aria-label="Close"
+			{@attach tooltip("Close")}
 		>
 			<CancelIcon />
 		</button>
@@ -174,15 +199,15 @@
 		inset: 0;
 		border-radius: var(--after-radius);
 		background-color: var(--after-background-color);
-		z-index: -1;
+		z-index: var(--z-index-behind);
 	}
 
 	.alert-progress {
 		position: absolute;
-		z-index: 1;
+		z-index: var(--z-index-raised);
 		inset-inline: 0;
 		inset-block-end: 0;
-		height: 3px;
+		height: calc(var(--border-width) * 3);
 		background: currentColor;
 		pointer-events: none;
 		transform-origin: inline-start;

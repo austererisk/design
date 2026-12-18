@@ -54,8 +54,9 @@
 		...restProps
 	}: Props = $props();
 
+	const uid = $props.id();
 	const effectiveAriaInvalid = $derived(error ? true : ariaInvalid);
-	const errorId = $derived(error ? `${id ?? name}-error` : undefined);
+	const errorId = $derived(error ? `${id ?? name ?? uid}-error` : undefined);
 	const effectiveAriaDescribedBy = $derived(
 		error ? [ariaDescribedBy, errorId].filter(Boolean).join(' ') : ariaDescribedBy
 	);
@@ -125,6 +126,10 @@
 		font-size: var(--font-size-md);
 		line-height: var(--line-height-prose);
 		resize: vertical;
+		&:focus-visible {
+			outline: 2px solid var(--color-focus);
+			outline-offset: 2px;
+		}
 
 		&[data-view="cell"] {
 			width: 100%;

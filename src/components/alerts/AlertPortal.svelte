@@ -6,6 +6,12 @@
 		defaultTransitionTime
 	} from "../../lib/helpers/transitions.js";
 	import { alerts } from "./alerts";
+
+	const reducedMotion =
+		typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const flipParams = reducedMotion ? { duration: 0 } : { duration: defaultTransitionTime };
+	const flyParams = reducedMotion ? { duration: 0 } : { duration: defaultTransitionTime, x: 20 };
+	const fadeParams = reducedMotion ? { duration: 0 } : defaultFade;
 </script>
 
 <aside
@@ -17,9 +23,9 @@
 >
 	{#each alerts.items as alert (alert.config.id)}
 		<div
-			animate:flip={{ duration: defaultTransitionTime }}
-			in:fly={{ duration: defaultTransitionTime, x: 20 }}
-			out:fade={defaultFade}
+			animate:flip={flipParams}
+			in:fly={flyParams}
+			out:fade={fadeParams}
 			use:alerts.actions.render={alert}
 		></div>
 	{/each}

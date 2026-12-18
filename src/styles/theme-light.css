@@ -15,8 +15,8 @@
     /* Used to indicate an action item such as a button or link. May be used on top of a primary or secondary background. Must be different to hover. */
     --color-bg-action: rgb(232, 232, 232);
     --color-bg-tooltip: rgb(220, 220, 220);
-    /* Universal border - soft separation on every surface */
-    --color-border: rgb(214, 214, 214);
+    /* Universal border - soft separation on every surface (≥3:1 on light surfaces) */
+    --color-border: rgb(136, 136, 136);
 
     /* Primary action fill. */
     /*--color-primary: rgb(10, 10, 10);*/
@@ -41,7 +41,7 @@
     /* Status / Severity Colors (success, info, warning, error) */
 
     /* Success Colors */
-    --color-text-success: #54bd5c;
+    --color-text-success: #1f7a32;
     --color-bg-success: #eef8ee;
 
     /* Info Colors */
@@ -53,7 +53,7 @@
     --color-bg-warning: #fff6df;
 
     /* Error Colors */
-    --color-text-error: #d8343f;
+    --color-text-error: #c0262f;
     --color-bg-error: #ffeeef;
 }
 

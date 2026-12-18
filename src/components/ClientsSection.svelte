@@ -2,6 +2,8 @@
     import SectionHeader from "./SectionHeader.svelte";
     import type { Client } from '../lib/types/configs.js';
     import { isEnhancedImage } from '../lib/helpers/isEnhancedImage.js';
+    import Card from "../primitives/card/Card.svelte";
+    import MessageBlock from "../primitives/MessageBlock.svelte";
 
     interface Props {
         title: string;
@@ -13,38 +15,44 @@
 
 <section class="clients-section v-stack-lg">
     <SectionHeader {title} {description} />
-    <div class="clients-grid">
-        {#each clients as client (client.href)}
-            <a
-                href={client.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={client.name}
-                class="client-cell"
-            >
-                <span class="client-logo-slot">
-                    {#if isEnhancedImage(client.logo)}
-                        <enhanced:img
-                            class="client-logo"
-                            src={client.logo}
-                            alt={client.name}
-                            loading="lazy"
-                            decoding="async"
-                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 190px"
-                        />
-                    {:else}
-                        <img
-                            class="client-logo"
-                            src={typeof client.logo === "string" ? client.logo : client.logo.img.src}
-                            alt={client.name}
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    {/if}
-                </span>
-            </a>
-        {/each}
-    </div>
+    {#if clients.length === 0}
+        <MessageBlock message="No clients to display." />
+    {:else}
+        <div class="clients-grid">
+            {#each clients as client (client.href)}
+                <Card surface contentPadding="0">
+                    <a
+                        href={client.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={client.name}
+                        class="client-cell"
+                    >
+                        <span class="client-logo-slot">
+                            {#if isEnhancedImage(client.logo)}
+                                <enhanced:img
+                                    class="client-logo"
+                                    src={client.logo}
+                                    alt={client.name}
+                                    loading="lazy"
+                                    decoding="async"
+                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 190px"
+                                />
+                            {:else}
+                                <img
+                                    class="client-logo"
+                                    src={typeof client.logo === "string" ? client.logo : client.logo.img.src}
+                                    alt={client.name}
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            {/if}
+                        </span>
+                    </a>
+                </Card>
+            {/each}
+        </div>
+    {/if}
 </section>
 
 <style>
@@ -54,14 +62,16 @@
         gap: var(--spacing-md);
     }
 
+    .clients-grid > :global(.card) {
+        grid-column: auto;
+        width: 100%;
+    }
+
     a.client-cell {
         position: relative;
         display: block;
         aspect-ratio: 2 / 1;
         overflow: hidden;
-        background-color: var(--color-bg-secondary);
-        border: var(--border-default);
-        border-radius: var(--border-radius);
         text-decoration: none;
     }
 
@@ -95,7 +105,7 @@
 
     @media (max-width: 640px) {
         .clients-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 </style>

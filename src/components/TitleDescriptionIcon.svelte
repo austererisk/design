@@ -10,7 +10,7 @@
         title: string;
         description?: string | undefined;
         icon?: UnpluginIcon | undefined;
-        /** Compact help (?) beside the title — same as former InlineAction help. */
+        /** Compact help (?) beside the title. */
         helpDocId?: string | undefined;
         helpHash?: string | undefined;
         action?: Snippet | undefined;

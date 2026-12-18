@@ -11,7 +11,7 @@
 	let { children, placement = 'top-end', label, role = 'region' }: Props = $props();
 </script>
 
-<div class="overlay-panel" data-placement={placement} role={role === 'region' ? undefined : role} aria-label={label}>
+<div class="overlay-panel" data-placement={placement} {role} aria-label={label}>
 	{@render children()}
 </div>
 

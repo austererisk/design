@@ -4,8 +4,11 @@
 	import ThemeToggle from "./ThemeToggleAction.svelte";
 	import MenuIcon from "@tabler/icons-svelte-runes/icons/menu";
 	import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
+	import Button from "../../primitives/buttons/Button.svelte";
 	import type { SearchIndexItem } from '../../lib/types/search.js';
 	import ButtonTextLink from "../../primitives/buttons/ButtonTextLink.svelte";
+	import { sanitizeSvgMarkup } from "../safeSvg.js";
+	import DocsSearch from "./DocsSearch.svelte";
 
 	type Props = {
 		config: WebsiteConfig;
@@ -42,21 +45,18 @@
 					>
 				{/each}
 			{/if}
-			{#if typeof window !== "undefined"}
-				{#await import("./DocsSearch.svelte") then { default: Search }}
-					<Search searchIndex={searchIndex} />
-				{/await}
-			{/if}
+			<DocsSearch {searchIndex} />
 			{#if config.site.header.buttons}
 				{#each config.site.header.buttons as button (button.href)}
-					<a
-						class={["button", "button-action"]}
+					{@const safeIcon = sanitizeSvgMarkup(button.icon)}
+					<Button
+						label={button.label}
 						href={button.href}
 						download={button.download ? "" : undefined}
-						aria-label={button.label}
-					>
-						{@html button.icon}
-					</a>
+						svg={safeIcon}
+						iconOnly={Boolean(safeIcon)}
+						variant="default"
+					/>
 				{/each}
 			{/if}
 
@@ -84,16 +84,12 @@
 		padding: 0 var(--spacing-md);
 		grid-area: header;
 		width: 100%;
-		z-index: var(--z-index-modal);
+		z-index: var(--z-index-shell);
 
 		/* Mobile */
 		@media (max-width: 768px) {
 			width: 100vw;
 		}
-	}
-
-	a {
-		height: calc(var(--height-header-website) - 14px);
 	}
 
 	.header-content {

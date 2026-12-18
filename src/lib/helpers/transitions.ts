@@ -5,21 +5,37 @@ import type {
   TransitionConfig,
 } from "svelte/transition";
 
-/** Default transition duration (ms) for enter/exit and layout size changes. */
-export const defaultTransitionTime = 200;
+/** Default transition duration (ms), aligned with `--transition-view-duration`. */
+export const defaultTransitionTime = 150;
 
-/** CSS timing string matching {@link defaultTransitionTime} + ease-in-out. */
-export const defaultCssTransition = `${defaultTransitionTime}ms ease-in-out`;
+/** CSS timing string using the shared motion tokens. */
+export const defaultCssTransition = "var(--transition-view-duration) var(--transition-view-easing)";
+
+function prefersReducedMotion(): boolean {
+  if (typeof matchMedia === "function") {
+    return matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  return false;
+}
 
 export const defaultFade = {
-  duration: defaultTransitionTime,
+  get duration() {
+    return prefersReducedMotion() ? 0 : defaultTransitionTime;
+  },
   easing: cubicInOut,
 } satisfies FadeParams;
 
 export const defaultScale = {
-  duration: defaultTransitionTime,
+  get duration() {
+    return prefersReducedMotion() ? 0 : defaultTransitionTime;
+  },
   easing: cubicInOut,
-  start: 0.95,
+  get start() {
+    return prefersReducedMotion() ? 1 : 0.95;
+  },
 } satisfies ScaleParams;
 
 type AsideSlideParams = {
@@ -36,14 +52,13 @@ export function asideSlide(
   _node: Element,
   { delay = 0, duration = defaultTransitionTime, easing = cubicInOut }: AsideSlideParams = {},
 ): TransitionConfig {
-  const reduced =
-    typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = prefersReducedMotion();
 
   return {
-    delay,
+    delay: reduced ? 0 : delay,
     duration: reduced ? 0 : duration,
     easing,
-    css: (t) => `transform: translateX(${(1 - t) * 100}%);`,
+    css: reduced ? () => "" : (t) => `transform: translateX(${(1 - t) * 100}%);`,
   };
 }
 
@@ -71,14 +86,14 @@ export function panelSlide(
     offsetY = -8,
   }: PanelSlideParams = {},
 ): TransitionConfig {
-  const reduced =
-    typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = prefersReducedMotion();
 
   return {
-    delay,
+    delay: reduced ? 0 : delay,
     duration: reduced ? 0 : duration,
     easing,
-    css: (t) =>
-      `opacity: ${t}; transform: translateY(${(1 - t) * offsetY}px);`,
+    css: reduced
+      ? () => ""
+      : (t) => `opacity: ${t}; transform: translateY(${(1 - t) * offsetY}px);`,
   };
 }
