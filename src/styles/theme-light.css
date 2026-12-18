@@ -15,8 +15,8 @@
     /* Used to indicate an action item such as a button or link. May be used on top of a primary or secondary background. Must be different to hover. */
     --color-bg-action: rgb(232, 232, 232);
     --color-bg-tooltip: rgb(220, 220, 220);
-    /* Universal border - soft separation on every surface (≥3:1 on light surfaces) */
-    --color-border: rgb(136, 136, 136);
+    /* Universal border - soft separation on every surface */
+    --color-border: rgb(214, 214, 214);
 
     /* Primary action fill. */
     /*--color-primary: rgb(10, 10, 10);*/

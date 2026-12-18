@@ -24,7 +24,7 @@
 		if (!validColor) return undefined;
 		try {
 			const foreground = getContrastColor(validColor);
-			return `background-color: ${validColor}; color: ${foreground}; border-color: ${validColor};`;
+			return `background-color: ${validColor}; color: ${foreground};`;
 		} catch {
 			return undefined;
 		}

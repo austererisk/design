@@ -225,7 +225,7 @@
         height: var(--height-button);
         min-height: var(--height-button);
         padding: var(--padding-button);
-        border: var(--border-default);
+        border: none;
         color: var(--color-white);
         background-color: var(--color-primary);
         transition: var(--transition-hover);
