@@ -129,26 +129,18 @@
 		min-height: 0;
 	}
 
-	.card[data-surface] {
-		background-color: var(--color-bg-modal);
-	}
 	.card-header {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-sm);
 		padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
-		background-color: var(--color-bg-primary);
 		border-bottom: var(--border-default);
 		flex: 0;
 		position: sticky;
 		top: 0;
 		z-index: var(--z-index-raised);
 		width: 100%;
-	}
-
-	.card[data-surface] .card-header {
-		background-color: var(--color-bg-modal);
 	}
 	.card-header-content {
 		display: flex;
