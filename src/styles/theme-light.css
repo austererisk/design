@@ -3,7 +3,7 @@
     /* Background Colors */
 
     /* Base background used in the majority of the application */
-    --color-bg-primary: rgb(249, 249, 249);
+    --color-bg-primary: rgb(252, 252, 252);
     /* Used to indicate a hover state or an active in a list. May be used on top of a primary or secondary background */
     --color-bg-hover: rgb(238, 238, 238);
     /* Secondary background used for subtle emphasis, tables, and other secondary surfaces */
