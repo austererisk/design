@@ -1,9 +1,17 @@
 <script lang="ts">
-	let { error }: { error?: string | null | undefined } = $props();
+	let {
+		error,
+		id,
+		role
+	}: {
+		error?: string | null | undefined;
+		id?: string | undefined;
+		role?: 'alert' | 'status' | undefined;
+	} = $props();
 </script>
 
 {#if error}
-	<span class="error">{error}</span>
+	<span class="error" {id} {role}>{error}</span>
 {/if}
 
 <style>

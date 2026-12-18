@@ -23,4 +23,22 @@ describe("Dialog", () => {
 		expect(body).toContain("Dialog description");
 		expect(body).toContain("<p>Body</p>");
 	});
+
+	it("renders optional header actions beside the title", () => {
+		const children = createRawSnippet(() => ({ render: () => "<p>Body</p>" }));
+		const headerActions = createRawSnippet(() => ({
+			render: () => '<button type="button">Action</button>'
+		}));
+		const { body } = render(Dialog, {
+			props: {
+				title: "Test dialog",
+				headerActions,
+				children
+			}
+		});
+
+		expect(body).toContain("dialog-header");
+		expect(body).toContain("dialog-header-actions");
+		expect(body).toContain('<button type="button">Action</button>');
+	});
 });

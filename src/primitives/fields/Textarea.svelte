@@ -55,6 +55,10 @@
 	}: Props = $props();
 
 	const effectiveAriaInvalid = $derived(error ? true : ariaInvalid);
+	const errorId = $derived(error ? `${id ?? name}-error` : undefined);
+	const effectiveAriaDescribedBy = $derived(
+		error ? [ariaDescribedBy, errorId].filter(Boolean).join(' ') : ariaDescribedBy
+	);
 	let draft = $state(untrack(() => value ?? ""));
 </script>
 
@@ -71,7 +75,7 @@
 		value={value ?? ""}
 		aria-label={ariaLabel}
 		aria-invalid={effectiveAriaInvalid}
-		aria-describedby={ariaDescribedBy}
+		aria-describedby={effectiveAriaDescribedBy}
 		data-field
 		data-field-layout="grow"
 		data-view={view}
@@ -94,7 +98,7 @@
 		bind:value={draft}
 		aria-label={ariaLabel}
 		aria-invalid={effectiveAriaInvalid}
-		aria-describedby={ariaDescribedBy}
+		aria-describedby={effectiveAriaDescribedBy}
 		data-field
 		data-field-layout="grow"
 		data-view={view}
@@ -106,7 +110,7 @@
 	></textarea>
 {/if}
 
-<Error {error} />
+<Error {error} id={errorId} role="alert" />
 
 <style>
 	textarea {

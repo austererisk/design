@@ -6,7 +6,9 @@
 		title: string;
 		description?: string;
 		disableClose?: boolean;
+		onCloseRequest?: () => void;
 		class?: string;
+		headerActions?: Snippet;
 		children: Snippet;
 	}
 
@@ -15,7 +17,9 @@
 		title,
 		description = "",
 		disableClose = false,
+		onCloseRequest,
 		class: className,
+		headerActions,
 		children
 	}: Props = $props();
 
@@ -33,9 +37,15 @@
 		}
 	});
 
+	function requestDismiss(): void {
+		if (disableClose) return;
+		if (onCloseRequest) onCloseRequest();
+		else open = false;
+	}
+
 	function handleCancel(event: Event): void {
 		event.preventDefault();
-		if (!disableClose) open = false;
+		requestDismiss();
 	}
 
 	function isOutside(event: PointerEvent): boolean {
@@ -55,7 +65,7 @@
 	}
 
 	function handlePointerUp(event: PointerEvent): void {
-		if (pressedOutside && !disableClose && isOutside(event)) open = false;
+		if (pressedOutside && !disableClose && isOutside(event)) requestDismiss();
 		pressedOutside = false;
 	}
 </script>
@@ -68,7 +78,14 @@
 	onpointerdown={handlePointerDown}
 	onpointerup={handlePointerUp}
 >
-	<h1 id={titleId} class="dialog-title">{title}</h1>
+	<div class="dialog-header">
+		<h1 id={titleId} class="dialog-title">{title}</h1>
+		{#if headerActions}
+			<div class="dialog-header-actions">
+				{@render headerActions()}
+			</div>
+		{/if}
+	</div>
 	{#if description}
 		<p class="dialog-description">{description}</p>
 	{/if}
@@ -104,11 +121,28 @@
 		overscroll-behavior: contain;
 	}
 
+	.dialog-header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--spacing-sm);
+	}
+
 	.dialog-title {
+		flex: 1 1 auto;
+		min-width: 0;
 		margin: 0;
 		font-size: var(--font-size-xl);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-heading);
+		overflow-wrap: anywhere;
+	}
+
+	.dialog-header-actions {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-xs);
 	}
 
 	.dialog-description {

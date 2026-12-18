@@ -9,14 +9,21 @@
 		 * (where `--spacing-lg` is larger than on mobile).
 		 */
 		maxWidth?: string | undefined;
+		logoSrc?: string | undefined;
+		logoAlt?: string | undefined;
 	};
 
-	const { children, maxWidth = "32rem" }: Props = $props();
+	const {
+		children,
+		maxWidth = "32rem",
+		logoSrc = "/logo.webp",
+		logoAlt = "Logo",
+	}: Props = $props();
 </script>
 
 <div data-loading="false" class="progress-backdrop">
 	<div class="progress-logo-box">
-		<img src="/logo.webp" alt="Logo" class="progress-logo" />
+		<img src={logoSrc} alt={logoAlt} class="progress-logo" />
 	</div>
 	<div class="progress-content" style:--blank-page-max-width={maxWidth}>
 		{@render children?.()}

@@ -56,6 +56,11 @@
     --font-size-3xl: clamp(1.75rem, 1.65rem + 0.4vi, 1.875rem);
     --font-size-4xl: clamp(2rem, 1.85rem + 0.55vi, 2.25rem);
 
+    /* Semantic heading scale. */
+    --font-size-h1: var(--font-size-2xl);
+    --font-size-h2: var(--font-size-xl);
+    --font-size-h3: var(--font-size-lg);
+
     /* Line Heights */
     --line-height: normal;
     --line-height-prose: 1.5;
@@ -91,6 +96,8 @@
 
     /* Transition */
     --transition-hover: opacity 0.035s ease-in-out;
+    --transition-view-duration: 150ms;
+    --transition-view-easing: cubic-bezier(0.2, 0, 0, 1);
 
     /* Z-index
        BlankPage (auth / create-join) uses `--z-index-progress`. Modals and
@@ -106,6 +113,12 @@
     --z-index-shell: 1007;
     --z-index-alert: 1008;
     --z-index-tooltip: 1009;
+    --z-index-raised: 1;
+    --z-index-page-overlay: 5;
+    --z-index-panel: 20;
+    --z-index-overlay: 40;
+    --z-index-drawer: 50;
+    --z-index-feedback: 70;
 
     /* Modal chrome — fixed across breakpoints (not breakpoint spacing tokens). */
     --spacing-modal-padding: 24px;
@@ -311,7 +324,20 @@ h4,
 h5,
 h6 {
     font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading);
     text-wrap: balance;
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
 }
 
 span,
@@ -323,11 +349,6 @@ p {
 .spacer {
     flex: 1;
     min-width: 0;
-}
-
-h3 {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
 }
 
 hr {

@@ -61,6 +61,10 @@
 	}: Props = $props();
 
 	const effectiveAriaInvalid = $derived(error ? true : ariaInvalid);
+	const errorId = $derived(error ? `${id ?? name}-error` : undefined);
+	const effectiveAriaDescribedBy = $derived(
+		error ? [ariaDescribedBy, errorId].filter(Boolean).join(' ') : ariaDescribedBy
+	);
 
 	// Uncontrolled draft — never sync from live `value` after mount.
 	let draft = $state(untrack(() => value ?? ""));
@@ -79,7 +83,7 @@
 		value={value ?? ""}
 		aria-label={ariaLabel}
 		aria-invalid={effectiveAriaInvalid}
-		aria-describedby={ariaDescribedBy}
+		aria-describedby={effectiveAriaDescribedBy}
 		data-field
 		data-view={view}
 		{autocomplete}
@@ -101,7 +105,7 @@
 		bind:value={draft}
 		aria-label={ariaLabel}
 		aria-invalid={effectiveAriaInvalid}
-		aria-describedby={ariaDescribedBy}
+		aria-describedby={effectiveAriaDescribedBy}
 		data-field
 		data-view={view}
 		{autocomplete}
@@ -112,7 +116,7 @@
 	/>
 {/if}
 
-<Error {error} />
+<Error {error} id={errorId} role="alert" />
 
 <style>
 	input {

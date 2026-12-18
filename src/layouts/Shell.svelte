@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import IconX from "@tabler/icons-svelte-runes/icons/x";
 	import Region from "./Region.svelte";
 
 	type Variant = "dashboard" | "website" | "docs" | "marketing";
@@ -11,11 +12,18 @@
 		banner?: Snippet | undefined;
 		breadcrumbs?: Snippet | undefined;
 		sidebar?: Snippet | undefined;
+		secondary?: Snippet | undefined;
 		main?: Snippet | undefined;
 		toc?: Snippet | undefined;
 		footer?: Snippet | undefined;
 		mobileNav?: Snippet | undefined;
 		overlays?: Snippet | undefined;
+		secondaryLabel?: string | undefined;
+		secondaryOpen?: boolean | undefined;
+		secondaryOnClose?: (() => void) | undefined;
+		secondaryCloseLabel?: string | undefined;
+		secondaryId?: string | undefined;
+		secondaryEnabled?: boolean | undefined;
 	};
 
 	let {
@@ -25,18 +33,28 @@
 		banner,
 		breadcrumbs,
 		sidebar,
+		secondary,
 		main,
 		toc,
 		footer,
 		mobileNav,
 		overlays,
+		secondaryLabel = "Section menu",
+		secondaryOpen = false,
+		secondaryOnClose,
+		secondaryCloseLabel = "Close section menu",
+		secondaryId,
+		secondaryEnabled = true,
 	}: Props = $props();
+
+	const showSecondary = $derived(Boolean(secondary) && secondaryEnabled);
 </script>
 
 <div
 	class="shell"
 	data-variant={variant}
 	data-collapse-empty={collapseEmpty || undefined}
+	data-secondary={showSecondary ? "" : undefined}
 >
 	<Region region="header" tag="header" has={Boolean(header)}>
 		{@render header?.()}
@@ -49,6 +67,28 @@
 	</Region>
 	<Region region="sidebar" tag="nav" has={Boolean(sidebar)}>
 		{@render sidebar?.()}
+	</Region>
+	<Region
+		region="secondary"
+		tag="aside"
+		has={showSecondary}
+		id={secondaryId}
+		label={secondaryLabel}
+		open={secondaryOpen}
+	>
+		{#if secondaryOpen && secondaryOnClose}
+			<button
+				type="button"
+				class="secondary-close"
+				data-secondary-close
+				aria-label={secondaryCloseLabel}
+				onclick={secondaryOnClose}
+			>
+				<IconX size={18} stroke={1.5} aria-hidden="true" />
+				<span>{secondaryCloseLabel}</span>
+			</button>
+		{/if}
+		{@render secondary?.()}
 	</Region>
 	<Region region="main" tag="main" has={Boolean(main)}>
 		{@render main?.()}
@@ -97,6 +137,10 @@
 		grid-area: sidebar;
 	}
 
+	.shell > :global([data-region="secondary"]) {
+		grid-area: secondary;
+	}
+
 	.shell > :global([data-region="main"]) {
 		grid-area: main;
 	}
@@ -128,7 +172,8 @@
 		border-bottom: var(--border-default);
 	}
 
-	.shell > :global([data-region="sidebar"]) {
+	.shell > :global([data-region="sidebar"]),
+	.shell > :global([data-region="secondary"]) {
 		border-right: var(--border-default);
 	}
 
@@ -151,7 +196,8 @@
 	}
 
 	.shell > :global([data-region="main"]),
-	.shell > :global([data-region="toc"]) {
+	.shell > :global([data-region="toc"]),
+	.shell > :global([data-region="secondary"]) {
 		overflow: auto;
 	}
 
@@ -194,6 +240,19 @@
 	.shell[data-variant="dashboard"] > :global([data-region="banner"]),
 	.shell[data-variant="dashboard"] > :global([data-region="toc"]) {
 		display: none;
+	}
+
+	.shell[data-variant="dashboard"]:not([data-secondary]) > :global([data-region="secondary"]) {
+		display: none;
+	}
+
+	.shell[data-variant="dashboard"][data-secondary] {
+		grid-template-columns: var(--width-drawer) var(--width-drawer) minmax(0, 1fr);
+		grid-template-areas:
+			"header header header"
+			"sidebar breadcrumbs breadcrumbs"
+			"sidebar secondary main"
+			"footer footer footer";
 	}
 
 	.shell[data-variant="website"] {
@@ -251,6 +310,16 @@
 	.shell[data-variant="marketing"] > :global([data-region="breadcrumbs"]),
 	.shell[data-variant="marketing"] > :global([data-region="sidebar"]),
 	.shell[data-variant="marketing"] > :global([data-region="toc"]) {
+		display: none;
+	}
+
+	.shell[data-variant="website"] > :global([data-region="secondary"]),
+	.shell[data-variant="marketing"] > :global([data-region="secondary"]),
+	.shell[data-variant="docs"] > :global([data-region="secondary"]) {
+		display: none;
+	}
+
+	.secondary-close {
 		display: none;
 	}
 
@@ -312,6 +381,63 @@
 
 		.shell[data-variant="docs"] > :global([data-region="sidebar"]) {
 			display: none;
+		}
+
+		.shell[data-variant="dashboard"][data-secondary] {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas:
+				"header"
+				"breadcrumbs"
+				"main"
+				"mobileNav";
+		}
+
+		.shell > :global([data-region="secondary"]) {
+			display: none;
+		}
+
+		.shell > :global([data-region="secondary"][data-open]) {
+			position: fixed;
+			inset: auto 0 calc(var(--height-footer) + env(safe-area-inset-bottom, 0px));
+			z-index: var(--z-index-shell);
+			display: block;
+			width: 100%;
+			max-height: calc(
+				100dvh - var(--height-footer) - env(safe-area-inset-bottom, 0px) -
+					var(--height-breadcrumbs)
+			);
+			overflow: auto;
+			border-top: var(--border-default);
+			border-right: 0;
+			background: var(--color-bg-primary);
+			color: var(--color-text-primary);
+		}
+
+		.secondary-close {
+			display: flex;
+			width: 100%;
+			min-height: var(--height-button);
+			align-items: center;
+			gap: var(--spacing-sm);
+			padding: var(--spacing-sm);
+			border: 0;
+			border-bottom: var(--border-default);
+			background: transparent;
+			color: var(--color-text-primary);
+			font: inherit;
+			text-align: left;
+			cursor: pointer;
+		}
+
+		.secondary-close:hover,
+		.secondary-close:active {
+			background: var(--color-bg-hover);
+		}
+
+		.secondary-close :global(svg) {
+			width: var(--icon-size-default);
+			height: var(--icon-size-default);
+			stroke-width: var(--icon-stroke-width);
 		}
 
 		.shell > :global([data-region="mobileNav"]) {

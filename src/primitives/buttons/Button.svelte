@@ -2,12 +2,15 @@
     import type { ButtonVariant, SeverityTypes } from "../../lib/types/ui.js";
     import type { HTMLAttributes } from "svelte/elements";
     import type { UnpluginIcon } from "../../lib/types/ui.js";
+    import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
 
     type Props = {
         label: string;
+        iconOnly?: boolean | undefined;
         icon?: UnpluginIcon | undefined;
         svg?: string | undefined;
         href?: string | undefined;
+        download?: string | undefined;
         loading?: boolean | undefined;
         disabled?: boolean | undefined;
         variant?: ButtonVariant | undefined;
@@ -23,9 +26,11 @@
     } & Omit<HTMLAttributes<HTMLElement>, "label" | "type" | "onclick">;
     const {
         label,
+        iconOnly = false,
         icon: Icon,
         svg,
         href,
+        download,
         onclick,
         loading,
         disabled,
@@ -64,6 +69,7 @@
 {#if href && !loading && !disabled}
     <a
         {href}
+        {download}
         target={target ?? (opensNewTab ? "_blank" : undefined)}
         rel={opensNewTab ? "noopener noreferrer" : undefined}
         data-variant={variant}
@@ -71,10 +77,15 @@
         data-size={size}
         data-full-width={fullWidth}
         data-align-left={alignLeft}
+        data-icon-only={iconOnly}
+        aria-label={iconOnly ? label : undefined}
+        {@attach tooltip(iconOnly ? label : undefined)}
         {...props}
     >
         {@render iconComponent()}
-        {label}
+        {#if !iconOnly}
+            {label}
+        {/if}
     </a>
 {:else}
     <button
@@ -85,11 +96,16 @@
         onclick={handleClick}
         data-full-width={fullWidth}
         data-align-left={alignLeft}
+        data-icon-only={iconOnly}
+        aria-label={iconOnly ? label : undefined}
+        {@attach tooltip(iconOnly ? label : undefined)}
         disabled={loading || disabled}
         {...props}
     >
         {@render iconComponent()}
-        {label}
+        {#if !iconOnly}
+            {label}
+        {/if}
     </button>
 {/if}
 
@@ -178,6 +194,16 @@
 
     [data-align-left="true"] {
         justify-content: flex-start;
+    }
+
+    [data-icon-only="true"] {
+        width: var(--height-button);
+        min-width: var(--height-button);
+        padding: 0;
+        gap: 0;
+        border-color: transparent;
+        background-color: transparent;
+        justify-content: center;
     }
 
     [data-size="sm"] {

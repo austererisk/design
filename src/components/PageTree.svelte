@@ -1,0 +1,186 @@
+<script lang="ts">
+	import IconChevronRight from '@tabler/icons-svelte-runes/icons/chevron-right';
+
+	export interface PageTreeItem {
+		id: string;
+		label: string;
+		href: string;
+		children?: PageTreeItem[];
+	}
+
+	interface Props {
+		root: PageTreeItem;
+		activeHref?: string;
+		label?: string;
+		maxDepth?: number;
+	}
+
+	let { root, activeHref, label = 'Pages', maxDepth = 100 }: Props = $props();
+
+	let expanded = $state<Record<string, boolean>>({});
+
+	interface Row {
+		node: PageTreeItem;
+		depth: number;
+	}
+
+	function isOpen(node: PageTreeItem): boolean {
+		return expanded[node.id] ?? true;
+	}
+
+	function toggle(node: PageTreeItem): void {
+		expanded[node.id] = !isOpen(node);
+	}
+
+	function findPath(node: PageTreeItem, href: string): PageTreeItem[] | null {
+		const stack = [{ node, path: [node], depth: 0 }];
+		while (stack.length > 0) {
+			const frame = stack.pop()!;
+			if (frame.depth >= maxDepth) {
+				throw new Error(`Tree is deeper than ${maxDepth} levels at ${frame.node.id}`);
+			}
+			if (frame.node.href === href) return frame.path;
+			for (let index = frame.node.children?.length ?? 0; index > 0; index -= 1) {
+				const child = frame.node.children![index - 1]!;
+				stack.push({ node: child, path: [...frame.path, child], depth: frame.depth + 1 });
+			}
+		}
+		return null;
+	}
+
+	const rows = $derived.by(() => {
+		const result: Row[] = [];
+		const stack = [{ node: root, depth: 0 }];
+		while (stack.length > 0) {
+			const { node, depth } = stack.pop()!;
+			if (depth >= maxDepth) {
+				throw new Error(`Tree is deeper than ${maxDepth} levels at ${node.id}`);
+			}
+			result.push({ node, depth });
+			if ((node.children?.length ?? 0) > 0 && isOpen(node)) {
+				for (let index = node.children!.length - 1; index >= 0; index -= 1) {
+					stack.push({ node: node.children![index]!, depth: depth + 1 });
+				}
+			}
+		}
+		return result;
+	});
+
+	let expandedForHref: string | undefined | null = null;
+
+	$effect(() => {
+		if (expandedForHref === activeHref) return;
+		expandedForHref = activeHref;
+		if (!activeHref) return;
+		const path = findPath(root, activeHref);
+		if (!path) return;
+		for (const node of path.slice(0, -1)) {
+			if (expanded[node.id] === false) expanded[node.id] = true;
+		}
+	});
+</script>
+
+<nav class="page-tree" aria-label={label}>
+	{#each rows as row (row.node.id)}
+		<div class="page-row" style={`padding-left: calc(var(--spacing-md) * ${row.depth})`}>
+			{#if (row.node.children?.length ?? 0) > 0}
+				<button
+					type="button"
+					class="tree-toggle"
+					aria-expanded={isOpen(row.node)}
+					aria-label={`${isOpen(row.node) ? 'Collapse' : 'Expand'} ${row.node.label}`}
+					onclick={() => toggle(row.node)}
+				>
+					<IconChevronRight size={12} stroke={1.5} aria-hidden="true" />
+				</button>
+			{:else}
+				<span class="tree-toggle-spacer" aria-hidden="true"></span>
+			{/if}
+			<a
+				href={row.node.href}
+				class="tree-page"
+				class:active={activeHref !== undefined && row.node.href === activeHref}
+				aria-current={activeHref !== undefined && row.node.href === activeHref ? 'page' : undefined}
+			>
+				{row.node.label}
+			</a>
+		</div>
+	{/each}
+</nav>
+
+<style>
+	.page-tree {
+		display: flex;
+		flex: 1;
+		min-height: 0;
+		flex-direction: column;
+		gap: var(--spacing-xs);
+		overflow: auto;
+	}
+
+	.page-row {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-xs);
+		min-height: var(--height-toggle);
+	}
+
+	.tree-toggle {
+		display: inline-grid;
+		flex: 0 0 var(--height-toggle);
+		place-items: center;
+		width: var(--height-toggle);
+		height: var(--height-toggle);
+		padding: 0;
+		border: 0;
+		border-radius: var(--border-radius);
+		background: transparent;
+		color: var(--color-text-secondary);
+		cursor: pointer;
+	}
+
+	.tree-toggle:hover,
+	.tree-toggle:active {
+		background: var(--color-bg-hover);
+		color: var(--color-text-primary);
+	}
+
+	.tree-toggle :global(svg) {
+		width: 1em;
+		height: 1em;
+		stroke-width: var(--icon-stroke-width);
+		transition: transform var(--transition-view-duration) var(--transition-view-easing);
+	}
+
+	.tree-toggle[aria-expanded="true"] :global(svg) {
+		transform: rotate(90deg);
+	}
+
+	.tree-toggle-spacer {
+		flex: 0 0 var(--height-toggle);
+		width: var(--height-toggle);
+		height: var(--height-toggle);
+	}
+
+	.tree-page {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		min-width: 0;
+		padding: var(--spacing-sm);
+		border-radius: var(--border-radius);
+		color: var(--color-text-primary);
+		font-size: var(--font-size-sm);
+		text-decoration: none;
+	}
+
+	.tree-page:hover,
+	.tree-page:active {
+		background: var(--color-bg-hover);
+	}
+
+	.tree-page.active {
+		background: var(--color-bg-secondary);
+		color: var(--color-text-primary);
+	}
+</style>

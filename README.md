@@ -69,12 +69,20 @@ import IconPlus from '@tabler/icons-svelte-runes/icons/plus';
 </script>
 
 <Button label="Save" variant="primary" onclick={save} />
+<Button label="Add" icon={IconPlus} iconOnly variant="transparent" onclick={add} />
 ```
 
 ```svelte
-<Shell variant="dashboard">
+<Shell
+  variant="dashboard"
+  secondaryId="section-panel"
+  secondaryLabel="Section menu"
+  secondaryOpen={menuOpen}
+  secondaryOnClose={closeMenu}
+>
   {#snippet header()}Header{/snippet}
   {#snippet sidebar()}Navigation{/snippet}
+  {#snippet secondary()}Section menu{/snippet}
   {#snippet main()}Content{/snippet}
 </Shell>
 ```
@@ -137,9 +145,16 @@ Shared dialog, breadcrumb and settings building blocks:
 ```
 
 `Dialog` wraps the native `<dialog>` element with `showModal()` and a
-`bind:open` state. `ConfirmDialog` adds the shared error slot and Cancel /
-confirm actions. `SettingsPage` owns page padding and spacing;
-`SettingsNav` uses `NavLink`.
+`bind:open` state. Pass a `headerActions` snippet for controls beside the
+dialog title. `ConfirmDialog` adds the shared error slot and Cancel / confirm
+actions. `SettingsPage` owns page padding and spacing; `SettingsNav` uses
+`NavLink`.
+
+Dashboard chrome and overlays are shared too: `DashboardHeader`, `Sidebar`,
+`SecondaryPanel`, `MobileNav`, `PageTree`, `PageBanner`, `Toast`,
+`OverlayPanel`, and the `components/map/*` viewport, overlay, feature list,
+and status primitives. `Shell` owns the dashboard secondary column and the
+mobile secondary pane, including the close control.
 
 ## Scripts
 

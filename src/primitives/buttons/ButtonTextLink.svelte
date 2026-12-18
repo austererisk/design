@@ -7,6 +7,7 @@
 	type Props = {
 		href?: string | undefined;
 		disabled?: boolean | undefined;
+		ariaCurrent?: "page" | "step" | "location" | "date" | "time" | boolean | undefined;
 		onclick?: (() => void) | undefined;
 		children: Snippet;
 		download?: string | undefined;
@@ -15,6 +16,7 @@
 	const {
 		href,
 		disabled,
+		ariaCurrent,
 		onclick,
 		children,
 		download = undefined,
@@ -36,11 +38,11 @@
 </script>
 
 {#if isAppHref(href) && !disabled}
-	<a {href} {download} class={["common"]}>
+	<a {href} {download} aria-current={ariaCurrent} class={["common"]}>
 		{@render children?.()}
 	</a>
 {:else}
-	<button onclick={handleClick} {disabled} class={["common"]}>
+	<button onclick={handleClick} {disabled} aria-current={ariaCurrent} class={["common"]}>
 		{#if href?.startsWith("http")}
 			<ExternalIcon />
 		{/if}

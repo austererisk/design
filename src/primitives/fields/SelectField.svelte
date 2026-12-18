@@ -156,6 +156,7 @@
 			data-full-width={fullWidth ? "true" : "false"}
 			aria-label={ariaLabel}
 			aria-invalid={error ? true : undefined}
+			aria-describedby={error ? `${id ?? name ?? 'select'}-error` : undefined}
 		>
 			<span
 				class="select-trigger-text"
@@ -191,7 +192,7 @@
 	</Select.Root>
 </svelte:boundary>
 
-<Error {error} />
+<Error {error} id={error ? `${id ?? name ?? 'select'}-error` : undefined} role="alert" />
 
 <style>
 	:global([data-select-trigger]) {

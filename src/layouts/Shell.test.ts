@@ -11,6 +11,7 @@ describe("layout skeletons", () => {
 			"banner",
 			"breadcrumbs",
 			"sidebar",
+			"secondary",
 			"main",
 			"toc",
 			"footer",

@@ -41,6 +41,8 @@ Consume the package through its public exports. Use relative imports inside
   breakpoints. Use heading/subheading display tokens for 16px and larger; do not
   scale content text up. Change shared type scale through tokens, not local
   component sizes.
+- Semantic headings use the shared heading scale tokens. Keep heading levels in
+  order and do not set local heading sizes in app components.
 - Never change font tracking or letter spacing. Headings use sentence case;
   keep product names title-cased and do not apply `text-transform` to headings.
 - Use semibold (600) for headings and medium (500) for bold inline emphasis.
@@ -70,6 +72,11 @@ app.
   padding so tables and full-bleed content can sit flush.
 - Responsive region order is defined by the shell and follows the reading order.
   Apps choose variants deliberately rather than positioning regions locally.
+- Dashboard `Shell` accepts `secondary`, `secondaryOpen`, and
+  `secondaryOnClose` snippets/callbacks. The shell owns the desktop secondary
+  column, the mobile secondary pane, and its close control; route menus stay
+  in the app. Use `PageBanner` for page-level notices and `Toast` or
+  `OverlayPanel` inside the overlays region for fixed feedback.
 
 ## Typography and prose
 
@@ -224,6 +231,8 @@ buttons. Do not invent local severity colours.
   Use dismiss-only confirmation configuration where needed and keep confirm
   action errors in the caller. Never conditionally render a dialog; keep it
   mounted and drive visibility with its open prop.
+- Use the shared `MobileNav`, `PageTree`, `Sidebar`, `DashboardHeader`, and
+  map primitives instead of recreating their region classes in an app.
 - Keep dropdowns above modal surfaces and shell chrome above dropdowns. Use the
   shared tooltip helper for tooltip delay, dismissal and placement.
 
