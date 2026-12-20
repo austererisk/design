@@ -61,6 +61,7 @@ import IconPlus from '@tabler/icons-svelte-runes/icons/plus';
   import TextField from '@austererisk/design/primitives/fields/TextField.svelte';
   import Textarea from '@austererisk/design/primitives/fields/Textarea.svelte';
   import SelectField from '@austererisk/design/primitives/fields/SelectField.svelte';
+  import ColorField from '@austererisk/design/primitives/fields/ColorField.svelte';
   import CheckBox from '@austererisk/design/primitives/CheckBox.svelte';
   import ToggleGroup from '@austererisk/design/primitives/ToggleGroup.svelte';
   import Tabs from '@austererisk/design/primitives/Tabs.svelte';
@@ -115,6 +116,7 @@ Shared dialog, breadcrumb and settings building blocks:
   import ConfirmDialog from '@austererisk/design/components/dialogs/ConfirmDialog.svelte';
   import SettingsPage from '@austererisk/design/components/settings/SettingsPage.svelte';
   import SettingsNav from '@austererisk/design/components/settings/SettingsNav.svelte';
+  import SettingsSection from '@austererisk/design/components/settings/SettingsSection.svelte';
   import Dialog from '@austererisk/design/primitives/dialog/Dialog.svelte';
   import IconHome from '@tabler/icons-svelte-runes/icons/home-2';
 
@@ -133,6 +135,12 @@ Shared dialog, breadcrumb and settings building blocks:
 <Breadcrumbs {items} />
 <SettingsPage>
   <SettingsNav items={sections} activePath="/settings/general" />
+  <SettingsSection title="General" description="Team details.">
+    {#snippet action()}
+      <button>Edit</button>
+    {/snippet}
+    <p>Section content</p>
+  </SettingsSection>
 </SettingsPage>
 <Dialog bind:open={confirmOpen} title="Title" description="Description">Body</Dialog>
 <ConfirmDialog
@@ -147,8 +155,11 @@ Shared dialog, breadcrumb and settings building blocks:
 `Dialog` wraps the native `<dialog>` element with `showModal()` and a
 `bind:open` state. Pass a `headerActions` snippet for controls beside the
 dialog title. `ConfirmDialog` adds the shared error slot and Cancel / confirm
-actions. `SettingsPage` owns page padding and spacing; `SettingsNav` uses
-`NavLink`.
+actions. `SettingsPage` owns the full-width settings column; `SettingsSection`
+renders a full-width section with a bottom border, header copy, an optional
+action snippet, and optional content. `SettingsNav` uses `NavLink`.
+`DropdownMenu` accepts an optional `trigger` snippet when a menu needs custom
+trigger content, and `triggerProps.class` applies a class to the trigger.
 
 Dashboard chrome and overlays are shared too: `DashboardHeader`, `Sidebar`,
 `SecondaryPanel`, `MobileNav`, `PageTree`, `PageBanner`, `Toast`,

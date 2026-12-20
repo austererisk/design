@@ -96,6 +96,7 @@
     --width-drawer: 260px;
     --width-drawer-docs: 350px;
     --width-tooltip: 250px;
+    --content-max-width: 60rem;
     --size-tooltip-arrow: 8px;
     /* Icon-only table actions — match button height so touch targets stay square. */
     --width-button: var(--height-button);
@@ -143,6 +144,7 @@
 
     /* Spacing / padding shared across breakpoints (breakpoint tokens are added in breakpoint-*.css). */
     --spacing-prose: 1.25rem;
+    --page-padding: var(--spacing-lg);
     --table-cell-padding: 0 var(--spacing-sm);
     --padding-button: 0 var(--spacing-md);
     --padding-navlink: 0 var(--spacing-sm);

@@ -51,7 +51,7 @@
 			<ThemeToggleAction />
 			{#each compact(Object.values(config.company.social)) as item (item.href)}
 				<ButtonAction
-					variant="default"
+					variant="transparent"
 					href={item.href}
 					target={item.href.startsWith("http") ? "_blank" : "_self"}
 					label={item.label}

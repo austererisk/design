@@ -3,7 +3,7 @@
 
 	interface Props {
 		children: Snippet;
-		placement?: 'top' | 'top-start' | 'bottom-end';
+		placement?: 'top' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
 	}
 
 	let { children, placement = 'top' }: Props = $props();
@@ -37,6 +37,20 @@
 		max-width: min(18rem, calc(100% - var(--spacing-md) * 2));
 		max-height: 40%;
 		overflow: auto;
+	}
+
+	.map-overlay[data-placement="top-end"] {
+		top: var(--spacing-md);
+		right: var(--spacing-md);
+		max-width: min(22rem, calc(100% - var(--spacing-md) * 2));
+		max-height: 65%;
+		overflow: auto;
+	}
+
+	.map-overlay[data-placement="bottom-start"] {
+		left: var(--spacing-md);
+		bottom: calc(var(--spacing-md) + var(--height-menu-item));
+		max-width: calc(100% - var(--spacing-md) * 2);
 	}
 
 	.map-overlay[data-placement="bottom-end"] {

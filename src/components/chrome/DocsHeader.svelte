@@ -65,6 +65,7 @@
 				<ButtonAction
 					label={drawerOpen ? "Close menu" : "Open menu"}
 					icon={MenuIcon}
+					variant="transparent"
 					aria-expanded={drawerOpen}
 					aria-controls="docs-drawer"
 					onclick={() => toggleDrawer()}

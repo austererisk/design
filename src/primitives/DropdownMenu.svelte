@@ -1,8 +1,10 @@
 <script lang="ts">
+    import type { Snippet } from "svelte";
     import { DropdownMenu, type WithoutChild } from "bits-ui";
     import { panelSlide } from '../lib/helpers/transitions.js';
 
     import Description from "./Description.svelte";
+    import { getDialogPortalTarget } from '../lib/helpers/dialogPortalTarget.js';
     import { tooltip } from '../lib/helpers/tooltip.svelte.js';
     import type {
         DropdownMenuGroup,
@@ -21,6 +23,7 @@
         color?: string | undefined;
         fullWidth?: boolean | undefined;
         disabled?: boolean | undefined;
+        class?: string | undefined;
     };
 
     type Props = Omit<DropdownMenu.RootProps, "children"> & {
@@ -29,6 +32,7 @@
         contentProps?: WithoutChild<DropdownMenu.ContentProps> | undefined;
         align?: "start" | "center" | "end" | undefined;
         triggerProps: TriggerProps;
+        trigger?: Snippet | undefined;
     };
 
     let {
@@ -38,6 +42,7 @@
         items = [],
         groups,
         contentProps,
+        trigger,
         ...restProps
     }: Props = $props();
 
@@ -49,6 +54,8 @@
     const triggerStyle = $derived(
         triggerProps.color ? `color: ${triggerProps.color}` : undefined,
     );
+    const dialogPortalTarget = getDialogPortalTarget();
+    const portalTarget = $derived(dialogPortalTarget?.() ?? undefined);
 </script>
 
 {#snippet renderItemIcon(Icon: UnpluginIcon)}
@@ -77,7 +84,7 @@
                 {/if}
                 {@render renderItemContent(item)}
             </DropdownMenu.SubTrigger>
-            <DropdownMenu.Portal>
+            <DropdownMenu.Portal to={portalTarget}>
                 <DropdownMenu.SubContent forceMount>
                     {#snippet child({ wrapperProps, props, open })}
                         {#if open}
@@ -114,18 +121,23 @@
         data-full-width={triggerProps.fullWidth}
         disabled={triggerProps.disabled}
         style={triggerStyle}
-        aria-label={iconOnly ? triggerLabel : undefined}
-        {@attach tooltip(iconOnly ? triggerLabel : undefined)}
+        class={triggerProps.class}
+        aria-label={iconOnly || trigger ? triggerLabel : undefined}
+        {@attach tooltip(!trigger && iconOnly ? triggerLabel : undefined)}
     >
-        {#if triggerProps.icon}
-            {@const Icon = triggerProps.icon}
-            <Icon />
-        {/if}
-        {#if !triggerProps.hideLabel}
-            {triggerLabel}
+        {#if trigger}
+            {@render trigger()}
+        {:else}
+            {#if triggerProps.icon}
+                {@const Icon = triggerProps.icon}
+                <Icon />
+            {/if}
+            {#if !triggerProps.hideLabel}
+                {triggerLabel}
+            {/if}
         {/if}
     </DropdownMenu.Trigger>
-    <DropdownMenu.Portal>
+    <DropdownMenu.Portal to={portalTarget}>
         <DropdownMenu.Content {...contentProps} {align} forceMount>
             {#snippet child({ wrapperProps, props, open })}
                 {#if open}

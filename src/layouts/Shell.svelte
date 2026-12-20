@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { Snippet } from "svelte";
+	import { tick, type Snippet } from "svelte";
 	import IconX from "@tabler/icons-svelte-runes/icons/x";
 	import Region from "./Region.svelte";
+	import { trapTabKey } from "../lib/helpers/focusTrap.js";
 
 	type Variant = "dashboard" | "website" | "docs" | "marketing";
 
@@ -48,6 +49,54 @@
 	}: Props = $props();
 
 	const showSecondary = $derived(Boolean(secondary) && secondaryEnabled);
+	const MOBILE_SHELL_QUERY = "(max-width: 1024px)";
+	let secondaryPanel = $state<HTMLElement | null>(null);
+
+	$effect(() => {
+		if (!secondaryOpen || !secondaryPanel) return;
+		if (typeof window === "undefined") return;
+		const panel = secondaryPanel;
+		const isMobile = () =>
+			typeof window.matchMedia === "function" &&
+			window.matchMedia(MOBILE_SHELL_QUERY).matches;
+		if (!isMobile()) return;
+
+		const opener =
+			document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null;
+
+		void tick().then(() => {
+			if (!isMobile() || !panel.isConnected) return;
+			const firstContent = panel.querySelector<HTMLElement>(
+				'a[href], button:not([disabled]):not(.secondary-close), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+			);
+			(
+				firstContent ??
+				panel.querySelector<HTMLElement>(".secondary-close")
+			)?.focus();
+		});
+
+		function onKeydown(event: KeyboardEvent): void {
+			if (!isMobile()) return;
+			if (event.key === "Tab") {
+				trapTabKey(event, panel);
+				return;
+			}
+			if (event.key === "Escape" && secondaryOnClose) {
+				event.preventDefault();
+				secondaryOnClose();
+			}
+		}
+
+		window.addEventListener("keydown", onKeydown);
+		return () => {
+			window.removeEventListener("keydown", onKeydown);
+			if (opener?.isConnected) {
+				void tick().then(() => opener.focus());
+			}
+		};
+	});
 </script>
 
 <div
@@ -75,6 +124,7 @@
 		id={secondaryId}
 		label={secondaryLabel}
 		open={secondaryOpen}
+		bind:ref={secondaryPanel}
 	>
 		{#if secondaryOpen && secondaryOnClose}
 			<button
@@ -325,6 +375,15 @@
 
 	.shell[data-collapse-empty] > :global([data-region]:not([data-has])) {
 		display: none;
+	}
+
+	.shell[data-variant="website"][data-collapse-empty]:not(
+			:has(> :global([data-region="header"][data-has]))
+		) {
+		grid-template-rows: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"main"
+			"footer";
 	}
 
 	@media (max-width: 1024px) {

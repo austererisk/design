@@ -139,11 +139,6 @@
 		width: 100%;
 	}
 
-	.message-block[data-has-action="true"] {
-		container-type: inline-size;
-		container-name: message-block;
-	}
-
 	.message-block-wrapper[data-size="compact"] .message-block {
 		padding: var(--spacing-sm);
 	}
@@ -222,10 +217,11 @@
 	}
 
 	/*
-	 * Narrow block (phone / drawer): stack action under the message so copy
-	 * gets the full width instead of a squeezed side column.
+	 * Narrow viewport: stack action under the message so copy gets the full
+	 * width instead of a squeezed side column. Content-sized blocks cap at the
+	 * parent width, so flex wrapping handles narrower parents such as drawers.
 	 */
-	@container message-block (max-width: 32rem) {
+	@media screen and (max-width: 768px) {
 		.message-row[data-has-action="true"] {
 			flex-direction: column;
 			align-items: stretch;

@@ -16,6 +16,8 @@
         view?: FieldViewType | undefined;
         /** Field-level validation message. */
         error?: string | undefined;
+        /** Optional stable DOM id for the error message. */
+        errorId?: string | undefined;
     };
 
     const {
@@ -27,10 +29,11 @@
         required = false,
         view = "form",
         error,
+        errorId: providedErrorId,
     }: FieldWrapperProps = $props();
 
     const uid = $props.id();
-    const errorId = $derived(error ? `${uid}-error` : undefined);
+    const errorId = $derived(error ? (providedErrorId ?? `${uid}-error`) : undefined);
     const descriptionId = $derived(
         description !== undefined ? `${uid}-description` : undefined,
     );

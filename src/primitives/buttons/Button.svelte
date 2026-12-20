@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { ButtonVariant, SeverityTypes } from "../../lib/types/ui.js";
     import type { HTMLAttributes } from "svelte/elements";
+    import type { Snippet } from "svelte";
     import type { UnpluginIcon } from "../../lib/types/ui.js";
     import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
 
@@ -23,6 +24,7 @@
         alignLeft?: boolean | undefined;
         type?: "button" | "submit" | "reset" | undefined;
         target?: string | undefined;
+        children?: Snippet | undefined;
     } & Omit<HTMLAttributes<HTMLElement>, "label" | "type" | "onclick">;
     const {
         label,
@@ -41,6 +43,7 @@
         alignLeft = false,
         type = "button",
         target,
+        children,
         ...props
     }: Props = $props();
 
@@ -83,7 +86,9 @@
         {...props}
     >
         {@render iconComponent()}
-        {#if !iconOnly}
+        {#if children}
+            {@render children()}
+        {:else if !iconOnly}
             {label}
         {/if}
     </a>
@@ -103,7 +108,9 @@
         {...props}
     >
         {@render iconComponent()}
-        {#if !iconOnly}
+        {#if children}
+            {@render children()}
+        {:else if !iconOnly}
             {label}
         {/if}
     </button>
@@ -207,8 +214,8 @@
     }
 
     [data-size="sm"] {
-        height: var(--height-action-button);
-        min-height: var(--height-action-button);
+        height: var(--height-button);
+        min-height: var(--height-button);
         padding: 0 var(--spacing-sm);
         font-size: var(--font-size-sm);
         gap: var(--spacing-xs);

@@ -27,7 +27,7 @@
         label,
         icon: Icon,
         svg,
-        variant = "default",
+        variant = "transparent",
         severity = "default",
         active = false,
         disabled = false,
@@ -98,8 +98,8 @@
         border-radius: var(--border-radius);
         cursor: pointer;
         text-decoration: none;
-        width: var(--height-action-button);
-        height: var(--height-action-button);
+        width: var(--height-button);
+        height: var(--height-button);
         &:hover {
             opacity: var(--opacity-hover);
         }

@@ -21,13 +21,13 @@ dependencies, polyfills or parallel controls.
 
 ## Layout
 
-| Path | Contents |
-| --- | --- |
-| `src/styles` | Tokens, themes, breakpoints, shared CSS |
+| Path             | Contents                                    |
+| ---------------- | ------------------------------------------- |
+| `src/styles`     | Tokens, themes, breakpoints, shared CSS     |
 | `src/primitives` | Styled bits-ui wrappers and building blocks |
-| `src/components` | App-agnostic composites |
-| `src/layouts` | SSR-safe page and application shells |
-| `src/lib` | Types, constants, helpers, generic stores |
+| `src/components` | App-agnostic composites                     |
+| `src/layouts`    | SSR-safe page and application shells        |
+| `src/lib`        | Types, constants, helpers, generic stores   |
 
 Consume the package through its public exports. Use relative imports inside
 `src`. Shared modules belong here only once more than one app needs them.
@@ -92,7 +92,11 @@ app.
 - Preserve image aspect ratios. Do not crop content images with fixed-height
   containers or forced cover sizing unless the design calls for a media crop.
 - Use shared breadcrumb, settings and confirmation building blocks instead of
-  recreating their layouts locally.
+  recreating their layouts locally. `SettingsPage` provides the full-width
+  settings column without outer padding. `SettingsSection` spans full width
+  with only a bottom border, places title and description on the left and an
+  optional action snippet on the right (stacked on mobile), and accepts complex
+  content as children.
 - Inline monospaced text inside regular copy uses 0.9em; code blocks inherit
   their block size.
 - Align inline icons with the first line of text. Multi-line icons use a one
@@ -108,6 +112,16 @@ app.
   config-provided strings before passing them to shared controls.
 - Icon-only controls need an accessible label and a tooltip. Visible labels do
   not need a duplicate tooltip.
+- Icon-only buttons in toolbars, footers, app headers and other chrome are not
+  outlined.
+- All icons are Tabler icons
+
+### Standard Icons
+
+| Tabler     | Description                               |
+| ---------- | ----------------------------------------- |
+| copy       | copy button (not yet copied)              |
+| copy-check | copy button (copied ok - hold for 2000ms) |
 
 ## Buttons
 
@@ -131,6 +145,8 @@ app.
   Spans collapse in narrow containers.
 - Use the select field for a closed, non-growing option set. Use the combobox
   for searchable or user-grown lists.
+- Use the shared colour field for colour input. It shows the selected colour
+  and opens the native picker; colours commit on change.
 - Let a select own its open state and bind to it. Do not pass a non-bindable
   fallback that re-closes the control on parent renders.
 - Use the shared checkbox as the only boolean control. Do not add switches, a
@@ -176,13 +192,14 @@ loading hints and state-explaining errors.
 
 ## Alerts
 
-Action outcomes such as success, failure, validation and copy feedback are
-toasts, never inline banners or message blocks.
+Action outcomes such as success, failure, validation and copy feedback may use
+inline banners, status text, or field errors near the action, or toasts where
+appropriate. Persistent in-page state copy still uses `MessageBlock`.
 
-- Use the shared alert variants: informational, success, warning, error and
-  confirmation.
-- Mount the alert portal once per interactive app root. Never mount it in
-  prerendered pages.
+- Use the shared alert variants for toasts: informational, success, warning,
+  error and confirmation.
+- `AlertPortal` and the alert stack are optional toast APIs. Mount the alert
+  portal at most once per interactive app root, and never in prerendered pages.
 - Use the shared alert timeout constant and keep the progress indicator paused
   while hovered or focused.
 
@@ -242,6 +259,9 @@ buttons. Do not invent local severity colours.
   mounted and drive visibility with its open prop.
 - Use the shared `MobileNav`, `PageTree`, `Sidebar`, `DashboardHeader`, and
   map primitives instead of recreating their region classes in an app.
+- `MapOverlay` placements reserve `top-start` for the feature list, `top-end`
+  for map tools, `bottom-start` for coordinate readout, and `bottom-end` for
+  map status so overlays do not cover each other or the map menu.
 - Keep dropdowns above modal surfaces and shell chrome above dropdowns. Use the
   shared tooltip helper for tooltip delay, dismissal and placement.
 
@@ -250,8 +270,8 @@ buttons. Do not invent local severity colours.
 - User-facing strings never expose library names, storage engines, formats or
   other internals. Prefer product language. Logs may name internals; visible UI
   may not.
-- Help links open a registered help document in a modal; omit them when no help
-  content ships.
+- Help links may open a registered help document in a modal through `HelpLink`,
+  or use a full-page or local help route. Omit them when no help content ships.
 - If drag-and-drop is added, keep drop areas mounted and persist ordering in the
   app.
 - Fixed website shells must unwind to static flow for print.

@@ -47,9 +47,12 @@
 
 .alert[data-severity="default"],
 .alert[data-severity="confirm"],
-:is(button, a)[data-variant="default"][data-severity="default"],
-:is(button, a)[data-variant="transparent"][data-severity="default"] {
+:is(button, a)[data-variant="default"][data-severity="default"] {
 	border-color: var(--color-border);
+	color: var(--color-text-secondary);
+}
+
+:is(button, a)[data-variant="transparent"][data-severity="default"] {
 	color: var(--color-text-secondary);
 }
 

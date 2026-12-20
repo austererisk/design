@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import { setDialogPortalTarget } from "../../lib/helpers/dialogPortalTarget.js";
 
 	interface Props {
 		open?: boolean;
@@ -26,6 +27,7 @@
 	const titleId = $props.id();
 	let dialog = $state<HTMLDialogElement | null>(null);
 	let pressedOutside = false;
+	setDialogPortalTarget(() => dialog);
 
 	$effect(() => {
 		const element = dialog;

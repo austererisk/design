@@ -9,6 +9,7 @@
 		id?: string | undefined;
 		label?: string | undefined;
 		open?: boolean | undefined;
+		ref?: HTMLElement | null | undefined;
 		children?: Snippet | undefined;
 	};
 
@@ -20,6 +21,7 @@
 		id,
 		label,
 		open = false,
+		ref = $bindable(null),
 		children,
 	}: Props = $props();
 </script>
@@ -32,6 +34,7 @@
 	data-region={region}
 	data-has={has ? "" : undefined}
 	data-open={open || undefined}
+	bind:this={ref}
 >
 	{@render children?.()}
 </svelte:element>

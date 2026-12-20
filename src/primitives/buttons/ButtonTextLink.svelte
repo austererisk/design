@@ -8,7 +8,7 @@
 		href?: string | undefined;
 		disabled?: boolean | undefined;
 		ariaCurrent?: "page" | "step" | "location" | "date" | "time" | boolean | undefined;
-		onclick?: (() => void) | undefined;
+		onclick?: ((event: MouseEvent) => void) | undefined;
 		children: Snippet;
 		download?: string | undefined;
 	};
@@ -29,7 +29,7 @@
 			e.preventDefault();
 			return;
 		}
-		onclick?.();
+		onclick?.(e);
 	}
 </script>
 

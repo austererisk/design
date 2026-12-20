@@ -7,6 +7,7 @@
     import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
     import Error from "../Error.svelte";
     import { keyboardOverlapPx } from "./keyboard-overlap.js";
+    import Button from "../buttons/Button.svelte";
 
     /** `ComboboxField` / `Combobox.Root` item; `icon` is optional (Tabler short name or full Iconify id). */
     type ComboboxFieldItem = {
@@ -26,6 +27,10 @@
         emptyLabel?: string | undefined;
         /** Accessible name and tooltip for the icon-only options trigger. */
         triggerLabel?: string | undefined;
+        /** Called with the trimmed query when the create action is used. */
+        onCreate?: ((query: string) => void | Promise<void>) | undefined;
+        /** Prefix for the create action label; defaults to `Create`. */
+        createLabel?: string | undefined;
     };
 
     /** Spread props for Root; omit keys we pass explicitly or bind. */
@@ -44,6 +49,8 @@
         error,
         emptyLabel = "No results found",
         triggerLabel = "Open options",
+        onCreate,
+        createLabel = "Create",
         onOpenChange,
         ...restProps
     }: Props = $props();
@@ -104,6 +111,8 @@
         return colon === -1 ? t : t.slice(colon + 1);
     }
 
+    const trimmedQuery = $derived(searchValue.trim());
+
     const filteredItems = $derived.by(() => {
         const q = filterQuery(searchValue);
         if (q === "") return items;
@@ -113,6 +122,27 @@
                 item.value.toLowerCase().includes(q),
         );
     });
+
+    const exactMatch = $derived(
+        trimmedQuery.length > 0 &&
+            items.some(
+                (item) =>
+                    item.label.trim().toLowerCase() ===
+                    trimmedQuery.toLowerCase(),
+            ),
+    );
+
+    const showCreate = $derived(
+        onCreate !== undefined && trimmedQuery.length > 0 && !exactMatch,
+    );
+
+    async function runCreate(): Promise<void> {
+        if (!onCreate || trimmedQuery.length === 0) return;
+        const query = trimmedQuery;
+        open = false;
+        searchValue = "";
+        await onCreate(query);
+    }
 
     function handleInput(e: Event & { currentTarget: HTMLInputElement }) {
         const t = e.currentTarget.value;
@@ -237,6 +267,18 @@
                     {:else}
                         <span class="combobox-empty">{emptyLabel}</span>
                     {/each}
+                    {#if showCreate}
+                        <div class="combobox-create">
+                            <Button
+                                label={`${createLabel} "${trimmedQuery}"`}
+                                variant="transparent"
+                                size="sm"
+                                alignLeft
+                                fullWidth
+                                onclick={() => void runCreate()}
+                            />
+                        </div>
+                    {/if}
                 </Combobox.Viewport>
             </Combobox.Content>
         </Combobox.Portal>
@@ -366,5 +408,10 @@
         padding: var(--padding-button);
         color: var(--color-text-secondary);
         font-size: var(--font-size-sm);
+    }
+
+    .combobox-create {
+        padding-top: var(--spacing-xs);
+        border-top: var(--border-default);
     }
 </style>

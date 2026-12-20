@@ -18,7 +18,5 @@
 		display: flex;
 		width: 100%;
 		flex-direction: column;
-		gap: var(--spacing-md);
-		padding: var(--spacing-lg);
 	}
 </style>
