@@ -79,7 +79,7 @@
 		justify-content: space-between;
 		align-items: flex-start;
 
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			flex-wrap: wrap;
 			column-gap: var(--spacing-md);
 			row-gap: var(--spacing-md);
@@ -119,7 +119,7 @@
 		flex-wrap: wrap;
 		gap: var(--spacing-lg);
 
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			flex: 1 1 auto;
 			min-width: 0;
 			gap: var(--spacing-md);
@@ -129,7 +129,7 @@
 	/* On mobile the associations sit beside the icon cluster, so each one sizes
 	   to its own logo instead of taking half the footer width. */
 	.footer-associations :global(.association) {
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			flex: 0 1 auto;
 			max-width: 100%;
 		}
@@ -142,7 +142,7 @@
 
 		/* Wraps onto its own right-aligned line when the associations need the
 		   full width (for example ExRMed's two accreditations). */
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			align-self: flex-end;
 			margin-left: auto;
 		}

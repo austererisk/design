@@ -6,6 +6,7 @@
 
 .message-block[data-severity="error"],
 .alert[data-severity="error"],
+.toast[data-severity="error"],
 :is(button, a)[data-variant="default"][data-severity="error"],
 :is(button, a)[data-variant="transparent"][data-severity="error"] {
 	background-color: var(--color-bg-error);
@@ -15,6 +16,7 @@
 
 .message-block[data-severity="warning"],
 .alert[data-severity="warning"],
+.toast[data-severity="warning"],
 :is(button, a)[data-variant="default"][data-severity="warning"],
 :is(button, a)[data-variant="transparent"][data-severity="warning"] {
 	background-color: var(--color-bg-warning);
@@ -24,6 +26,7 @@
 
 .message-block[data-severity="success"],
 .alert[data-severity="success"],
+.toast[data-severity="success"],
 :is(button, a)[data-variant="default"][data-severity="success"],
 :is(button, a)[data-variant="transparent"][data-severity="success"] {
 	background-color: var(--color-bg-success);
@@ -33,6 +36,7 @@
 
 .message-block[data-severity="info"],
 .alert[data-severity="info"],
+.toast[data-severity="info"],
 :is(button, a)[data-variant="default"][data-severity="info"],
 :is(button, a)[data-variant="transparent"][data-severity="info"] {
 	background-color: var(--color-bg-info);
@@ -46,10 +50,14 @@
 }
 
 .alert[data-severity="default"],
-.alert[data-severity="confirm"],
+.alert[data-severity="confirmation"],
 :is(button, a)[data-variant="default"][data-severity="default"] {
 	border-color: var(--color-border);
 	color: var(--color-text-secondary);
+}
+
+.toast[data-severity="confirmation"] {
+	border-color: var(--color-border);
 }
 
 :is(button, a)[data-variant="transparent"][data-severity="default"] {

@@ -46,7 +46,12 @@ Consume the package through its public exports. Use relative imports inside
   scale content text up. Change shared type scale through tokens, not local
   component sizes.
 - Semantic headings use the shared heading scale tokens. Keep heading levels in
-  order and do not set local heading sizes in app components.
+  order and do not set local heading sizes in app components. Shared header
+  variants own the display scale: use `PageHeader` for page titles, `PageHero`
+  for marketing heroes, `DocsPageHeader` for docs topics and `SectionHeader`
+  for in-page sections instead of overriding heading sizes locally.
+- Focus changes border colour using the shared focus token. Do not add focus
+  rings, outlines or offsets.
 - Never change font tracking or letter spacing. Headings use sentence case;
   keep product names title-cased and do not apply `text-transform` to headings.
 - Use semibold (600) for headings and medium (500) for bold inline emphasis.
@@ -92,7 +97,9 @@ app.
 - Preserve image aspect ratios. Do not crop content images with fixed-height
   containers or forced cover sizing unless the design calls for a media crop.
 - Use shared breadcrumb, settings and confirmation building blocks instead of
-  recreating their layouts locally. `SettingsPage` provides the full-width
+  recreating their layouts locally. `TitleDescriptionHeader` owns the shared
+  title, description and optional action row; use it for cards, settings
+  sections and page section headers. `SettingsPage` provides the full-width
   settings column without outer padding. `SettingsSection` spans full width
   with only a bottom border, places title and description on the left and an
   optional action snippet on the right (stacked on mobile), and accepts complex
@@ -107,6 +114,7 @@ app.
 - Use the shared icon set and its stroke token; never set a local stroke width.
 - Icons beside text optically match the text size and align to its first line.
 - Use one consistent close/cancel/clear icon everywhere.
+- Size icons with the shared icon tokens; do not set local icon sizes.
 - Filled glyphs use fill; outline glyphs use stroke.
 - Raw SVG strings passed to shared `svg` props are trusted markup; sanitize
   config-provided strings before passing them to shared controls.
@@ -118,15 +126,17 @@ app.
 
 ### Standard Icons
 
-| Tabler     | Description                               |
-| ---------- | ----------------------------------------- |
-| copy       | copy button (not yet copied)              |
-| copy-check | copy button (copied ok - hold for 2000ms) |
+| Tabler        | Description                               |
+| ------------- | ----------------------------------------- |
+| copy          | copy button (not yet copied)              |
+| copy-check    | copy button (copied ok - hold for 2000ms) |
+| dots-vertical | actions dropdown menu triggers            |
 
 ## Buttons
 
 - Use the shared button component for actions and navigation links. Keep a
-  label available and choose compact sizing for dense rows.
+  label available; dense rows use the shared table action control instead of a
+  local compact size.
 - Render navigation as links so routes can preload. Use programmatic navigation
   only after mutations or when a redirect is unavoidable.
 - Stretch buttons only when they fill a column or tool row; otherwise keep them
@@ -196,8 +206,9 @@ Action outcomes such as success, failure, validation and copy feedback may use
 inline banners, status text, or field errors near the action, or toasts where
 appropriate. Persistent in-page state copy still uses `MessageBlock`.
 
-- Use the shared alert variants for toasts: informational, success, warning,
-  error and confirmation.
+- Use the shared alert variants for toasts: `info`, `success`, `warning`,
+  `error` and `confirmation`. `Toast` uses the shared severity tones for its
+  surface; the alert stack adds the `confirmation` variant with actions.
 - `AlertPortal` and the alert stack are optional toast APIs. Mount the alert
   portal at most once per interactive app root, and never in prerendered pages.
 - Use the shared alert timeout constant and keep the progress indicator paused
@@ -234,9 +245,16 @@ buttons. Do not invent local severity colours.
   never shrink the glyph.
 - QR codes use the available width with shared spacing.
 - Navigation items with destinations are links, not buttons, so routes preload.
-- `MobileNav` is an approved non-modal drawer exception: it uses a native
-  `<dialog>` opened with `show()`, so surrounding shell chrome stays interactive,
-  and moves, traps and restores focus with the shared focus trap helper.
+- Non-modal drawers such as `MobileNav` and the docs drawer use the shared
+  `Drawer` primitive: a native `<dialog>` opened with `show()`, so surrounding
+  shell chrome stays interactive, with focus movement, trapping and restoration
+  handled in one place.
+
+## Breakpoints
+
+Responsive CSS uses the shared phone, tablet and desktop ranges from
+`src/styles/breakpoint-*.css`. Scope screen media queries with `screen and`;
+print uses `@media print`.
 
 ## Motion and overlays
 

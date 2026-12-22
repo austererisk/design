@@ -48,7 +48,7 @@
 				data-tabs-trigger
 			>
 				{#if item.icon}
-					{@const Icon = item.icon}
+					{const Icon = $derived(item.icon)}
 					<Icon />
 				{/if}
 				{item.label}
@@ -116,18 +116,17 @@
 		background-color: var(--color-bg-hover);
 	}
 
-	:global([data-tabs-trigger]:focus-visible) {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 2px;
-		position: relative;
-		z-index: var(--z-index-raised);
-	}
-
 	:global([data-tabs-trigger][data-state="active"]) {
 		color: var(--color-text-primary);
 		background-color: var(--color-bg-modal);
 		border-color: var(--color-border);
 		font-weight: var(--font-weight-medium);
+	}
+
+	:global([data-tabs-trigger]:focus-visible) {
+		border-color: var(--color-focus);
+		position: relative;
+		z-index: var(--z-index-raised);
 	}
 
 	:global([data-tabs-content]) {

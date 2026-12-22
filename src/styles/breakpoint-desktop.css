@@ -1,24 +1,57 @@
 :root {
+    /* Shared desktop scale values. Used by the desktop range and print. */
+    --desktop-height-header: 44px;
+    --desktop-height-button: 34px;
+    --desktop-height-navlink: 30px;
+    --desktop-height-breadcrumbs: 42px;
+    --desktop-height-field: 36px;
+    --desktop-height-row: 32px;
+    --desktop-spacing-xs: 4px;
+    --desktop-spacing-sm: 10px;
+    --desktop-spacing-md: 18px;
+    --desktop-spacing-lg: 26px;
+    --desktop-spacing-xl: 34px;
+    --desktop-spacing-2xl: 46px;
+    --desktop-padding-sidebar: var(--desktop-spacing-md) var(--desktop-spacing-sm);
+}
 
+:root {
     /* Desktop */
     @media screen and (min-width: 1025px) {
         /* Height */
-        --height-header: 44px;
-        --height-button: 34px;
-        --height-navlink: 30px;
-        --height-breadcrumbs: 42px;
-        --height-field: 36px;
-        --height-row: 32px;
+        --height-header: var(--desktop-height-header);
+        --height-button: var(--desktop-height-button);
+        --height-navlink: var(--desktop-height-navlink);
+        --height-breadcrumbs: var(--desktop-height-breadcrumbs);
+        --height-field: var(--desktop-height-field);
+        --height-row: var(--desktop-height-row);
 
         /* Spacing */
-        --spacing-xs: 4px;
-        --spacing-sm: 10px;
-        --spacing-md: 18px;
-        --spacing-lg: 26px;
-        --spacing-xl: 34px;
-        --spacing-2xl: 46px;
+        --spacing-xs: var(--desktop-spacing-xs);
+        --spacing-sm: var(--desktop-spacing-sm);
+        --spacing-md: var(--desktop-spacing-md);
+        --spacing-lg: var(--desktop-spacing-lg);
+        --spacing-xl: var(--desktop-spacing-xl);
+        --spacing-2xl: var(--desktop-spacing-2xl);
 
         /* Padding */
-        --padding-sidebar: var(--spacing-md) var(--spacing-sm);
+        --padding-sidebar: var(--desktop-padding-sidebar);
+    }
+
+    @media print {
+        /* Print would otherwise leave screen-only tokens unset. */
+        --height-header: var(--desktop-height-header);
+        --height-button: var(--desktop-height-button);
+        --height-navlink: var(--desktop-height-navlink);
+        --height-breadcrumbs: var(--desktop-height-breadcrumbs);
+        --height-field: var(--desktop-height-field);
+        --height-row: var(--desktop-height-row);
+        --spacing-xs: var(--desktop-spacing-xs);
+        --spacing-sm: var(--desktop-spacing-sm);
+        --spacing-md: var(--desktop-spacing-md);
+        --spacing-lg: var(--desktop-spacing-lg);
+        --spacing-xl: var(--desktop-spacing-xl);
+        --spacing-2xl: var(--desktop-spacing-2xl);
+        --padding-sidebar: var(--desktop-padding-sidebar);
     }
 }

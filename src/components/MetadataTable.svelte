@@ -24,7 +24,7 @@
 			<div class="metadata-table-item">
 				<div class="metadata-table-label">
 					{#if item.icon}
-						{@const Icon = item.icon}
+						{const Icon = $derived(item.icon)}
 						<span class="metadata-table-icon h-lh"><Icon /></span>
 					{/if}
 					{item.label}
@@ -48,7 +48,7 @@
 		row-gap: var(--spacing-md);
 		column-gap: var(--spacing-sm);
 		align-items: start;
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			display: flex;
 			flex-direction: column;
 			gap: var(--spacing-xl);
@@ -56,7 +56,7 @@
 	}
 	.metadata-table-item {
 		display: contents;
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			display: flex;
 			flex-direction: column;
 			gap: 0;
@@ -75,7 +75,7 @@
 		color: var(--color-text-secondary);
 		line-height: var(--line-height-truncate);
 		padding-right: var(--spacing-sm);
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			max-width: none;
 			white-space: normal;
 			padding-right: 0;

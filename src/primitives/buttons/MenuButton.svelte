@@ -46,8 +46,7 @@
 	}
 
 	.menu-button:focus-visible {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 2px;
+		border-color: var(--color-focus);
 	}
 
 	.menu-button-label {
@@ -63,7 +62,7 @@
 		color: var(--color-text-secondary);
 	}
 
-	@media (max-width: 1024px) {
+	@media screen and (max-width: 1024px) {
 		.menu-button {
 			max-width: 55vw;
 		}

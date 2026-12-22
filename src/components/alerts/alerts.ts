@@ -33,7 +33,7 @@ export const alerts = stack({ timeout: alertTimeout })
       content: "This is a warning alert",
     },
   })
-  .addVariant("confirm", {
+  .addVariant("confirmation", {
     id: "counter",
     component: Alert,
     props: {

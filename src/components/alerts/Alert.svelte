@@ -23,6 +23,7 @@
 	import { fly } from "svelte/transition";
 	import { defaultTransitionTime } from "../../lib/helpers/transitions.js";
 	import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
+	import type { AlertVariant } from "../../lib/types/ui.js";
 	import Button from "../../primitives/buttons/Button.svelte";
 	import Spacer from "../../primitives/Spacer.svelte";
 
@@ -38,6 +39,7 @@
 	}: AlertProps = $props();
 
 	const isConfirm = $derived(confirmLabel != null || onConfirm != null);
+	const variant = $derived(item.config.variant as AlertVariant);
 	// StackItem.progress is not reactive. Read once so the bar starts at the time already elapsed.
 	// svelte-ignore state_referenced_locally
 	const showProgress = item.config.timeout > 0;
@@ -116,8 +118,8 @@
 	<div
 		bind:this={alertElement}
 		class="alert"
-		data-severity={item.config.variant}
-		data-kind={isConfirm ? "confirm" : "notice"}
+		data-severity={variant}
+		data-kind={isConfirm ? "confirmation" : "notice"}
 		role={isConfirm ? "group" : undefined}
 		style:--play-progress={playProgress}
 		style:--play-speed={playSpeed}
@@ -186,7 +188,7 @@
 		font-weight: var(--font-weight-medium);
 	}
 
-	.alert[data-kind="confirm"] {
+	.alert[data-kind="confirmation"] {
 		flex-direction: column;
 		align-items: stretch;
 		max-width: min(24rem, calc(100vw - var(--spacing-md) * 2));
@@ -237,9 +239,15 @@
 	.alert-close {
 		all: unset;
 		cursor: pointer;
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 	}
 
-	.alert[data-kind="confirm"] .alert-close {
+	.alert-close:focus-visible {
+		border-color: var(--color-focus);
+	}
+
+	.alert[data-kind="confirmation"] .alert-close {
 		position: absolute;
 		top: var(--spacing-sm);
 		inset-inline-end: var(--spacing-sm);

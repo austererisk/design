@@ -57,6 +57,8 @@
 		box-sizing: border-box;
 		width: 100%;
 		min-height: 100%;
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		font-size: var(--font-size-md);
 		white-space: pre-wrap;
 		word-wrap: break-word;
@@ -66,8 +68,7 @@
 	}
 
 	.rich-text-editor:focus-visible {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 2px;
+		border-color: var(--color-focus);
 	}
 
 	.rich-text-editor :global(prosekit-autocomplete-positioner),

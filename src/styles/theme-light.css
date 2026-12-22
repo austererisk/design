@@ -1,65 +1,122 @@
+:root {
+    /* Shared light palette values. Used by the light theme and print. */
+    --light-color-bg-primary: rgb(253 253 253);
+    --light-color-bg-hover: rgb(238 238 238);
+    --light-color-bg-secondary: rgb(245 244 244);
+    --light-color-bg-modal: rgb(255, 255, 255);
+    --light-color-bg-action: rgb(232, 232, 232);
+    --light-color-bg-tooltip: rgb(220, 220, 220);
+    --light-color-border: rgb(214, 214, 214);
+    --light-shadow-popover: 0px 7px 12px 3px rgba(0, 0, 0, 0.1);
+    --light-scrollbar-thumb: #767676;
+    --light-scrollbar-track: #eeeeee;
+    --light-color-text-primary: rgb(10, 10, 10);
+    --light-color-text-secondary: rgb(97, 97, 97);
+    --light-color-text-link: #005ff2;
+    --light-color-text-success: #1f7a32;
+    --light-color-bg-success: #eef8ee;
+    --light-color-text-info: #005ff2;
+    --light-color-bg-info: #f0f7ff;
+    --light-color-text-warning: #a54f00;
+    --light-color-bg-warning: #fff6df;
+    --light-color-text-error: #c0262f;
+    --light-color-bg-error: #ffeeef;
+}
+
 :root[data-theme="light"] {
     color-scheme: light;
     /* Background Colors */
 
     /* Base background used in the majority of the application */
-    --color-bg-primary: rgb(253 253 253);
+    --color-bg-primary: var(--light-color-bg-primary);
     /* Used to indicate a hover state or an active in a list. May be used on top of a primary or secondary background */
-    --color-bg-hover: rgb(238, 238, 238);
+    --color-bg-hover: var(--light-color-bg-hover);
     /* Secondary background used for subtle emphasis, tables, and other secondary surfaces */
-    --color-bg-secondary: rgb(245, 244, 244);
+    --color-bg-secondary: var(--light-color-bg-secondary);
     /* Dropdown menus, selects, popups, modals. May be used on top of a primary or secondary background */
-    --color-bg-modal: rgb(255, 255, 255);
+    --color-bg-modal: var(--light-color-bg-modal);
     /* Backdrop scrim behind modal dialogs */
     --color-overlay: rgb(0 0 0 / 40%);
     /* Used to indicate an action item such as a button or link. May be used on top of a primary or secondary background. Must be different to hover. */
-    --color-bg-action: rgb(232, 232, 232);
-    --color-bg-tooltip: rgb(220, 220, 220);
+    --color-bg-action: var(--light-color-bg-action);
+    --color-bg-tooltip: var(--light-color-bg-tooltip);
     /* Universal border - soft separation on every surface */
-    --color-border: rgb(214, 214, 214);
+    --color-border: var(--light-color-border);
 
     /* Primary action fill. */
     /*--color-primary: rgb(10, 10, 10);*/
 
     /* Shadows */
-    --shadow-popover: 0px 7px 12px 3px rgba(0, 0, 0, 0.1);
+    --shadow-popover: var(--light-shadow-popover);
 
     /* Scrollbars (thumb ≥3:1 against track and --color-bg-primary) */
-    --scrollbar-thumb: #767676;
-    --scrollbar-track: #eeeeee;
+    --scrollbar-thumb: var(--light-scrollbar-thumb);
+    --scrollbar-track: var(--light-scrollbar-track);
 
     /* Text Colors */
 
     /* Primary text color used in the majority of the application */
-    --color-text-primary: rgb(10, 10, 10);
+    --color-text-primary: var(--light-color-text-primary);
     /* Secondary text color used to de-emphasize text. May be used on top of a primary or secondary background */
-    --color-text-secondary: rgb(97, 97, 97);
+    --color-text-secondary: var(--light-color-text-secondary);
 
     /* Link Colors */
-    --color-text-link: #005ff2;
+    --color-text-link: var(--light-color-text-link);
 
     /* Status / Severity Colors (success, info, warning, error) */
 
     /* Success Colors */
-    --color-text-success: #1f7a32;
-    --color-bg-success: #eef8ee;
+    --color-text-success: var(--light-color-text-success);
+    --color-bg-success: var(--light-color-bg-success);
 
     /* Info Colors */
-    --color-text-info: #005ff2;
-    --color-bg-info: #f0f7ff;
+    --color-text-info: var(--light-color-text-info);
+    --color-bg-info: var(--light-color-bg-info);
 
     /* Warning Colors */
-    --color-text-warning: #a54f00;
-    --color-bg-warning: #fff6df;
+    --color-text-warning: var(--light-color-text-warning);
+    --color-bg-warning: var(--light-color-bg-warning);
 
     /* Error Colors */
-    --color-text-error: #c0262f;
-    --color-bg-error: #ffeeef;
+    --color-text-error: var(--light-color-text-error);
+    --color-bg-error: var(--light-color-bg-error);
 }
 
 @media (prefers-contrast: more) {
     :root[data-theme="light"] {
         --scrollbar-thumb: #000000;
         --scrollbar-track: #ffffff;
+    }
+}
+
+@media print {
+    /*
+     * Fixed paper palette with stronger contrast than screen light theme.
+     * `html` carries `data-theme`, and the dark selector outranks `:root`, so
+     * the overrides need `!important`.
+     */
+    :root {
+        --color-bg-primary: #ffffff !important;
+        --color-bg-hover: #f2f2f2 !important;
+        --color-bg-secondary: #ffffff !important;
+        --color-bg-modal: var(--light-color-bg-modal) !important;
+        --color-overlay: transparent !important;
+        --color-bg-action: var(--light-color-bg-action) !important;
+        --color-bg-tooltip: var(--light-color-bg-tooltip) !important;
+        --color-border: #c0c0c0 !important;
+        --scrollbar-thumb: var(--light-scrollbar-thumb) !important;
+        --scrollbar-track: var(--light-scrollbar-track) !important;
+        --color-text-primary: #000000 !important;
+        --color-text-secondary: #333333 !important;
+        --color-text-link: #000000 !important;
+        --color-text-success: var(--light-color-text-success) !important;
+        --color-bg-success: var(--light-color-bg-success) !important;
+        --color-text-info: var(--light-color-text-info) !important;
+        --color-bg-info: var(--light-color-bg-info) !important;
+        --color-text-warning: var(--light-color-text-warning) !important;
+        --color-bg-warning: var(--light-color-bg-warning) !important;
+        --color-text-error: var(--light-color-text-error) !important;
+        --color-bg-error: var(--light-color-bg-error) !important;
+        --shadow-popover: var(--light-shadow-popover) !important;
     }
 }

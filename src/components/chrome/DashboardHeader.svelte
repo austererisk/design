@@ -23,7 +23,7 @@
 		background: var(--color-bg-primary);
 	}
 
-	@media (max-width: 1024px) {
+	@media screen and (max-width: 1024px) {
 		.dashboard-header {
 			gap: var(--spacing-sm);
 			padding: 0 var(--spacing-sm);

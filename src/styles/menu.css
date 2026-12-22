@@ -3,6 +3,7 @@
 [data-dropdown-menu-trigger] {
 	all: unset;
 	box-sizing: border-box;
+	border: var(--border-width) solid transparent;
 	cursor: pointer;
 }
 
@@ -56,8 +57,7 @@
 }
 
 [data-dropdown-menu-trigger]:focus-visible {
-	outline: 2px solid var(--color-focus);
-	outline-offset: 2px;
+	border-color: var(--color-focus);
 }
 
 [data-dropdown-menu-content],
@@ -98,6 +98,7 @@
 .menu-item {
 	all: unset;
 	box-sizing: border-box;
+	border: var(--border-width) solid transparent;
 	cursor: pointer;
 	width: 100%;
 	height: var(--height-menu-item);
@@ -133,8 +134,11 @@
 [data-context-menu-item]:focus-visible,
 [data-dropdown-menu-sub-trigger]:focus-visible,
 .menu-item:focus-visible {
-	outline: 2px solid var(--color-focus);
-	outline-offset: -2px;
+	border-color: var(--color-focus);
+}
+
+[data-dropdown-menu-item][data-active="true"] {
+	color: var(--color-text-primary);
 }
 
 [data-dropdown-menu-item][data-severity="error"],

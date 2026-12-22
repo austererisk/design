@@ -23,7 +23,6 @@
 		/**
 		 * Optional heading above the message. No title unless this is passed
 		 * (severity does not invent “Info” / “Warning” labels).
-		 * See memory-bank/ui.md § MessageBlock.
 		 */
 		title?: string | undefined;
 		message: string;
@@ -34,7 +33,6 @@
 		 * Stretch to 100% of the parent width. Omit for content-sized width
 		 * (grows with copy, wraps only at the parent edge). To wrap earlier,
 		 * constrain the parent — do not add a MessageBlock max-width.
-		 * See memory-bank/ui.md § MessageBlock.
 		 */
 		fullWidth?: boolean | undefined;
 		size?: "default" | "compact" | undefined;
@@ -74,7 +72,7 @@
 		<div class="icon-column" data-loading={loading}>
 			<Icon />
 		</div>
-		<div class="content-column" class:v-stack-sm={showTitle}>
+		<div class={["content-column", showTitle && "v-stack-sm"]}>
 			{#if showTitle}
 				<div class="h-stack">
 					<span class="message-title">{title?.trim()}</span>

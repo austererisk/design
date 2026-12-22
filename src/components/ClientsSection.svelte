@@ -20,7 +20,7 @@
     {:else}
         <div class="clients-grid">
             {#each clients as client (client.href)}
-                <Card surface contentPadding="0">
+                <Card contentPadding="0">
                     <a
                         href={client.href}
                         target="_blank"
@@ -36,7 +36,7 @@
                                     alt={client.name}
                                     loading="lazy"
                                     decoding="async"
-                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 190px"
+                                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 190px"
                                 />
                             {:else}
                                 <img
@@ -97,13 +97,13 @@
         object-position: center;
     }
 
-    @media (max-width: 1024px) {
+    @media screen and (max-width: 1024px) {
         .clients-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
 
-    @media (max-width: 640px) {
+    @media screen and (max-width: 768px) {
         .clients-grid {
             grid-template-columns: minmax(0, 1fr);
         }

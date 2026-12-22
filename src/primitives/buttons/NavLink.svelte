@@ -68,11 +68,11 @@
 		overflow: hidden;
 		text-decoration: none;
 		width: 100%;
+		border: var(--border-width) solid transparent;
 		border-radius: var(--border-radius);
 		color: var(--color-text-primary);
 		&:focus-visible {
-			outline: 2px solid var(--color-focus);
-			outline-offset: 2px;
+			border-color: var(--color-focus);
 		}
 		&:hover {
 			background-color: var(--color-bg-hover);

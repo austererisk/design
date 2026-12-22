@@ -56,6 +56,15 @@
     --font-size-3xl: clamp(1.75rem, 1.65rem + 0.4vi, 1.875rem);
     --font-size-4xl: clamp(2rem, 1.85rem + 0.55vi, 2.25rem);
 
+    /* Print uses fixed display sizes; fluid viewport units do not suit paper. */
+    @media print {
+        --font-size-lg: 1.2rem;
+        --font-size-xl: 1.425rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 1.75rem;
+        --font-size-4xl: 2rem;
+    }
+
     /* Semantic heading scale. */
     --font-size-h1: var(--font-size-2xl);
     --font-size-h2: var(--font-size-xl);
@@ -235,6 +244,18 @@ a[data-active]:not(:has(.avatar)) svg[viewBox="0 0 24 24"] {
     display: none !important;
 }
 
+/* Focus changes border colour only; no outline or offset ring. */
+:focus-visible {
+    outline: none;
+}
+
+:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    border-color: var(--color-focus);
+}
+
+/* Breakpoints are raw media queries: phone up to 768px, tablet 769-1024px,
+   desktop 1025px and up. Always scope screen queries with `screen and`. */
+
 /* Disabled interactive chrome (buttons / links / Card). Not bare `:disabled`
  * — that would dim native inputs and select items. */
 button:disabled,
@@ -406,8 +427,7 @@ hr {
 }
 
 .skip-link:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    border-color: var(--color-focus);
     transform: none;
 }
 

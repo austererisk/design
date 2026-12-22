@@ -1,8 +1,8 @@
 <script lang="ts">
 	import IconMenu2 from '@tabler/icons-svelte-runes/icons/menu-2';
 	import IconX from '@tabler/icons-svelte-runes/icons/x';
-	import { trapTabKey } from '../../lib/helpers/focusTrap.js';
 	import type { UnpluginIcon } from '../../lib/types/ui.js';
+	import Drawer from "./Drawer.svelte";
 
 	interface Item {
 		id: string;
@@ -40,20 +40,8 @@
 		onNavigate
 	}: Props = $props();
 
-	let dialog = $state<HTMLDialogElement | null>(null);
 	let navButton = $state<HTMLButtonElement | null>(null);
 	let sectionButton = $state<HTMLButtonElement | null>(null);
-
-	$effect(() => {
-		const element = dialog;
-		if (!element) return;
-		if (open && !element.open) {
-			element.show();
-			element.querySelector<HTMLElement>('a[href], button')?.focus();
-		} else if (!open && element.open) {
-			element.close();
-		}
-	});
 
 	function closeNavigation(): void {
 		open = false;
@@ -89,24 +77,14 @@
 		secondaryOpen = true;
 	}
 
-	function onDialogClose(): void {
-		open = false;
-		navButton?.focus();
-	}
-
 	function onBackdrop(): void {
 		if (secondaryOpen) closeSecondary();
 		else closeNavigation();
 	}
 
 	function onWindowKeydown(event: KeyboardEvent): void {
-		if (event.key === 'Tab') {
-			if (open && dialog) trapTabKey(event, dialog);
-			return;
-		}
 		if (event.key !== 'Escape') return;
 		if (secondaryOpen) closeSecondary();
-		else if (open) closeNavigation();
 	}
 </script>
 
@@ -116,8 +94,7 @@
 	<button
 		bind:this={navButton}
 		type="button"
-		class="mobile-nav-button"
-		class:active={open}
+		class={["mobile-nav-button", open && "active"]}
 		aria-label={open ? `Close ${menuLabel}` : `Open ${menuLabel}`}
 		aria-expanded={open}
 		aria-controls={dialogId}
@@ -132,11 +109,10 @@
 	</button>
 
 	{#each barItems as item (item.id)}
-		{@const Icon = item.icon}
+		{const Icon = $derived(item.icon)}
 		<a
 			href={item.href}
-			class="mobile-nav-button"
-			class:active={item.active}
+			class={["mobile-nav-button", item.active && "active"]}
 			aria-current={item.active ? 'page' : undefined}
 			onclick={navigate}
 		>
@@ -150,8 +126,7 @@
 	<button
 		bind:this={sectionButton}
 		type="button"
-		class="mobile-nav-button"
-		class:active={secondaryOpen}
+		class={["mobile-nav-button", secondaryOpen && "active"]}
 		disabled={!hasSecondary}
 		aria-label={secondaryOpen ? `Close ${sectionLabel}` : `Open ${sectionLabel}`}
 		aria-expanded={secondaryOpen}
@@ -175,22 +150,21 @@
 	onclick={onBackdrop}
 ></button>
 
-<dialog
-	class="mobile-drawer"
+<Drawer
+	{open}
 	id={dialogId}
-	aria-label={dialogLabel}
-	bind:this={dialog}
-	onclose={onDialogClose}
+	label={dialogLabel}
+	variant="sheet"
+	onClose={closeNavigation}
 >
 	<div class="mobile-drawer-sheet">
 		<div class="mobile-drawer-nav">
 			<div class="mobile-nav-grid">
 				{#each items as item (item.id)}
-					{@const Icon = item.icon}
+					{const Icon = $derived(item.icon)}
 					<a
 						href={item.href}
-						class="mobile-nav-button"
-						class:active={item.active}
+						class={["mobile-nav-button", item.active && "active"]}
 						aria-current={item.active ? 'page' : undefined}
 						onclick={navigate}
 					>
@@ -203,7 +177,7 @@
 			</div>
 		</div>
 	</div>
-</dialog>
+</Drawer>
 
 <style>
 	.mobile-nav {
@@ -225,12 +199,17 @@
 		justify-content: center;
 		gap: var(--spacing-xs);
 		padding: var(--spacing-xs);
-		border: 0;
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		background: transparent;
 		color: var(--color-text-primary);
 		font-size: var(--font-size-sm);
 		text-decoration: none;
 		cursor: pointer;
+	}
+
+	.mobile-nav-button:focus-visible {
+		border-color: var(--color-focus);
 	}
 
 	.mobile-nav-button:hover,
@@ -274,24 +253,6 @@
 		padding: 0;
 		border: 0;
 		background: var(--color-overlay);
-	}
-
-	.mobile-drawer {
-		position: fixed;
-		inset: auto 0 calc(var(--height-footer) + env(safe-area-inset-bottom, 0px));
-		z-index: var(--z-index-drawer);
-		width: 100%;
-		max-width: 100%;
-		max-height: calc(
-			100dvh - var(--height-footer) - env(safe-area-inset-bottom, 0px) -
-				var(--height-breadcrumbs)
-		);
-		margin: 0;
-		padding: 0;
-		border: 0;
-		border-top: var(--border-default);
-		background: var(--color-bg-primary);
-		color: var(--color-text-primary);
 	}
 
 	.mobile-drawer-sheet {

@@ -16,8 +16,6 @@
         disabled?: boolean | undefined;
         variant?: ButtonVariant | undefined;
         severity?: SeverityTypes | undefined;
-        /** `sm` matches compact table/action chrome; default is the standard control height. */
-        size?: "default" | "sm" | undefined;
         onclick?: ((event: MouseEvent) => unknown) | undefined;
         fullWidth?: boolean | undefined;
         /** Icon + label start-aligned (full-width sidebar triggers). Default centers. */
@@ -38,11 +36,11 @@
         disabled,
         variant = "default",
         severity = "default",
-        size = "default",
         fullWidth = false,
         alignLeft = false,
         type = "button",
         target,
+        class: className,
         children,
         ...props
     }: Props = $props();
@@ -77,12 +75,12 @@
         rel={opensNewTab ? "noopener noreferrer" : undefined}
         data-variant={variant}
         data-severity={severity}
-        data-size={size}
         data-full-width={fullWidth}
         data-align-left={alignLeft}
         data-icon-only={iconOnly}
         aria-label={iconOnly ? label : undefined}
         {@attach tooltip(iconOnly ? label : undefined)}
+        class={className}
         {...props}
     >
         {@render iconComponent()}
@@ -97,7 +95,6 @@
         {type}
         data-variant={variant}
         data-severity={severity}
-        data-size={size}
         onclick={handleClick}
         data-full-width={fullWidth}
         data-align-left={alignLeft}
@@ -105,6 +102,7 @@
         aria-label={iconOnly ? label : undefined}
         {@attach tooltip(iconOnly ? label : undefined)}
         disabled={loading || disabled}
+        class={className}
         {...props}
     >
         {@render iconComponent()}
@@ -149,8 +147,7 @@
             opacity: var(--opacity-hover);
         }
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 
@@ -213,14 +210,6 @@
         justify-content: center;
     }
 
-    [data-size="sm"] {
-        height: var(--height-button);
-        min-height: var(--height-button);
-        padding: 0 var(--spacing-sm);
-        font-size: var(--font-size-sm);
-        gap: var(--spacing-xs);
-    }
-
     /* Filled severity: styles/src/severity.css */
     [data-severity="default"]:not([data-variant="primary"]):not(
             [data-variant="default"]
@@ -228,11 +217,28 @@
         color: var(--color-text-secondary);
     }
 
+    /* Color-only severity for text buttons. */
+    [data-variant="text"][data-severity="error"] {
+        color: var(--color-text-error);
+    }
+
+    [data-variant="text"][data-severity="warning"] {
+        color: var(--color-text-warning);
+    }
+
+    [data-variant="text"][data-severity="success"] {
+        color: var(--color-text-success);
+    }
+
+    [data-variant="text"][data-severity="info"] {
+        color: var(--color-text-info);
+    }
+
     [data-variant="primary"] {
         height: var(--height-button);
         min-height: var(--height-button);
         padding: var(--padding-button);
-        border: none;
+        border: var(--border-width) solid var(--color-primary);
         color: var(--color-white);
         background-color: var(--color-primary);
         transition: var(--transition-hover);

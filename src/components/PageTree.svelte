@@ -102,8 +102,8 @@
 
 <nav class="page-tree" aria-label={label}>
 	{#each rows as row (row.key)}
-		{@const open = isOpen(row.node)}
-		{@const toggleLabel = `${open ? 'Collapse' : 'Expand'} ${row.node.label}`}
+		{const open = $derived(isOpen(row.node))}
+		{const toggleLabel = $derived(`${open ? 'Collapse' : 'Expand'} ${row.node.label}`)}
 		<div class="page-row" style={`padding-left: calc(var(--spacing-md) * ${row.depth})`}>
 			{#if (row.node.children?.length ?? 0) > 0}
 				<button
@@ -114,15 +114,14 @@
 					{@attach tooltip(toggleLabel)}
 					onclick={() => toggle(row.node)}
 				>
-					<IconChevronRight size={12} aria-hidden="true" />
+					<IconChevronRight aria-hidden="true" />
 				</button>
 			{:else}
 				<span class="tree-toggle-spacer" aria-hidden="true"></span>
 			{/if}
 			<a
 				href={row.node.href}
-				class="tree-page"
-				class:active={activeHref !== undefined && row.node.href === activeHref}
+				class={["tree-page", activeHref !== undefined && row.node.href === activeHref && "active"]}
 				aria-current={activeHref !== undefined && row.node.href === activeHref ? 'page' : undefined}
 			>
 				{row.node.label}
@@ -155,7 +154,7 @@
 		width: var(--height-toggle);
 		height: var(--height-toggle);
 		padding: 0;
-		border: 0;
+		border: var(--border-width) solid transparent;
 		border-radius: var(--border-radius);
 		background: transparent;
 		color: var(--color-text-secondary);
@@ -168,10 +167,11 @@
 		color: var(--color-text-primary);
 	}
 
+	.tree-toggle:focus-visible {
+		border-color: var(--color-focus);
+	}
+
 	.tree-toggle :global(svg) {
-		width: 1em;
-		height: 1em;
-		stroke-width: var(--icon-stroke-width);
 		transition: transform var(--transition-view-duration) var(--transition-view-easing);
 	}
 
@@ -191,10 +191,14 @@
 		align-items: center;
 		min-width: 0;
 		padding: var(--spacing-sm);
+		border: var(--border-width) solid transparent;
 		border-radius: var(--border-radius);
 		color: var(--color-text-primary);
 		font-size: var(--font-size-sm);
 		text-decoration: none;
+		&:focus-visible {
+			border-color: var(--color-focus);
+		}
 	}
 
 	.tree-page:hover,

@@ -102,11 +102,11 @@
         gap: var(--spacing-sm);
         width: max-content;
         max-width: 100%;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         cursor: pointer;
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
-            border-radius: var(--border-radius);
+            border-color: var(--color-focus);
         }
     }
 

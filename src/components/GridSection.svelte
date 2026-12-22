@@ -35,13 +35,13 @@
 	{:else}
 		<div class="grid-four-columns">
 			{#each objects as object, index (object._meta.path || object.title)}
-				{@const href = object.externalUrl
+				{const href = $derived(object.externalUrl
 					? object.externalUrl
 					: object._meta.path
 						? `/${object._meta.path}`
-						: fallbackHref}
-				{@const isPriority = highPriority && index === 0}
-				<Card surface contentPadding="0">
+						: fallbackHref)}
+				{const isPriority = $derived(highPriority && index === 0)}
+				<Card contentPadding="0">
 					<a
 						{href}
 						target={object.externalUrl ? "_blank" : "_self"}
@@ -49,7 +49,7 @@
 						class="grid-section-item"
 					>
 						{#if object.image}
-							{@const imageAlt = object.alt || object.title}
+							{const imageAlt = $derived(object.alt || object.title)}
 							<div class="grid-section-item-media">
 								{#if isEnhancedImage(object.image)}
 									<enhanced:img
@@ -58,7 +58,7 @@
 										class="grid-section-item-image"
 										loading={isPriority ? "eager" : "lazy"}
 										fetchpriority={isPriority ? "high" : "low"}
-										sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 240px"
+										sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 240px"
 									/>
 								{:else}
 									<img
@@ -112,11 +112,11 @@
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--spacing-md);
 
-		@media (max-width: 1024px) {
+		@media screen and (max-width: 1024px) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		@media (max-width: 640px) {
+		@media screen and (max-width: 768px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
@@ -237,7 +237,7 @@
 		height: 150px;
 		object-fit: cover;
 
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			max-width: 100%;
 		}
 	}

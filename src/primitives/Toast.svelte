@@ -1,17 +1,25 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { AlertVariant } from '../lib/types/ui.js';
 
 	interface Props {
 		children: Snippet;
 		actions?: Snippet;
 		role?: 'alert' | 'status';
 		placement?: 'top-end' | 'bottom-end';
+		severity?: AlertVariant;
 	}
 
-	let { children, actions, role = 'alert', placement = 'top-end' }: Props = $props();
+	let {
+		children,
+		actions,
+		role = 'alert',
+		placement = 'top-end',
+		severity = 'default',
+	}: Props = $props();
 </script>
 
-<div class="toast" data-placement={placement} {role}>
+<div class="toast" data-placement={placement} data-severity={severity} {role}>
 	<div class="toast-message">{@render children()}</div>
 	{#if actions}
 		<div class="toast-actions">{@render actions()}</div>
@@ -56,7 +64,7 @@
 		flex: 0 0 auto;
 	}
 
-	@media (max-width: 1024px) {
+	@media screen and (max-width: 1024px) {
 		.toast[data-placement="bottom-end"] {
 			bottom: calc(var(--height-footer) + env(safe-area-inset-bottom, 0px) + var(--spacing-md));
 		}

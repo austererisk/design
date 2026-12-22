@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import Title from "../../primitives/Title.svelte";
-	import Description from "../../primitives/Description.svelte";
+	import TitleDescriptionHeader from "../TitleDescriptionHeader.svelte";
 
 	interface Props {
 		title: string;
@@ -14,19 +13,7 @@
 </script>
 
 <section class="settings-section">
-	<div class="settings-section-header">
-		<div class="settings-section-copy v-stack-xs">
-			<Title>{title}</Title>
-			{#if description}
-				<Description>{description}</Description>
-			{/if}
-		</div>
-		{#if action}
-			<div class="settings-section-action">
-				{@render action()}
-			</div>
-		{/if}
-	</div>
+	<TitleDescriptionHeader {title} {description} {action} />
 	{#if children}
 		<div class="settings-section-content">
 			{@render children()}
@@ -45,44 +32,14 @@
 		border-bottom: var(--border-default);
 	}
 
-	.settings-section-header {
-		display: flex;
-		width: 100%;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: var(--spacing-md);
-	}
-
-	.settings-section-copy {
-		min-width: 0;
-	}
-
-	.settings-section-action {
-		flex-shrink: 0;
-	}
-
 	.settings-section-content {
 		width: 100%;
 		min-width: 0;
 	}
 
-	@media (max-width: 768px) {
+	@media screen and (max-width: 768px) {
 		.settings-section {
 			padding: var(--spacing-md);
-		}
-
-		.settings-section-header {
-			flex-direction: column;
-			align-items: stretch;
-		}
-
-		.settings-section-copy,
-		.settings-section-action {
-			width: 100%;
-		}
-
-		.settings-section-action > :global(*) {
-			width: 100%;
 		}
 	}
 </style>

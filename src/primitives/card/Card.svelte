@@ -1,8 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import Title from "../Title.svelte";
-	import Description from "../Description.svelte";
 	import type { GridSpan, UnpluginIcon } from '../../lib/types/ui.js';
+	import TitleDescriptionHeader from "../../components/TitleDescriptionHeader.svelte";
 
 	type Props = {
 		children?: Snippet | undefined;
@@ -17,8 +16,6 @@
 		href?: string | undefined;
 		active?: boolean | undefined;
 		disabled?: boolean | undefined;
-		/** Paint the modal surface. Use for cards on a page background. */
-		surface?: boolean | undefined;
 		/** Override the content padding (CSS length). Omit for the shared default. */
 		contentPadding?: string | undefined;
 	};
@@ -36,7 +33,6 @@
 		disabled = false,
 		href,
 		active = false,
-		surface = false,
 		contentPadding,
 	}: Props = $props();
 
@@ -63,17 +59,12 @@
 {#snippet header()}
 	{#if title || description || headerActions}
 		<div class="card-header">
-			<div class="card-header-content">
-				<div class="v-stack-xs">
-					{#if title}
-						<Title icon={icon ?? undefined}>{title}</Title>
-					{/if}
-					{#if description}
-						<Description>{description}</Description>
-					{/if}
-				</div>
-			</div>
-			{@render headerActions?.()}
+			<TitleDescriptionHeader
+				{title}
+				{description}
+				{icon}
+				action={headerActions}
+			/>
 		</div>
 	{/if}
 {/snippet}
@@ -81,8 +72,7 @@
 {#snippet content()}
 	{#if children}
 		<div
-			class:card-content-with-title={title}
-			class:card-content-no-title={!title}
+			class={{ "card-content-with-title": Boolean(title), "card-content-no-title": !title }}
 			style:padding={contentPadding}
 		>
 			{@render children?.()}
@@ -101,9 +91,7 @@
 {#if href}
 	<a
 		{href}
-		class={[classes, "card-link", active && "card-link-active"]}
-		data-surface={surface || undefined}
-		class:disabled
+		class={[classes, "card-link", active && "card-link-active", disabled && "disabled"]}
 		aria-disabled={disabled ? "true" : undefined}
 		tabindex={disabled ? -1 : undefined}
 		onclick={disabled ? handleLinkClick : undefined}
@@ -114,7 +102,7 @@
 		{@render footer()}
 	</a>
 {:else}
-	<div class={[classes]} {style} data-surface={surface || undefined} class:disabled>
+	<div class={[classes, disabled && "disabled"]} {style}>
 		{@render header()}
 		{@render content()}
 		{@render footer()}
@@ -130,10 +118,6 @@
 	}
 
 	.card-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-sm);
 		padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
 		border-bottom: var(--border-default);
 		flex: 0;
@@ -141,10 +125,6 @@
 		top: 0;
 		z-index: var(--z-index-raised);
 		width: 100%;
-	}
-	.card-header-content {
-		display: flex;
-		gap: var(--spacing-sm);
 	}
 
 	.card-content-with-title {

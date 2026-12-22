@@ -24,6 +24,7 @@ describe("Toast", () => {
 
 		expect(body).toMatch(/class="toast(?:\s|")/);
 		expect(body).toContain('data-placement="top-end"');
+		expect(body).toContain('data-severity="default"');
 		expect(body).toContain("Saved");
 
 		const css = await rootCss();
@@ -43,5 +44,12 @@ describe("Toast", () => {
 		expect(dropdown).toBeLessThan(shell);
 		expect(shell).toBeLessThan(alert);
 		expect(alert).toBeLessThan(tooltip);
+	});
+
+	it("renders the shared severity tone", () => {
+		const children = createRawSnippet(() => ({ render: () => "<span>Failed</span>" }));
+		const { body } = render(Toast, { props: { children, severity: "error" } });
+
+		expect(body).toContain('data-severity="error"');
 	});
 });

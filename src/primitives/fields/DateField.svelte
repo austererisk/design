@@ -1,6 +1,6 @@
 <script lang="ts">
     import { DatePicker } from "bits-ui";
-    import type { FieldViewType, SeverityTypes } from '../../lib/types/ui.js';
+    import type { FieldViewType } from '../../lib/types/ui.js';
     import {
         findSupportedTimezone,
         timezoneStore,
@@ -57,10 +57,10 @@
          */
         allowPrevious?: boolean | undefined;
         calendarLabel?: string | undefined;
-        /** Field-level validation message (memory-bank/ui.md § Field Validation Errors). */
+        /** Field-level validation message. */
         error?: string | undefined;
         /** Text tone for the value — an overdue due date uses `error`. */
-        color?: SeverityTypes | undefined;
+        color?: "error" | undefined;
         /** Accessible name and tooltip for the icon-only calendar trigger. */
         triggerLabel?: string | undefined;
     };
@@ -77,7 +77,7 @@
         allowPrevious = true,
         calendarLabel = "Due date",
         error,
-        color = "default",
+        color,
         triggerLabel = "Open calendar",
     }: Props = $props();
 
@@ -356,8 +356,7 @@
             opacity: var(--opacity-hover);
         }
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 
@@ -377,8 +376,7 @@
         line-height: 1;
         font-variant-numeric: tabular-nums;
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 
@@ -402,8 +400,7 @@
         line-height: 1;
         min-height: 0;
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 
@@ -481,8 +478,7 @@
             color: var(--color-text-primary);
         }
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 
@@ -505,16 +501,14 @@
             opacity: var(--opacity-hover);
         }
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 
     .date-field-wrapper :global(button[data-segment="trigger"]) {
         all: unset;
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 </style>

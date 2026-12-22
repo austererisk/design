@@ -31,9 +31,7 @@
 
 <!-- Match {@link RadioGroup} item row layout; no row fill background -->
 <div
-	class="checkbox-row"
-	class:checked
-	class:full-width={fullWidth}
+	class={{ "checkbox-row": true, checked, "full-width": fullWidth }}
 	style:color
 >
 	<Checkbox.Root {id} bind:checked bind:indeterminate bind:ref {...restProps}>
@@ -125,8 +123,7 @@
 		border-radius: var(--border-radius);
 		color: var(--color-text-primary);
 		&:focus-visible {
-			outline: 2px solid var(--color-focus);
-			outline-offset: 2px;
+			border-color: var(--color-focus);
 		}
 	}
 

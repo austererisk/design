@@ -3,7 +3,7 @@
     import { Combobox, type WithoutChildrenOrChild, mergeProps } from "bits-ui";
     import DownIcon from "@tabler/icons-svelte-runes/icons/chevron-down";
     import CheckIcon from "@tabler/icons-svelte-runes/icons/check";
-    import type { UnpluginIcon } from '../../lib/types/ui.js';
+    import type { FieldViewType, UnpluginIcon } from '../../lib/types/ui.js';
     import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
     import Error from "../Error.svelte";
     import { keyboardOverlapPx } from "./keyboard-overlap.js";
@@ -21,8 +21,9 @@
         items?: ComboboxFieldItem[] | undefined;
         inputProps?: WithoutChildrenOrChild<Combobox.InputProps> | undefined;
         contentProps?: WithoutChildrenOrChild<Combobox.ContentProps> | undefined;
-        /** Field-level validation message (memory-bank/ui.md § Field Validation Errors). */
+        /** Field-level validation message. */
         error?: string | undefined;
+        view?: FieldViewType | undefined;
         /** Empty-result copy; defaults to English. Apps pass their translated string. */
         emptyLabel?: string | undefined;
         /** Accessible name and tooltip for the icon-only options trigger. */
@@ -47,6 +48,7 @@
         contentProps,
         type,
         error,
+        view = "form",
         emptyLabel = "No results found",
         triggerLabel = "Open options",
         onCreate,
@@ -227,7 +229,7 @@
         <Combobox.Input
             class="combobox-input"
             data-field
-            data-view="form"
+            data-view={view}
             {...mergedInputProps}
             aria-invalid={effectiveAriaInvalid}
             aria-describedby={effectiveAriaDescribedBy}
@@ -253,7 +255,7 @@
                         >
                             {#snippet children({ selected })}
                                 {#if item.icon}
-                                    {@const Icon = item.icon}
+                                    {const Icon = $derived(item.icon)}
                                     <Icon />
                                 {/if}
                                 <span class="combobox-item-label"
@@ -272,7 +274,6 @@
                             <Button
                                 label={`${createLabel} "${trimmedQuery}"`}
                                 variant="transparent"
-                                size="sm"
                                 alignLeft
                                 fullWidth
                                 onclick={() => void runCreate()}
@@ -305,14 +306,16 @@
         color: var(--color-text-primary);
         width: 100%;
         min-width: 0;
-        &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+        &[data-view="cell"] {
+            height: var(--height-row);
+        }
+        &[data-view="card"] {
+            height: var(--height-field-card);
         }
     }
 
     /* Beat shared `padding` shorthand so the chevron keeps room. */
-    :global(.combobox-input[data-field][data-view="form"]) {
+    :global(.combobox-input[data-field][data-view]) {
         padding-right: calc(
             var(--spacing-sm) + var(--icon-size-default) + var(--spacing-xs)
         );
@@ -335,9 +338,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
     }
 

@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { isActive } from '../../lib/helpers/isActive.js';
 	import type { WebsiteConfig } from '../../lib/types/configs.js';
+	import type { DropdownMenuItem } from '../../lib/types/ui.js';
 	import BurgerIcon from "@tabler/icons-svelte-runes/icons/menu-2";
-	import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
+	import DropdownMenu from "../../primitives/DropdownMenu.svelte";
 
 	type Props = {
 		config: WebsiteConfig;
@@ -11,47 +12,22 @@
 
 	const { config, currentPath = "" }: Props = $props();
 
-	let menuVisible = $state(false);
-	let menuContainer = $state<HTMLDivElement>();
-	let menuButton = $state<HTMLButtonElement>();
-
-	function closeMenu(restoreFocus = false) {
-		menuVisible = false;
-		if (restoreFocus) menuButton?.focus();
-	}
-
-	function handleKeydown(event: KeyboardEvent) {
-		if (event.key !== "Escape" || !menuVisible) return;
-		closeMenu(true);
-	}
-
-	function handlePointerDown(event: PointerEvent) {
-		if (!menuVisible) return;
-		const target = event.target;
-		if (!(target instanceof Node)) return;
-		if (menuContainer?.contains(target)) return;
-		closeMenu();
-	}
-
-	$effect(() => {
-		if (!menuVisible) return;
-		window.addEventListener("pointerdown", handlePointerDown, true);
-		return () => {
-			window.removeEventListener("pointerdown", handlePointerDown, true);
-		};
-	});
+	const menuItems = $derived<DropdownMenuItem[]>(
+		config.site.header.links.map((item) => ({
+			label: item.label,
+			href: item.href,
+			active: isActive(item.href, currentPath),
+		})),
+	);
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
-
-{#snippet navLink(item: { href: string; label: string }, onclick?: () => void)}
-	{@const active = isActive(item.href, currentPath)}
+{#snippet navLink(item: { href: string; label: string })}
+	{const active = $derived(isActive(item.href, currentPath))}
 	<a
 		href={item.href}
 		class="nav-link"
 		data-active={active || undefined}
 		aria-current={active ? "page" : undefined}
-		onclick={onclick || undefined}
 	>
 		{item.label}
 	</a>
@@ -63,38 +39,30 @@
 	{/each}
 </div>
 
-<div class="dropdown-menu" bind:this={menuContainer}>
-	<button
-		type="button"
-		onclick={() => (menuVisible = !menuVisible)}
-		class="menu-button"
-		bind:this={menuButton}
-		aria-expanded={menuVisible}
-		aria-label="Menu"
-		{@attach tooltip("Menu")}
-	>
-		<BurgerIcon />
-	</button>
-
-	{#if menuVisible}
-		<div class="dropdown-menu-content">
-			{#each config.site.header.links as item (item.href)}
-				{@render navLink(item, () => closeMenu())}
-			{/each}
-		</div>
-	{/if}
+<div class="dropdown-menu">
+	<DropdownMenu
+		items={menuItems}
+		triggerProps={{
+			icon: BurgerIcon,
+			label: "Menu",
+			variant: "icon",
+			hideLabel: true,
+		}}
+	/>
 </div>
 
 <style>
 	.nav-links {
 		display: flex;
 		gap: var(--spacing-sm);
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			display: none;
 		}
 	}
 
 	.nav-link {
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		text-decoration: none;
 		color: var(--color-text-secondary);
 		font-weight: var(--font-weight-medium);
@@ -102,6 +70,9 @@
 		font-size: var(--font-size-sm);
 		&:hover {
 			color: var(--color-text-primary);
+		}
+		&:focus-visible {
+			border-color: var(--color-focus);
 		}
 	}
 
@@ -115,40 +86,8 @@
 	.dropdown-menu {
 		position: relative;
 		z-index: var(--z-index-raised);
-		@media (min-width: 769px) {
+		@media screen and (min-width: 769px) {
 			display: none;
-		}
-	}
-
-	.dropdown-menu-content {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-lg);
-		position: absolute;
-		top: 100%;
-		right: 0;
-		background-color: var(--color-bg-modal);
-		padding: var(--spacing-md) var(--spacing-lg);
-		z-index: var(--z-index-dropdown);
-		border: var(--border-default);
-		border-radius: var(--border-radius);
-	}
-
-	button.menu-button {
-		all: unset;
-		box-sizing: border-box;
-		cursor: pointer;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-width: var(--height-button);
-		min-height: var(--height-button);
-		&:hover {
-			opacity: var(--opacity-hover);
-		}
-		&:focus-visible {
-			outline: 2px solid var(--color-focus);
-			outline-offset: 2px;
 		}
 	}
 </style>

@@ -15,7 +15,6 @@
 		 * Default false: seed a local draft once (blur-to-save). Parent must
 		 * remount (e.g. `{#key documentId}`) when the node changes — live
 		 * `value` echoes after mutate must not rewrite the input.
-		 * See memory-bank/ui.md § Mutate On Blur (Anti-Flicker).
 		 */
 		controlled?: boolean | undefined;
 		onblur?: ((e: Event) => void) | undefined;
@@ -32,7 +31,7 @@
 		autocomplete?: HTMLInputAttributes["autocomplete"] | undefined;
 		/** Input type; defaults to text. */
 		type?: HTMLInputAttributes["type"] | undefined;
-		/** Field-level validation message (memory-bank/ui.md § Field Validation Errors). */
+		/** Field-level validation message. */
 		error?: string | undefined;
 		[key: string]: unknown;
 	};
@@ -129,8 +128,7 @@
 		font-family: var(--font-family);
 		font-size: var(--font-size-md);
 		&:focus-visible {
-			outline: 2px solid var(--color-focus);
-			outline-offset: 2px;
+			border-color: var(--color-focus);
 		}
 
 		/* form / cell / focus chrome: styles/src/field.css */

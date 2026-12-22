@@ -2,7 +2,7 @@
 	import type { WebsiteConfig } from '../../lib/types/configs.js';
 	import HeaderLogo from "./HeaderLogo.svelte";
 	import ThemeToggle from "./ThemeToggleAction.svelte";
-	import MenuIcon from "@tabler/icons-svelte-runes/icons/menu";
+	import MenuIcon from "@tabler/icons-svelte-runes/icons/menu-2";
 	import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
 	import Button from "../../primitives/buttons/Button.svelte";
 	import type { SearchIndexItem } from '../../lib/types/search.js';
@@ -48,7 +48,7 @@
 			<DocsSearch {searchIndex} />
 			{#if config.site.header.buttons}
 				{#each config.site.header.buttons as button (button.href)}
-					{@const safeIcon = sanitizeSvgMarkup(button.icon)}
+					{const safeIcon = $derived(sanitizeSvgMarkup(button.icon))}
 					<Button
 						label={button.label}
 						href={button.href}
@@ -88,7 +88,7 @@
 		z-index: var(--z-index-shell);
 
 		/* Mobile */
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			width: 100vw;
 		}
 	}

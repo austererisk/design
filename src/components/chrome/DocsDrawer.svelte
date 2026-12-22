@@ -4,7 +4,7 @@
   import type { WebsiteConfig } from '../../lib/types/configs.js';
   import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
   import CloseIcon from "@tabler/icons-svelte-runes/icons/x";
-  import { trapTabKey } from "../../lib/helpers/focusTrap.js";
+  import Drawer from "./Drawer.svelte";
 
   type Props = {
     config: WebsiteConfig;
@@ -14,48 +14,14 @@
   };
 
   const { config, open = false, onClose, currentPath = "" }: Props = $props();
-
-  let drawer = $state<HTMLElement | null>(null);
-  let previouslyFocused: HTMLElement | null = null;
-  let wasOpen = false;
-
-  $effect(() => {
-    if (open) {
-      if (!wasOpen) {
-        previouslyFocused =
-          document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        wasOpen = true;
-        drawer?.querySelector<HTMLElement>("a[href], button")?.focus();
-      }
-    } else if (wasOpen) {
-      wasOpen = false;
-      const target = previouslyFocused;
-      previouslyFocused = null;
-      if (target?.isConnected) target.focus();
-    }
-  });
-
-  function handleKeydown(event: KeyboardEvent) {
-    if (!open) return;
-    if (event.key === "Tab" && drawer) {
-      trapTabKey(event, drawer);
-      return;
-    }
-    if (event.key === "Escape") {
-      event.preventDefault();
-      onClose?.();
-    }
-  }
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
-
-<nav
+<Drawer
+  {open}
   id="docs-drawer"
-  class={["drawer", "no-print", "v-stack"]}
-  hidden={!open}
-  inert={!open}
-  bind:this={drawer}
+  label="Documentation menu"
+  variant="full"
+  onClose={() => onClose?.()}
 >
   <div class="drawer-close-button-wrapper">
     <ButtonAction
@@ -77,7 +43,7 @@
       </div>
     {/if}
   </div>
-</nav>
+</Drawer>
 
 <style>
   .drawer-close-button-wrapper {
@@ -85,18 +51,6 @@
     right: var(--spacing-md);
     top: var(--spacing-md);
     z-index: var(--z-index-raised);
-  }
-
-  nav.drawer {
-    position: fixed;
-    pointer-events: auto;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100vw;
-    background-color: var(--color-bg-primary);
-    z-index: var(--z-index-shell);
   }
 
   .drawer-content {

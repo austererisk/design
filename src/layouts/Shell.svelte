@@ -386,7 +386,7 @@
 			"footer";
 	}
 
-	@media (max-width: 1024px) {
+	@media screen and (max-width: 1024px) {
 		.shell[data-variant="dashboard"] {
 			grid-template-rows:
 				calc(var(--height-header) + env(safe-area-inset-top, 0px))

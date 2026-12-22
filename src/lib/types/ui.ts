@@ -7,8 +7,7 @@ export type ButtonVariant =
 	| "default"
 	| "transparent"
 	| "text"
-	| "primary"
-	| "error";
+	| "primary";
 
 export type SeverityTypes =
 	| "default"
@@ -16,6 +15,8 @@ export type SeverityTypes =
 	| "error"
 	| "warning"
 	| "success";
+
+export type AlertVariant = SeverityTypes | "confirmation";
 
 export type NavLinkProps = {
   active?: boolean | undefined;
@@ -90,6 +91,8 @@ export type DropdownMenuItem = {
   label: string;
   description?: string | undefined;
   icon?: UnpluginIcon | undefined;
+  href?: string | undefined;
+  active?: boolean | undefined;
   onclick?: (() => void) | undefined;
   disabled?: boolean | undefined;
   severity?: SeverityTypes | undefined;

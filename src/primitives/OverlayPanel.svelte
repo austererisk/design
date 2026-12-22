@@ -35,7 +35,7 @@
 		bottom: var(--spacing-md);
 	}
 
-	@media (max-width: 1024px) {
+	@media screen and (max-width: 1024px) {
 		.overlay-panel[data-placement="bottom-end"] {
 			bottom: calc(var(--height-footer) + env(safe-area-inset-bottom, 0px) + var(--spacing-md));
 			max-height: calc(

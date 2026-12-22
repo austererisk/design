@@ -39,11 +39,6 @@
 		min-height: 100%;
 	}
 
-	.main-column:focus-visible {
-		outline: 2px solid var(--color-focus);
-		outline-offset: -2px;
-	}
-
 	.site-main {
 		flex: 1 0 auto;
 		padding-top: var(--spacing-2xl);

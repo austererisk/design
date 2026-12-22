@@ -2,6 +2,7 @@
 	import type { HTMLInputAttributes } from "svelte/elements";
 	import type { FieldViewType } from "../../lib/types/ui.js";
 	import Error from "../Error.svelte";
+	import ColorSwatch from "../../components/ColorSwatch.svelte";
 
 	type Props = {
 		name: string;
@@ -72,17 +73,12 @@
 
 <div class="color-field-group">
 	<div
-		class="color-field"
-		class:empty={!selectedColor}
+		class={["color-field", !selectedColor && "empty"]}
 		data-field
 		data-view={view}
 		data-invalid={error ? "true" : undefined}
 	>
-		<span
-			class="color-field-swatch"
-			style:background-color={currentColor}
-			aria-hidden="true"
-		></span>
+		<ColorSwatch color={currentColor} size={20} aria-hidden="true" />
 		<span class="color-field-value">{currentColor}</span>
 		<input
 			{...restProps}
@@ -123,14 +119,6 @@
 		cursor: pointer;
 	}
 
-	.color-field-swatch {
-		width: 20px;
-		height: 20px;
-		border: var(--border-default);
-		border-radius: 50%;
-		flex-shrink: 0;
-	}
-
 	.color-field-value {
 		color: var(--color-text-primary);
 		font-variant-numeric: tabular-nums;
@@ -161,8 +149,7 @@
 	}
 
 	.color-field:focus-within {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 2px;
+		border-color: var(--color-focus);
 	}
 
 	.color-field[data-view="form"] {

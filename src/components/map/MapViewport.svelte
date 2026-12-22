@@ -66,7 +66,6 @@
 
 	.map-viewport :global(.maplibregl-ctrl-attrib-button:focus),
 	.map-viewport :global(.maplibregl-ctrl-attrib-button:focus-visible) {
-		outline: 2px solid var(--color-focus);
-		outline-offset: 2px;
+		border-color: var(--color-focus);
 	}
 </style>

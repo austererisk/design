@@ -8,60 +8,11 @@
     }
 
     /*
-     * Spacing / type tokens live in `@media screen` breakpoint sheets.
-     * Print would otherwise leave `--spacing-*`, `--font-size-*` and height
-     * tokens unset, so component `padding` / `gap` / `calc(...)` become
-     * invalid. Values match `breakpoint-desktop.css` where screen tokens are
-     * missing in print.
+     * Print token overrides live beside their sources:
+     * - display font sizes in root.css
+     * - desktop spacing/height scale in breakpoint-desktop.css
+     * - fixed paper palette in theme-light.css
      */
-    /*
-     * `html` always carries `data-theme`, and `:root[data-theme='dark']`
-     * outranks a plain `:root` override, so the colour tokens below need
-     * `!important` or dark mode prints its near-white text on white paper.
-     * Every theme colour token is overridden so dark severity, hover, action,
-     * tooltip, overlay and scrollbar values never leak onto paper.
-     */
-    :root {
-        --font-size-lg: 1.2rem;
-        --font-size-xl: 1.425rem;
-        --font-size-2xl: 1.5rem;
-        --font-size-3xl: 1.75rem;
-        --font-size-4xl: 2rem;
-        --spacing-xs: 4px;
-        --spacing-sm: 10px;
-        --spacing-md: 18px;
-        --spacing-lg: 26px;
-        --spacing-xl: 34px;
-        --spacing-2xl: 46px;
-        --height-breadcrumbs: 42px;
-        --height-field: 36px;
-        --height-row: 32px;
-        --height-navlink: 30px;
-        --padding-sidebar: var(--spacing-md) var(--spacing-sm);
-
-        /* Paper palette (fixed light theme). */
-        --color-bg-primary: #ffffff !important;
-        --color-bg-hover: #f2f2f2 !important;
-        --color-bg-secondary: #ffffff !important;
-        --color-bg-modal: #ffffff !important;
-        --color-overlay: transparent !important;
-        --color-bg-action: #e8e8e8 !important;
-        --color-bg-tooltip: #dcdcdc !important;
-        --color-border: #c0c0c0 !important;
-        --scrollbar-thumb: #767676 !important;
-        --scrollbar-track: #eeeeee !important;
-        --color-text-primary: #000000 !important;
-        --color-text-secondary: #333333 !important;
-        --color-text-link: #000000 !important;
-        --color-text-success: #1f7a32 !important;
-        --color-bg-success: #eef8ee !important;
-        --color-text-info: #005ff2 !important;
-        --color-bg-info: #f0f7ff !important;
-        --color-text-warning: #a54f00 !important;
-        --color-bg-warning: #fff6df !important;
-        --color-text-error: #c0262f !important;
-        --color-bg-error: #ffeeef !important;
-    }
 
     .no-print {
         display: none !important;

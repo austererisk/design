@@ -95,6 +95,7 @@
         display: inline-flex;
         justify-content: center;
         align-items: center;
+        border: var(--border-width) solid transparent;
         border-radius: var(--border-radius);
         cursor: pointer;
         text-decoration: none;
@@ -104,8 +105,7 @@
             opacity: var(--opacity-hover);
         }
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
         &[data-active="true"] {
             background-color: var(--color-bg-hover);

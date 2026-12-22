@@ -55,7 +55,7 @@
 		height: auto;
 	}
 
-	@media (max-width: 768px) {
+	@media screen and (max-width: 768px) {
 		.association {
 			flex: 0 1 calc(50% - var(--spacing-sm));
 			max-width: calc(50% - var(--spacing-sm));

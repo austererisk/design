@@ -46,7 +46,7 @@
 		margin-bottom: var(--spacing-sm);
 	}
 
-	@media (max-width: 768px) {
+	@media screen and (max-width: 768px) {
 		.page-header-icon,
 		.page-header h1 {
 			font-size: var(--font-size-2xl);

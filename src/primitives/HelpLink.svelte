@@ -1,4 +1,5 @@
 <script lang="ts">
+	import HelpCircleIcon from "@tabler/icons-svelte-runes/icons/help-circle";
 	import { openHelpDoc } from '../lib/store/help.svelte.js';
 	import { tooltip } from '../lib/helpers/tooltip.svelte.js';
 
@@ -36,7 +37,7 @@
 	{@attach tooltip(label)}
 	onclick={handleClick}
 >
-	<span class="help-mark" aria-hidden="true"><span class="help-glyph">?</span></span>
+	<HelpCircleIcon aria-hidden="true" />
 </button>
 
 <style>
@@ -47,38 +48,20 @@
 		align-items: center;
 		justify-content: center;
 		gap: var(--gap-button);
-		color: color-mix(
-			in srgb,
-			var(--color-text-secondary) 62%,
-			var(--color-bg-secondary)
-		);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
+		color: var(--color-text-secondary);
 		flex-shrink: 0;
 		cursor: pointer;
 		font-family: var(--font-family);
 		font-weight: var(--font-weight-medium);
 		&:focus-visible {
-			outline: 2px solid var(--color-focus);
-			outline-offset: 2px;
+			border-color: var(--color-focus);
 		}
 	}
 
 	.help-link:hover {
-		color: var(--color-text-secondary);
-	}
-
-	.help-mark {
-		display: grid;
-		place-items: center;
-		box-sizing: border-box;
-		border-radius: 50%;
-		border: var(--border-width-thin) solid currentColor;
-		line-height: 0;
-		flex-shrink: 0;
-	}
-
-	.help-glyph {
-		line-height: 1;
-		translate: 0 -0.03em;
+		opacity: var(--opacity-hover);
 	}
 
 	.help-link[data-variant="icon"] {
@@ -91,29 +74,13 @@
 		min-height: auto;
 	}
 
-	.help-link[data-size="compact"] {
-		font-size: var(--font-size-sm);
-	}
-
-	.help-link[data-size="compact"] .help-mark {
+	.help-link[data-size="compact"] :global(svg) {
 		width: calc(var(--icon-size-default) * 0.72);
 		height: calc(var(--icon-size-default) * 0.72);
 	}
 
-	.help-link[data-size="compact"] .help-glyph {
-		font-size: calc(var(--icon-size-default) * 0.44);
-	}
-
-	.help-link[data-size="default"] {
-		font-size: var(--font-size-button);
-	}
-
-	.help-link[data-size="default"] .help-mark {
+	.help-link[data-size="default"] :global(svg) {
 		width: calc(var(--icon-size-button) * 0.85);
 		height: calc(var(--icon-size-button) * 0.85);
-	}
-
-	.help-link[data-size="default"] .help-glyph {
-		font-size: calc(var(--icon-size-button) * 0.5);
 	}
 </style>

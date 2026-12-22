@@ -157,15 +157,18 @@ Shared dialog, breadcrumb and settings building blocks:
 dialog title. `ConfirmDialog` adds the shared error slot and Cancel / confirm
 actions. `SettingsPage` owns the full-width settings column; `SettingsSection`
 renders a full-width section with a bottom border, header copy, an optional
-action snippet, and optional content. `SettingsNav` uses `NavLink`.
+action snippet, and optional content. `SettingsSection`, `Card` and
+`TitleDescriptionIcon` share `TitleDescriptionHeader` for the title,
+description and action row. `SettingsNav` uses `NavLink`.
 `DropdownMenu` accepts an optional `trigger` snippet when a menu needs custom
 trigger content, and `triggerProps.class` applies a class to the trigger.
 
 Dashboard chrome and overlays are shared too: `DashboardHeader`, `Sidebar`,
-`SecondaryPanel`, `MobileNav`, `PageTree`, `PageBanner`, `Toast`,
+`SecondaryPanel`, `MobileNav`, `Drawer`, `PageTree`, `PageBanner`, `Toast`,
 `OverlayPanel`, and the `components/map/*` viewport, overlay, feature list,
 and status primitives. `Shell` owns the dashboard secondary column and the
-mobile secondary pane, including the close control.
+mobile secondary pane, including the close control. `Toast` accepts the shared
+severity tones; the alert stack adds the `confirmation` variant.
 
 ## Scripts
 

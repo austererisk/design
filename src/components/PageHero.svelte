@@ -22,7 +22,7 @@
 		display: flex;
 		gap: var(--spacing-xl);
 
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			flex-direction: column;
 		}
 	}
@@ -56,7 +56,7 @@
 		height: auto;
 		max-width: 250px;
 		width: 100%;
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			max-width: 100%;
 		}
 	}

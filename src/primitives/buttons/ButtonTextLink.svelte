@@ -79,6 +79,8 @@
 	.common {
 		all: unset;
 		box-sizing: border-box;
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		color: var(--color-text-secondary);
 		display: inline-flex;
 		align-items: center;
@@ -89,8 +91,7 @@
 			color: var(--color-text-primary);
 		}
 		&:focus-visible {
-			outline: 2px solid var(--color-focus);
-			outline-offset: 2px;
+			border-color: var(--color-focus);
 		}
 	}
 </style>

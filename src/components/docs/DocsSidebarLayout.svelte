@@ -46,7 +46,7 @@
 		display: flex;
 		gap: var(--spacing-2xl);
 
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			flex-direction: column;
 		}
 	}
@@ -58,7 +58,7 @@
 
 		/* Stacked layout: the drawer width would leave dead space beside the
 		   nav at phone widths, so fill the content column instead. */
-		@media (max-width: 768px) {
+		@media screen and (max-width: 768px) {
 			width: 100%;
 		}
 	}

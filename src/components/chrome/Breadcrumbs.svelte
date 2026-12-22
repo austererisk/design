@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { Breadcrumb } from "../../lib/types/ui.js";
-	import DotsIcon from "@tabler/icons-svelte-runes/icons/dots";
-	import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
+	import type { Breadcrumb, DropdownMenuItem } from "../../lib/types/ui.js";
+	import DotsVerticalIcon from "@tabler/icons-svelte-runes/icons/dots-vertical";
+	import DropdownMenu from "../../primitives/DropdownMenu.svelte";
 
 	type Props = {
 		/** Full trail, including the app's home crumb. */
@@ -22,10 +22,6 @@
 	const currentCrumb = $derived(displayTrail[displayTrail.length - 1]);
 	const collapseAncestors = $derived(ancestors.length > 1);
 
-	let overflowOpen = $state(false);
-	let overflowRef = $state<HTMLElement>();
-	let overflowButton = $state<HTMLButtonElement>();
-
 	function isSafeHref(url: string | undefined): url is string {
 		if (!url) return false;
 		const compact = url.replace(/[\u0000-\u001F\u007F\s]+/g, "");
@@ -33,38 +29,18 @@
 		return !/^(?:javascript|data|vbscript|file):/i.test(compact);
 	}
 
-	function closeOverflow(restoreFocus = false) {
-		overflowOpen = false;
-		if (restoreFocus) overflowButton?.focus();
-	}
-
-	$effect(() => {
-		if (!overflowOpen) return;
-
-		function handlePointerDown(event: PointerEvent) {
-			const target = event.target;
-			if (!(target instanceof Node)) return;
-			if (overflowRef?.contains(target)) return;
-			closeOverflow();
-		}
-
-		function handleKeydown(event: KeyboardEvent) {
-			if (event.key !== "Escape") return;
-			closeOverflow(true);
-		}
-
-		window.addEventListener("pointerdown", handlePointerDown, true);
-		window.addEventListener("keydown", handleKeydown);
-		return () => {
-			window.removeEventListener("pointerdown", handlePointerDown, true);
-			window.removeEventListener("keydown", handleKeydown);
-		};
-	});
+	const overflowItems = $derived<DropdownMenuItem[]>(
+		ancestors.map((crumb) => ({
+			label: crumb.label,
+			icon: crumb.icon,
+			href: isSafeHref(crumb.url) ? crumb.url : undefined,
+		})),
+	);
 </script>
 
 {#snippet crumbContent(crumb: Breadcrumb)}
 	{#if crumb.icon}
-		{@const Icon = crumb.icon}
+		{const Icon = $derived(crumb.icon)}
 		<span class="breadcrumb-icon"><Icon aria-hidden="true" /></span>
 	{:else}
 		{crumb.label}
@@ -89,56 +65,17 @@
 	<div class="breadcrumbs no-print">
 		<nav class="breadcrumb-trail" aria-label={ariaLabel}>
 			{#if collapseAncestors}
-				<span class="breadcrumb-collapsed" bind:this={overflowRef}>
+				<span class="breadcrumb-collapsed">
 					<span class="separator" aria-hidden="true">/</span>
-					<div class="breadcrumb-overflow">
-						<button
-							bind:this={overflowButton}
-							type="button"
-							class="breadcrumb-overflow-trigger"
-							data-dropdown-menu-trigger
-							data-variant="icon"
-							aria-label="More breadcrumbs"
-							aria-haspopup="true"
-							aria-expanded={overflowOpen}
-							aria-controls="breadcrumb-overflow-menu"
-							{@attach tooltip("More breadcrumbs")}
-							onclick={() => (overflowOpen = !overflowOpen)}
-						>
-							<DotsIcon aria-hidden="true" />
-						</button>
-						{#if overflowOpen}
-							<div
-								id="breadcrumb-overflow-menu"
-								class="menu-content breadcrumb-overflow-menu"
-								data-state="open"
-							>
-								{#each ancestors as crumb, i (crumb.url ?? `${crumb.label}-${i}`)}
-									{#if isSafeHref(crumb.url)}
-										<a
-											class="menu-item"
-											href={crumb.url}
-											onclick={() => closeOverflow()}
-										>
-											{#if crumb.icon}
-												{@const Icon = crumb.icon}
-												<Icon aria-hidden="true" />
-											{/if}
-											<span>{crumb.label}</span>
-										</a>
-									{:else}
-										<span class="menu-item breadcrumb-menu-static">
-											{#if crumb.icon}
-												{@const Icon = crumb.icon}
-												<Icon aria-hidden="true" />
-											{/if}
-											<span>{crumb.label}</span>
-										</span>
-									{/if}
-								{/each}
-							</div>
-						{/if}
-					</div>
+					<DropdownMenu
+						items={overflowItems}
+						triggerProps={{
+							icon: DotsVerticalIcon,
+							label: "More breadcrumbs",
+							variant: "icon",
+							hideLabel: true,
+						}}
+					/>
 				</span>
 				<span class="breadcrumb-expanded">
 					{#each ancestors as crumb, i (crumb.url ?? `${crumb.label}-${i}`)}
@@ -260,27 +197,11 @@
 		gap: var(--spacing-sm);
 	}
 
-	.breadcrumb-overflow {
-		position: relative;
-	}
-
-	.breadcrumb-overflow-menu {
-		position: absolute;
-		top: calc(100% + var(--spacing-xs));
-		left: 0;
-		z-index: var(--z-index-dropdown);
-		min-width: 12rem;
-	}
-
-	.breadcrumb-menu-static {
-		cursor: default;
-	}
-
 	.breadcrumb-expanded {
 		display: contents;
 	}
 
-	@media (max-width: 768px) {
+	@media screen and (max-width: 768px) {
 		.breadcrumb-collapsed {
 			display: flex;
 		}

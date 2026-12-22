@@ -32,7 +32,7 @@
 		fullWidth?: boolean | undefined;
 		/** Forwarded to bits-ui Select.Root for form submission. */
 		name?: string | undefined;
-		/** Field-level validation message (memory-bank/ui.md § Field Validation Errors). */
+		/** Field-level validation message. */
 		error?: string | undefined;
 		/** Id for the trigger, when a sibling `<label for>` names it. */
 		id?: string | undefined;
@@ -212,8 +212,7 @@
 		width: 100%;
 		min-width: 12em;
 		&:focus-visible {
-			outline: 2px solid var(--color-focus);
-			outline-offset: 2px;
+			border-color: var(--color-focus);
 		}
 		/* form / cell / focus chrome: styles/src/field.css */
 		&[data-view="form"] {

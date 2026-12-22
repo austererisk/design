@@ -79,7 +79,7 @@
                 disabled={item.disabled}
             >
                 {#if item.icon}
-                    {@const Icon = item.icon}
+                    {const Icon = $derived(item.icon)}
                     <Icon />
                 {/if}
                 {@render renderItemContent(item)}
@@ -100,12 +100,32 @@
                 </DropdownMenu.SubContent>
             </DropdownMenu.Portal>
         </DropdownMenu.Sub>
+    {:else if item.href}
+        <DropdownMenu.Item
+            textValue={item.label}
+            disabled={item.disabled}
+            aria-current={item.active ? "page" : undefined}
+            {...item.onclick ? { onSelect: item.onclick } : {}}
+            {...item.severity !== undefined ? { "data-severity": item.severity } : {}}
+            {...item.active ? { "data-active": "true" } : {}}
+        >
+            {#snippet child({ props })}
+                <a {...props} href={item.href}>
+                    {#if item.icon}
+                        {@render renderItemIcon(item.icon)}
+                    {/if}
+                    {@render renderItemContent(item)}
+                </a>
+            {/snippet}
+        </DropdownMenu.Item>
     {:else}
         <DropdownMenu.Item
             textValue={item.label}
             disabled={item.disabled}
+            aria-current={item.active ? "page" : undefined}
             {...item.onclick ? { onSelect: item.onclick } : {}}
             {...item.severity !== undefined ? { "data-severity": item.severity } : {}}
+            {...item.active ? { "data-active": "true" } : {}}
         >
             {#if item.icon}
                 {@render renderItemIcon(item.icon)}
@@ -129,7 +149,7 @@
             {@render trigger()}
         {:else}
             {#if triggerProps.icon}
-                {@const Icon = triggerProps.icon}
+                {const Icon = $derived(triggerProps.icon)}
                 <Icon />
             {/if}
             {#if !triggerProps.hideLabel}

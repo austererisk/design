@@ -4,11 +4,10 @@
     import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
     import type { SeverityTypes } from '../../lib/types/ui.js';
     import type { UnpluginIcon } from '../../lib/types/ui.js';
-    import HelpIcon from "@tabler/icons-svelte-runes/icons/help";
 
     type Props = Omit<HTMLAttributes<HTMLElement>, "onclick"> & {
         label: string;
-        icon?: UnpluginIcon | undefined;
+        icon: UnpluginIcon;
         href?: string | undefined;
         disabled?: boolean | undefined;
         severity?: SeverityTypes | undefined;
@@ -17,7 +16,7 @@
 
     const {
         label,
-        icon: Icon = HelpIcon,
+        icon: Icon,
         href,
         onclick,
         disabled = false,
@@ -76,6 +75,8 @@
         justify-content: center;
         align-items: center;
         gap: var(--gap-button);
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         padding: var(--spacing-xs);
         font-size: var(--font-size-button);
         font-weight: var(--font-weight-medium);
@@ -90,8 +91,7 @@
             opacity: var(--opacity-hover);
         }
         &:focus-visible {
-            outline: 2px solid var(--color-focus);
-            outline-offset: 2px;
+            border-color: var(--color-focus);
         }
         &:active {
             opacity: var(--opacity-hover);
