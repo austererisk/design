@@ -51,9 +51,7 @@
 			{:else}
 				<a
 					href="#{heading.id}"
-					class="toc-link"
-					class:toc-child-link={heading.level !== undefined &&
-						heading.level > 2}
+					class={["toc-link", heading.level !== undefined && heading.level > 2 && "toc-child-link"]}
 					style:padding-inline-start={flatIndentStyle(heading.level)}
 				>
 					{headingLabel(heading)}

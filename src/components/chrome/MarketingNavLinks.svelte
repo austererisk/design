@@ -12,7 +12,7 @@
 
 <div class="nav-links">
 	{#each config.site.header.links as item (item.href)}
-		{@const active = isActive(item.href, currentPath)}
+		{const active = $derived(isActive(item.href, currentPath))}
 		<a
 			href={item.href}
 			class="nav-link"

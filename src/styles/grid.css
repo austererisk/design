@@ -13,99 +13,99 @@
 }
 
 .child-span-12 {
-    grid-column: span 12;
+    grid-column: span 12 !important;
 
     /* Collapse only in the narrowest form lane (e.g. Aside compact ~400px).
 	   Middle (~800px) and expanded asides stay above this so span-6 tiles. */
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-11 {
-    grid-column: span 11;
+    grid-column: span 11 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-10 {
-    grid-column: span 10;
+    grid-column: span 10 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-9 {
-    grid-column: span 9;
+    grid-column: span 9 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-8 {
-    grid-column: span 8;
+    grid-column: span 8 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-7 {
-    grid-column: span 7;
+    grid-column: span 7 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-6 {
-    grid-column: span 6;
+    grid-column: span 6 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-5 {
-    grid-column: span 5;
+    grid-column: span 5 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-4 {
-    grid-column: span 4;
+    grid-column: span 4 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-3 {
-    grid-column: span 3;
+    grid-column: span 3 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-2 {
-    grid-column: span 2;
+    grid-column: span 2 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }
 
 .child-span-1 {
-    grid-column: span 1;
+    grid-column: span 1 !important;
 
     @container grid (max-width: 480px) {
-        grid-column: span 12;
+        grid-column: span 12 !important;
     }
 }

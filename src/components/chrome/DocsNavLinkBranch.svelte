@@ -34,15 +34,14 @@
 </script>
 
 {#if link.children?.length}
-	{@const expanded = isLinkExpanded(link)}
-	{@const toggleLabel = `${expanded ? 'Collapse' : 'Expand'} ${link.label}`}
+	{const expanded = $derived(isLinkExpanded(link))}
+	{const toggleLabel = $derived(`${expanded ? 'Collapse' : 'Expand'} ${link.label}`)}
 	<div class="nav-branch">
 		<div class="parent-row">
 			<a
 				href={link.href}
 				data-active={isActive(link.href, currentPath, true)}
-				class:parent={depth === 0}
-				class:child={depth > 0}
+				class={{ parent: depth === 0, child: depth > 0 }}
 				style:--depth={depth}
 				target={link.newTab ? "_blank" : undefined}
 				rel={link.newTab ? "noopener noreferrer" : undefined}
@@ -52,8 +51,7 @@
 			</a>
 			<button
 				type="button"
-				class="expand-toggle"
-				class:expanded
+				class={["expand-toggle", expanded && "expanded"]}
 				aria-expanded={expanded}
 				aria-label={toggleLabel}
 				{@attach tooltip(toggleLabel)}
@@ -74,8 +72,7 @@
 	<a
 		href={link.href}
 		data-active={isActive(link.href, currentPath, true)}
-		class:parent={depth === 0}
-		class:child={depth > 0}
+		class={{ parent: depth === 0, child: depth > 0 }}
 		style:--depth={depth}
 		target={link.newTab ? "_blank" : undefined}
 		rel={link.newTab ? "noopener noreferrer" : undefined}

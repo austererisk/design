@@ -17,7 +17,7 @@
 	const { config, onclick, currentPath = "", drawerLayout = false }: Props = $props();
 </script>
 
-<div class="v-stack-sm" class:drawer-layout={drawerLayout}>
+<div class={["v-stack-sm", drawerLayout && "drawer-layout"]}>
 	<a href="/" data-active={isActive("/", currentPath)}>Home</a>
 	{#if config.site.sidebar?.links}
 		{#each config.site.sidebar.links as link (link.href)}

@@ -90,7 +90,7 @@
 			}}
 		/>
 	{:else if icon}
-		{@const Icon = icon}
+		{const Icon = $derived(icon)}
 		<span class="avatar-fallback avatar-icon" aria-hidden="true">
 			<Icon />
 		</span>
