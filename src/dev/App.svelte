@@ -12,6 +12,8 @@
 	import TableRow from '../primitives/table/TableRow.svelte';
 	import TextField from '../primitives/fields/TextField.svelte';
 	import PageHeader from '../components/PageHeader.svelte';
+	import DataList from '../components/DataList.svelte';
+	import IconUser from '@tabler/icons-svelte-runes/icons/user';
 
 	let name = $state('');
 	let role = $state('member');
@@ -30,6 +32,7 @@
 		<nav class="demo-nav">
 			<a href="#overview">Overview</a>
 			<a href="#table">Table</a>
+			<a href="#datalist">DataList</a>
 		</nav>
 	{/snippet}
 	{#snippet main()}
@@ -50,6 +53,19 @@
 						<CheckBox bind:checked labelText="Enabled" />
 						<Button label="Save" variant="primary" />
 					</div>
+				</Card>
+				<Card title="DataList">
+					<DataList
+						items={[
+							{
+								id: 'record-a',
+								properties: [
+									{ value: name || 'Ada', size: 'md', weight: 'semibold' },
+									{ label: 'Role', value: role, icon: IconUser }
+								]
+							}
+						]}
+					/>
 				</Card>
 				<Card title="Table">
 					<Table>

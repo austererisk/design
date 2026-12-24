@@ -177,10 +177,12 @@
 
 	.shell > :global([data-region="banner"]) {
 		grid-area: banner;
+		view-transition-name: app-banner;
 	}
 
 	.shell > :global([data-region="breadcrumbs"]) {
 		grid-area: breadcrumbs;
+		view-transition-name: app-breadcrumbs;
 	}
 
 	.shell > :global([data-region="sidebar"]) {
@@ -189,14 +191,17 @@
 
 	.shell > :global([data-region="secondary"]) {
 		grid-area: secondary;
+		view-transition-name: app-secondary;
 	}
 
 	.shell > :global([data-region="main"]) {
 		grid-area: main;
+		view-transition-name: app-main;
 	}
 
 	.shell > :global([data-region="toc"]) {
 		grid-area: toc;
+		view-transition-name: app-toc;
 	}
 
 	.shell > :global([data-region="footer"]) {

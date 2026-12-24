@@ -49,6 +49,12 @@
 	color: var(--color-text-secondary);
 }
 
+/* Loading hints are transient and stay bare: no surface, secondary copy. */
+.message-block[data-severity="default"][data-loading="true"] {
+	background-color: transparent;
+	color: var(--color-text-secondary);
+}
+
 .alert[data-severity="default"],
 .alert[data-severity="confirmation"],
 :is(button, a)[data-variant="default"][data-severity="default"] {

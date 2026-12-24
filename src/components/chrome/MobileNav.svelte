@@ -40,6 +40,9 @@
 		onNavigate
 	}: Props = $props();
 
+	const barItemIds = $derived(new Set(barItems.map((item) => item.id)));
+	const drawerItems = $derived(items.filter((item) => !barItemIds.has(item.id)));
+
 	let navButton = $state<HTMLButtonElement | null>(null);
 	let sectionButton = $state<HTMLButtonElement | null>(null);
 
@@ -160,7 +163,7 @@
 	<div class="mobile-drawer-sheet">
 		<div class="mobile-drawer-nav">
 			<div class="mobile-nav-grid">
-				{#each items as item (item.id)}
+				{#each drawerItems as item (item.id)}
 					{const Icon = $derived(item.icon)}
 					<a
 						href={item.href}

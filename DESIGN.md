@@ -43,8 +43,10 @@ Consume the package through its public exports. Use relative imports inside
 - Use named spacing tokens or the stack utilities for layout rhythm.
 - Content text (body, data, controls and interactables) is 14px across
   breakpoints. Use heading/subheading display tokens for 16px and larger; do not
-  scale content text up. Change shared type scale through tokens, not local
-  component sizes.
+  scale content text up. Chrome metadata such as version labels may use the
+  shared `2xs` token. A `DataList` value may use only the shared `sm` or `md` font-size
+  tokens. Change shared
+  type scale through tokens, not local component sizes.
 - Semantic headings use the shared heading scale tokens. Keep heading levels in
   order and do not set local heading sizes in app components. Shared header
   variants own the display scale: use `PageHeader` for page titles, `PageHero`
@@ -190,6 +192,8 @@ Edit in place on blur, check or change; an explicit Save form is the exception.
 Use `MessageBlock` for persistent in-page copy: empty states, permission notices,
 loading hints and state-explaining errors.
 
+- Loading hints stay bare: no surface or background, secondary text colour and
+  centred in the available space by their parent layout.
 - Use a title only for a real heading; severity already conveys tone. Notice
   actions are text-only.
 - Size message blocks to their content unless they sit in a form row, where
@@ -225,6 +229,19 @@ buttons. Do not invent local severity colours.
 - A field error describes input to fix. A value colour tones only that value
   and is independent of severity.
 
+## Lists
+
+- Use `DataList` for record lists without columns. Items stack vertically and
+  adapt to mobile, desktop and narrow containers such as Kanban cards.
+- Each item contains properties. Property props use shared tokens:
+  `weight` maps to font-weight tokens, `size` accepts only `sm` and `md`, and
+  `color` maps to severity text tokens for text and icon colour.
+- Pass Tabler icons through `icon`; icons render in front of the value and
+  inherit its colour. Use `component` to replace plain value text with a custom
+  Svelte component.
+- Keep app field names, status maps and field filtering out of `DataList`. Apps
+  build items from their own data layer.
+
 ## Tables
 
 - Put actions first as an icon-only shared table action control with a tooltip.
@@ -249,6 +266,8 @@ buttons. Do not invent local severity colours.
   `Drawer` primitive: a native `<dialog>` opened with `show()`, so surrounding
   shell chrome stays interactive, with focus movement, trapping and restoration
   handled in one place.
+- The `MobileNav` drawer omits items already shown in the bottom bar, so each
+  destination appears once.
 
 ## Breakpoints
 
@@ -260,6 +279,9 @@ print uses `@media print`.
 
 - Prefer shared transition helpers and motion tokens. Respect reduced-motion
   preferences and avoid inventing new durations.
+- `Shell` names route regions for document view transitions, so only main,
+  secondary, breadcrumb, banner and toc content crossfade while persistent
+  header, sidebar, footer and navigation chrome stay still.
 - Never transition colours on hover; colour changes are immediate. Animate
   opacity, transform or size instead.
 - Collapsible content keeps its content size while closing so surrounding

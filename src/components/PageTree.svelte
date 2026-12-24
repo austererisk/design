@@ -1,11 +1,12 @@
 <script lang="ts">
 	import IconChevronRight from '@tabler/icons-svelte-runes/icons/chevron-right';
-	import { tooltip } from '../lib/helpers/tooltip.svelte.js';
+	import NavLink from '../primitives/buttons/NavLink.svelte';
 
 	export interface PageTreeItem {
 		id: string;
 		label: string;
-		href: string;
+		/** Omit to show a non-interactive row label. */
+		href?: string | undefined;
 		children?: PageTreeItem[];
 	}
 
@@ -14,9 +15,11 @@
 		activeHref?: string;
 		label?: string;
 		maxDepth?: number;
+		/** Omit the root row and start with its children at depth zero. */
+		hideRoot?: boolean;
 	}
 
-	let { root, activeHref, label = 'Pages', maxDepth = 100 }: Props = $props();
+	let { root, activeHref, label = 'Pages', maxDepth = 100, hideRoot = false }: Props = $props();
 
 	let expanded = $state<Record<string, boolean>>({});
 
@@ -32,6 +35,13 @@
 
 	function toggle(node: PageTreeItem): void {
 		expanded[node.id] = !isOpen(node);
+	}
+
+	function toggleOnNavigate(node: PageTreeItem, event: MouseEvent): void {
+		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+			return;
+		}
+		toggle(node);
 	}
 
 	function findPath(node: PageTreeItem, href: string): PageTreeItem[] | null {
@@ -63,9 +73,18 @@
 
 	const rows = $derived.by(() => {
 		const result: Row[] = [];
-		const stack = [
-			{ node: root, depth: 0, key: root.id, trail: new Set<PageTreeItem>([root]) },
-		];
+		const stack = hideRoot
+			? (root.children ?? [])
+					.map((child) => ({
+						node: child,
+						depth: 0,
+						key: `${root.id}/${child.id}`,
+						trail: new Set<PageTreeItem>([root, child]),
+					}))
+					.reverse()
+			: [
+					{ node: root, depth: 0, key: root.id, trail: new Set<PageTreeItem>([root]) },
+				];
 		while (stack.length > 0) {
 			const { node, depth, key, trail } = stack.pop()!;
 			if (depth >= maxDepth) continue;
@@ -103,29 +122,31 @@
 <nav class="page-tree" aria-label={label}>
 	{#each rows as row (row.key)}
 		{const open = $derived(isOpen(row.node))}
-		{const toggleLabel = $derived(`${open ? 'Collapse' : 'Expand'} ${row.node.label}`)}
-		<div class="page-row" style={`padding-left: calc(var(--spacing-md) * ${row.depth})`}>
-			{#if (row.node.children?.length ?? 0) > 0}
-				<button
-					type="button"
-					class="tree-toggle"
-					aria-expanded={open}
-					aria-label={toggleLabel}
-					{@attach tooltip(toggleLabel)}
-					onclick={() => toggle(row.node)}
-				>
-					<IconChevronRight aria-hidden="true" />
-				</button>
+		{const hasChildren = $derived((row.node.children?.length ?? 0) > 0)}
+		{const active = $derived(activeHref !== undefined && row.node.href === activeHref)}
+		<div class="page-row">
+			{#if row.node.href !== undefined}
+				<div class="tree-link">
+					<NavLink
+						href={row.node.href}
+						label={row.node.label}
+						icon={hasChildren ? IconChevronRight : undefined}
+						expanded={hasChildren ? open : undefined}
+						depth={row.depth}
+						{active}
+						onclick={hasChildren
+							? (event) => toggleOnNavigate(row.node, event)
+							: undefined}
+					/>
+				</div>
 			{:else}
-				<span class="tree-toggle-spacer" aria-hidden="true"></span>
+				<span
+					class="tree-label"
+					style={`margin-left: calc(var(--spacing-md) * ${row.depth})`}
+				>
+					{row.node.label}
+				</span>
 			{/if}
-			<a
-				href={row.node.href}
-				class={["tree-page", activeHref !== undefined && row.node.href === activeHref && "active"]}
-				aria-current={activeHref !== undefined && row.node.href === activeHref ? 'page' : undefined}
-			>
-				{row.node.label}
-			</a>
 		</div>
 	{/each}
 </nav>
@@ -137,77 +158,29 @@
 		min-height: 0;
 		flex-direction: column;
 		gap: var(--spacing-xs);
-		overflow: auto;
+		overflow-x: hidden;
+		overflow-y: auto;
 	}
 
 	.page-row {
 		display: flex;
 		align-items: center;
-		gap: var(--spacing-xs);
-		min-height: var(--height-toggle);
+		min-height: var(--height-navlink);
 	}
 
-	.tree-toggle {
-		display: inline-grid;
-		flex: 0 0 var(--height-toggle);
-		place-items: center;
-		width: var(--height-toggle);
-		height: var(--height-toggle);
-		padding: 0;
-		border: var(--border-width) solid transparent;
-		border-radius: var(--border-radius);
-		background: transparent;
-		color: var(--color-text-secondary);
-		cursor: pointer;
+	.tree-link {
+		flex: 1;
+		min-width: 0;
 	}
 
-	.tree-toggle:hover,
-	.tree-toggle:active {
-		background: var(--color-bg-hover);
-		color: var(--color-text-primary);
-	}
-
-	.tree-toggle:focus-visible {
-		border-color: var(--color-focus);
-	}
-
-	.tree-toggle :global(svg) {
-		transition: transform var(--transition-view-duration) var(--transition-view-easing);
-	}
-
-	.tree-toggle[aria-expanded="true"] :global(svg) {
-		transform: rotate(90deg);
-	}
-
-	.tree-toggle-spacer {
-		flex: 0 0 var(--height-toggle);
-		width: var(--height-toggle);
-		height: var(--height-toggle);
-	}
-
-	.tree-page {
+	.tree-label {
 		display: flex;
 		flex: 1;
 		align-items: center;
 		min-width: 0;
-		padding: var(--spacing-sm);
-		border: var(--border-width) solid transparent;
-		border-radius: var(--border-radius);
+		height: var(--height-navlink);
+		padding: var(--padding-navlink);
 		color: var(--color-text-primary);
-		font-size: var(--font-size-sm);
-		text-decoration: none;
-		&:focus-visible {
-			border-color: var(--color-focus);
-		}
-	}
-
-	.tree-page:hover,
-	.tree-page:active {
-		background: var(--color-bg-hover);
-	}
-
-	.tree-page.active {
-		background: var(--color-bg-secondary);
-		color: var(--color-text-primary);
+		font-size: var(--font-size-md);
 	}
 </style>

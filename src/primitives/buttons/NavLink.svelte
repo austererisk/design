@@ -8,6 +8,8 @@
 		icon: Icon,
 		href,
 		child = false,
+		depth = 0,
+		expanded,
 		onclick,
 		tags,
 		children,
@@ -31,8 +33,12 @@
 <a
 	data-active={activeDerived}
 	data-child={child}
+	data-depth={depth}
+	data-expanded={expanded}
+	style:--navlink-depth={depth}
 	{href}
 	aria-current={activeDerived ? "page" : undefined}
+	aria-expanded={expanded}
 	onclick={onclick ? handleClick : undefined}
 >
 	{#if avatar}
@@ -59,7 +65,6 @@
 		flex-shrink: 0;
 		display: inline-flex;
 		align-items: center;
-		gap: var(--gap-button);
 		padding: var(--padding-navlink);
 		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-normal);
@@ -71,6 +76,7 @@
 		border: var(--border-width) solid transparent;
 		border-radius: var(--border-radius);
 		color: var(--color-text-primary);
+		gap: calc(var(--gap-button) - 2px);
 		&:focus-visible {
 			border-color: var(--color-focus);
 		}
@@ -85,10 +91,22 @@
 			margin-left: var(--spacing-md);
 			padding-left: var(--spacing-sm);
 		}
+		&[data-depth]:not([data-depth="0"]) {
+			padding-left: calc(
+				var(--spacing-sm) + var(--spacing-md) * var(--navlink-depth, 0)
+			);
+		}
 	}
 
 	.icon :global(svg) {
+		width: var(--icon-size-navlink);
+		height: var(--icon-size-navlink);
 		color: var(--color-text-secondary);
+		transition: transform var(--transition-view-duration) var(--transition-view-easing);
+	}
+
+	a[data-expanded="true"] .icon :global(svg) {
+		transform: rotate(90deg);
 	}
 
 	.mark {

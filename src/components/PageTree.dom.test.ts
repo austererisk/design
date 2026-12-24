@@ -19,6 +19,19 @@ const root: PageTreeItem = {
 };
 
 describe('PageTree', () => {
+	function clickLink(target: HTMLElement, href: string, init: MouseEventInit = {}): void {
+		const link = target.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
+		if (!link) throw new Error(`Link ${href} was not found`);
+		const event = new MouseEvent('click', {
+			bubbles: true,
+			cancelable: true,
+			...init
+		});
+		link.addEventListener('click', (click) => click.preventDefault(), { once: true });
+		link.dispatchEvent(event);
+		flushSync();
+	}
+
 	it('keeps an active ancestor collapsed after the user closes it', () => {
 		const target = document.createElement('div');
 		const props = createTreeProps(root, '/child');
@@ -26,12 +39,26 @@ describe('PageTree', () => {
 		flushSync();
 
 		expect(target.textContent).toContain('Child');
-		const toggle = target.querySelector<HTMLButtonElement>('button[aria-label="Collapse Parent"]');
-		expect(toggle?.getAttribute('aria-expanded')).toBe('true');
-		toggle!.click();
-		flushSync();
+		const parent = target.querySelector<HTMLAnchorElement>('a[href="/parent"]');
+		expect(parent?.getAttribute('data-expanded')).toBe('true');
+		clickLink(target, '/parent');
 
 		expect(target.textContent).not.toContain('Child');
+		expect(parent?.getAttribute('data-expanded')).toBe('false');
+		unmount(component);
+	});
+
+	it('does not toggle the tree on modifier-click navigation', () => {
+		const target = document.createElement('div');
+		const props = createTreeProps(root, '/child');
+		const component = mount(PageTree, { target, props });
+		flushSync();
+
+		clickLink(target, '/parent', { ctrlKey: true });
+
+		expect(target.textContent).toContain('Child');
+		const parent = target.querySelector<HTMLAnchorElement>('a[href="/parent"]');
+		expect(parent?.getAttribute('data-expanded')).toBe('true');
 		unmount(component);
 	});
 
@@ -46,8 +73,7 @@ describe('PageTree', () => {
 		const props = createTreeProps(root, '/child');
 		const component = mount(PageTree, { target, props });
 		flushSync();
-		target.querySelector<HTMLButtonElement>('button[aria-label="Collapse Parent"]')!.click();
-		flushSync();
+		clickLink(target, '/parent');
 		expect(target.textContent).not.toContain('Child');
 
 		props.root = { ...root, children: [root.children![0], other] };
@@ -55,10 +81,41 @@ describe('PageTree', () => {
 		flushSync();
 
 		expect(target.textContent).toContain('Other child');
-		const otherToggle = target.querySelector<HTMLButtonElement>(
-			'button[aria-label="Collapse Other"]'
-		);
-		expect(otherToggle?.getAttribute('aria-expanded')).toBe('true');
+		const otherLink = target.querySelector<HTMLAnchorElement>('a[href="/other"]');
+		expect(otherLink?.getAttribute('data-expanded')).toBe('true');
+		unmount(component);
+	});
+
+	it('renders an item without href as a static label', () => {
+		const target = document.createElement('div');
+		const staticRoot: PageTreeItem = {
+			id: 'root',
+			label: 'Root',
+			children: [{ id: 'child', label: 'Child', href: '/child' }]
+		};
+		const component = mount(PageTree, { target, props: { root: staticRoot } });
+		flushSync();
+
+		expect(target.querySelector('a[href="/root"]')).toBeNull();
+		expect(target.querySelector('.tree-label')?.textContent?.trim()).toBe('Root');
+		expect(target.querySelector('a[href="/child"]')).not.toBeNull();
+		unmount(component);
+	});
+
+	it('hides the root row and starts children at depth zero', () => {
+		const target = document.createElement('div');
+		const component = mount(PageTree, {
+			target,
+			props: { root, activeHref: '/child', hideRoot: true }
+		});
+		flushSync();
+
+		expect(target.textContent).not.toContain('Home');
+		const links = [...target.querySelectorAll('a')];
+		expect(links.map((link) => link.textContent?.trim())).toEqual(['Parent', 'Child']);
+		expect(links[0]?.getAttribute('data-depth')).toBe('0');
+		expect(links[0]?.getAttribute('data-expanded')).toBe('true');
+		expect(links[1]?.getAttribute('data-depth')).toBe('1');
 		unmount(component);
 	});
 });

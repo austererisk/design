@@ -25,6 +25,10 @@ export type NavLinkProps = {
   label: string;
   icon?: UnpluginIcon | undefined;
   child?: boolean | undefined;
+  /** Tree indentation depth for navigation trees. */
+  depth?: number | undefined;
+  /** Expanded state for an icon that rotates, such as a tree chevron. */
+  expanded?: boolean | undefined;
   children?: Snippet | undefined;
   avatar?: Snippet | undefined;
   tags?:

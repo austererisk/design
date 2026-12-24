@@ -70,6 +70,8 @@
     --font-size-h2: var(--font-size-xl);
     --font-size-h3: var(--font-size-lg);
 
+    /* Chrome metadata only; content text stays 14px across breakpoints. */
+    --font-size-2xs: 12px;
     /* Content text stays 14px across breakpoints; headings use display tokens. */
     --font-size-xs: 14px;
     --font-size-sm: 14px;
@@ -125,7 +127,7 @@
 
     /* Transition */
     --transition-hover: opacity 0.035s ease-in-out;
-    --transition-view-duration: 150ms;
+    --transition-view-duration: 120ms;
     --transition-view-easing: cubic-bezier(0.2, 0, 0, 1);
 
     /* Z-index
@@ -169,6 +171,7 @@
 
     /* Icon Size + stroke (Tabler outline). Unitless 1.5 — do not use px. */
     --icon-size-default: 18px;
+    --icon-size-navlink: 16px;
     --icon-size-button: calc(var(--height-button) * 0.475);
     --icon-stroke-width: 1.5;
 
@@ -505,6 +508,19 @@ input {
     }
 }
 
+/* Navigation transitions animate only named route regions; the persistent shell stays still. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-duration: var(--transition-view-duration);
+    animation-timing-function: var(--transition-view-easing);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+}
+
 /* Respect reduced-motion preferences: stop smooth scrolling, transitions and animations. */
 @media (prefers-reduced-motion: reduce) {
     html,
@@ -521,5 +537,11 @@ input {
         transition-delay: 0ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
     }
 }

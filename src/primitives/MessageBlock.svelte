@@ -66,6 +66,7 @@
 	<div
 		class={["message-block", "h-stack-sm"]}
 		data-severity={severity}
+		data-loading={loading}
 		data-full-width={fullWidth}
 		data-has-action={hasAction}
 	>
