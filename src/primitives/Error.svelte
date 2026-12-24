@@ -17,6 +17,6 @@
 <style>
 	.error {
 		color: var(--color-text-error);
-		font-size: var(--font-size-xs);
+		font-size: var(--font-size-sm);
 	}
 </style>

@@ -44,7 +44,7 @@ Consume the package through its public exports. Use relative imports inside
 - Content text (body, data, controls and interactables) is 14px across
   breakpoints. Use heading/subheading display tokens for 16px and larger; do not
   scale content text up. Chrome metadata such as version labels may use the
-  shared `2xs` token. A `DataList` value may use only the shared `sm` or `md` font-size
+  shared `sm` token, the smallest font size. A `DataList` value may use only the shared `sm` or `md` font-size
   tokens. Change shared
   type scale through tokens, not local component sizes.
 - Semantic headings use the shared heading scale tokens. Keep heading levels in
@@ -91,6 +91,14 @@ app.
 
 ## Typography and prose
 
+- Font size budgets depend on the product surface:
+  - Private dashboards and business apps use only three sizes: `sm` for
+    description text, field labels and metadata; `md` for everything else; and
+    `lg` for headings.
+  - Public websites, marketing sites and similar pages use only four sizes:
+    `md` for everything else; `lg` for card titles; `xl` for section headers;
+    and `2xl` for page heroes.
+  - Do not use other font sizes.
 - Wrap rendered content in the shared prose container. The prose stylesheet is
   the single source for headings, lists, tables, links, quotes, code blocks and
   editor content; do not ship a second editor stylesheet.

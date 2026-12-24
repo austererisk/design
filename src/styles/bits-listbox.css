@@ -65,5 +65,5 @@
 
 [data-select-item][data-state="checked"]::after {
 	content: "✓";
-	font-size: var(--font-size-xs);
+	font-size: var(--font-size-sm);
 }

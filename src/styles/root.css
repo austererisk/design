@@ -50,19 +50,15 @@
      * the preferred value adds a small amount of viewport width.
      * Body/UI sizes stay fixed per breakpoint for readability and input zoom.
      */
-    --font-size-lg: clamp(1.125rem, 1.06rem + 0.25vi, 1.2rem);
+    --font-size-lg: clamp(1.0625rem, 1rem + 0.2vi, 1.125rem);
     --font-size-xl: clamp(1.25rem, 1.15rem + 0.35vi, 1.425rem);
     --font-size-2xl: clamp(1.5rem, 1.46rem + 0.15vi, 1.55rem);
-    --font-size-3xl: clamp(1.75rem, 1.65rem + 0.4vi, 1.875rem);
-    --font-size-4xl: clamp(2rem, 1.85rem + 0.55vi, 2.25rem);
 
     /* Print uses fixed display sizes; fluid viewport units do not suit paper. */
     @media print {
-        --font-size-lg: 1.2rem;
+        --font-size-lg: 1.125rem;
         --font-size-xl: 1.425rem;
         --font-size-2xl: 1.5rem;
-        --font-size-3xl: 1.75rem;
-        --font-size-4xl: 2rem;
     }
 
     /* Semantic heading scale. */
@@ -70,11 +66,8 @@
     --font-size-h2: var(--font-size-xl);
     --font-size-h3: var(--font-size-lg);
 
-    /* Chrome metadata only; content text stays 14px across breakpoints. */
-    --font-size-2xs: 12px;
-    /* Content text stays 14px across breakpoints; headings use display tokens. */
-    --font-size-xs: 14px;
-    --font-size-sm: 14px;
+    /* Content text stays 14px across breakpoints; sm is the smallest size. */
+    --font-size-sm: 12px;
     --font-size-md: 14px;
     --font-size-label: var(--font-size-md);
     --font-size-button: var(--font-size-md);
@@ -279,10 +272,6 @@ a[aria-disabled="true"],
 }
 
 /* Shared typography utilities (app-neutral). Keep values on the tokens. */
-.text-xs {
-    font-size: var(--font-size-xs);
-}
-
 .text-sm {
     font-size: var(--font-size-sm);
 }

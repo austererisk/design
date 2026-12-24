@@ -36,20 +36,13 @@
 		height: 1lh;
 		line-height: var(--line-height-heading);
 		flex-shrink: 0;
-		font-size: var(--font-size-4xl);
+		font-size: var(--font-size-2xl);
 	}
 
 	.page-header h1 {
-		font-size: var(--font-size-4xl);
+		font-size: var(--font-size-2xl);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-heading);
 		margin-bottom: var(--spacing-sm);
-	}
-
-	@media screen and (max-width: 768px) {
-		.page-header-icon,
-		.page-header h1 {
-			font-size: var(--font-size-2xl);
-		}
 	}
 </style>

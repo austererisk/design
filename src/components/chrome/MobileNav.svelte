@@ -188,6 +188,8 @@
 		z-index: var(--z-index-shell);
 		display: flex;
 		flex: 0 0 auto;
+		box-sizing: border-box;
+		height: 100%;
 		background: var(--color-bg-primary);
 		padding-bottom: env(safe-area-inset-bottom);
 	}

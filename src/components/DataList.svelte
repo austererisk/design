@@ -75,6 +75,12 @@
 		border-top: var(--border-default);
 	}
 
+	@media screen and (max-width: 768px) {
+		.data-list-item {
+			padding-block: var(--spacing-md);
+		}
+	}
+
 	.data-list-item[data-clickable] {
 		cursor: pointer;
 	}

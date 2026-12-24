@@ -236,7 +236,8 @@
 		border-left: var(--border-default);
 	}
 
-	.shell > :global([data-region="footer"]) {
+	.shell > :global([data-region="footer"]),
+	.shell > :global([data-region="mobileNav"]) {
 		border-top: var(--border-default);
 	}
 

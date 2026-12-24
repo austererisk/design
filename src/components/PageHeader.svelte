@@ -58,12 +58,9 @@
 	.page-header-title {
 		margin: 0;
 		line-height: var(--line-height-heading);
-		font-size: var(--font-size-4xl);
+		font-size: var(--font-size-2xl);
 		font-weight: var(--font-weight-semibold);
 		color: var(--color-text-primary);
-		@media screen and (max-width: 768px) {
-			font-size: var(--font-size-3xl);
-		}
 	}
 
 	.page-header-description {

@@ -204,7 +204,7 @@
 	}
 
 	.grid-section-item-tag {
-		font-size: var(--font-size-xs);
+		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-normal);
 		padding: var(--spacing-xs) var(--spacing-sm);
 		background-color: var(--color-bg-hover);

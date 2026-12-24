@@ -32,7 +32,7 @@
 	}
 
 	.tag-text {
-		font-size: var(--font-size-xs);
+		font-size: var(--font-size-sm);
 		line-height: 1;
 		text-wrap: nowrap;
 	}

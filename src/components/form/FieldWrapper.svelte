@@ -116,7 +116,7 @@
     }
 
     .form-field[data-view="card"] > .form-field-label {
-        font-size: var(--font-size-xs);
+        font-size: var(--font-size-sm);
     }
 
     .required {

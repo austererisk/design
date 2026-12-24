@@ -37,7 +37,7 @@
 	.page-hero h1 {
 		margin: 0;
 		line-height: var(--line-height-heading);
-		font-size: var(--font-size-4xl);
+		font-size: var(--font-size-2xl);
 		font-weight: var(--font-weight-semibold);
 		color: var(--color-primary);
 	}

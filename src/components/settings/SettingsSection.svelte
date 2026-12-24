@@ -13,7 +13,7 @@
 </script>
 
 <section class="settings-section">
-	<TitleDescriptionHeader {title} {description} {action} />
+	<TitleDescriptionHeader {title} {description} {action} class="settings-section-header" />
 	{#if children}
 		<div class="settings-section-content">
 			{@render children()}
@@ -30,6 +30,10 @@
 		gap: var(--spacing-md);
 		padding: var(--spacing-md) var(--spacing-lg);
 		border-bottom: var(--border-default);
+	}
+
+	.settings-section :global(.settings-section-header) :global(h2) {
+		font-size: var(--font-size-lg);
 	}
 
 	.settings-section-content {
