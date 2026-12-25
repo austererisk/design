@@ -6,7 +6,7 @@
     --light-color-bg-modal: rgb(255, 255, 255);
     --light-color-bg-action: rgb(232, 232, 232);
     --light-color-bg-tooltip: rgb(220, 220, 220);
-    --light-color-border: rgb(214, 214, 214);
+    --light-color-border: #808080;
     --light-shadow-popover: 0px 7px 12px 3px rgba(0, 0, 0, 0.1);
     --light-scrollbar-thumb: #767676;
     --light-scrollbar-track: #eeeeee;

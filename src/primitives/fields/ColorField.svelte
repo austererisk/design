@@ -3,6 +3,7 @@
 	import type { FieldViewType } from "../../lib/types/ui.js";
 	import Error from "../Error.svelte";
 	import ColorSwatch from "../../components/ColorSwatch.svelte";
+	import { getFieldContext, joinIds } from "../../lib/helpers/fieldContext.js";
 
 	type Props = {
 		name: string;
@@ -43,11 +44,24 @@
 	}: Props = $props();
 
 	const uid = $props.id();
-	const errorId = $derived(error ? `${id ?? name ?? uid}-error` : undefined);
-	const effectiveAriaInvalid = $derived(error ? true : ariaInvalid);
-	const effectiveAriaDescribedBy = $derived(
-		error ? [ariaDescribedBy, errorId].filter(Boolean).join(" ") : ariaDescribedBy
+	const field = getFieldContext();
+	const resolvedId = $derived(id ?? field?.controlId());
+	const fieldError = $derived(field?.error() ?? error);
+	const ownsError = $derived(field?.error() === undefined);
+	const effectiveRequired = $derived(required ?? field?.required());
+	const errorId = $derived(
+		fieldError
+			? (field?.errorId() ?? `${resolvedId ?? name ?? uid}-error`)
+			: undefined
 	);
+	const describedById = $derived(field?.descriptionId());
+	const effectiveAriaInvalid = $derived(fieldError ? true : ariaInvalid);
+	const effectiveAriaDescribedBy = $derived(
+		fieldError
+			? joinIds(ariaDescribedBy, describedById, errorId)
+			: joinIds(ariaDescribedBy, describedById)
+	);
+	let colorInput = $state<HTMLInputElement | null>(null);
 
 	const shortHex = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i;
 	const fullHex = /^#[0-9a-f]{6}$/i;
@@ -65,7 +79,14 @@
 	const selectedColor = $derived(normalizeHex(value));
 	const currentColor = $derived(selectedColor ?? fallbackColor);
 
+	$effect(() => {
+		colorInput?.setCustomValidity(
+			effectiveRequired && !selectedColor ? "Choose a colour." : ""
+		);
+	});
+
 	function handleChange(event: Event): void {
+		if (disabled || readonly) return;
 		const next = normalizeHex((event.currentTarget as HTMLInputElement).value);
 		if (next) onchange?.(next);
 	}
@@ -80,14 +101,15 @@
 	>
 		<ColorSwatch color={currentColor} size={20} aria-hidden="true" />
 		<span class="color-field-value">{currentColor}</span>
+		<input type="hidden" {name} value={selectedColor ?? ""} disabled={disabled} />
 		<input
 			{...restProps}
+			bind:this={colorInput}
 			type="color"
-			{name}
-			{id}
-			{required}
-			{disabled}
-			{readonly}
+			id={resolvedId}
+			required={effectiveRequired}
+			disabled={disabled || readonly}
+			aria-readonly={readonly || undefined}
 			value={currentColor}
 			aria-label={ariaLabel}
 			aria-invalid={effectiveAriaInvalid}
@@ -97,7 +119,9 @@
 			onfocus={(e) => onfocus?.(e)}
 		/>
 	</div>
-	<Error {error} id={errorId} role="alert" />
+	{#if ownsError}
+		<Error error={fieldError} id={errorId} role="alert" />
+	{/if}
 </div>
 
 <style>

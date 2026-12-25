@@ -68,6 +68,7 @@
         aria-expanded={ariaExpanded}
         aria-controls={ariaControls}
         {@attach tooltip(label)}
+        onclick={handleClick}
     >
         {@render content()}
     </a>

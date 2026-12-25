@@ -1,15 +1,10 @@
 .prose {
-    --prose-list-indent: 40px;
     display: flex;
     flex-direction: column;
     min-width: 0;
     max-width: 100%;
     color: var(--color-text-primary);
     line-height: var(--line-height-prose);
-
-    @media screen and (max-width: 768px) {
-        --prose-list-indent: 25px;
-    }
 
     > * {
         min-width: 0;
@@ -77,12 +72,9 @@
 
     /* Lower headings use the content scale so prose never shrinks body text. */
     h4,
-    h5 {
-        font-size: var(--font-size-md);
-    }
-
+    h5,
     h6 {
-        font-size: var(--font-size-sm);
+        font-size: var(--font-size-md);
     }
 
 
@@ -343,7 +335,7 @@
     }
 
     blockquote {
-        border-left: 6px solid var(--color-border);
+        border-left: calc(var(--border-width) * 6) solid var(--color-border);
         background-color: var(--color-bg-secondary);
         padding: var(--spacing-md);
         margin-block-start: 0;

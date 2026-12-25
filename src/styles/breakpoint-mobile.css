@@ -23,5 +23,6 @@
 
         /* Padding */
         --padding-sidebar: var(--spacing-md);
+        --prose-list-indent: 25px;
     }
 }

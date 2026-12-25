@@ -17,6 +17,7 @@ describe("Dialog", () => {
 
 		expect(body).toMatch(/class="dialog record-dialog(?:\s|")/);
 		expect(body).toContain('aria-labelledby="');
+		expect(body).toContain('aria-describedby="');
 		expect(body).not.toContain("aria-modal");
 		expect(body).toContain("dialog-title");
 		expect(body).toContain("Test dialog");

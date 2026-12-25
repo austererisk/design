@@ -100,7 +100,7 @@
                 </DropdownMenu.SubContent>
             </DropdownMenu.Portal>
         </DropdownMenu.Sub>
-    {:else if item.href}
+    {:else if item.href && !item.disabled}
         <DropdownMenu.Item
             textValue={item.label}
             disabled={item.disabled}

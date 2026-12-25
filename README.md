@@ -173,7 +173,8 @@ Shared dialog, breadcrumb and settings building blocks:
 dialog title. `ConfirmDialog` adds the shared error slot and Cancel / confirm
 actions. `SettingsPage` owns the full-width settings column; `SettingsSection`
 renders a full-width section with a bottom border, header copy, an optional
-action snippet, and optional content. `SettingsSection`, `Card` and
+action snippet, and optional content.
+`SettingsSection`, `Card` and
 `TitleDescriptionIcon` share `TitleDescriptionHeader` for the title,
 description and action row. `SettingsNav` uses `NavLink`. `NavLink` accepts
 `depth` for tree-indented links and `expanded` to rotate a tree icon.
@@ -183,16 +184,34 @@ trigger content, and `triggerProps.class` applies a class to the trigger.
 `DataList` renders records as a stacked vertical list with no columns. Each item
 contains properties that accept `weight`, `size`, `icon`, `color`, `href` and a
 custom `component`. Weight, size and colour use shared tokens; icons are Tabler
-components passed by the app.
+components passed by the app. An item can be a navigation link through item
+`href` or show a trailing action through item `action`; an item cannot set both.
+The list always has a complete border and rounded corners, with bottom item
+dividers except on the last item.
 
 Dashboard chrome and overlays are shared too: `DashboardHeader`, `Sidebar`,
 `SecondaryPanel`, `MobileNav`, `Drawer`, `PageTree`, `PageBanner`, `Toast`,
 `OverlayPanel`, and the `components/map/*` viewport, overlay, feature list,
 and status primitives. `PageTree` items without `href` render as static row
 labels, and `hideRoot` starts the visible tree at the root's children. `Shell`
-owns the dashboard secondary column and the mobile secondary
-pane, including the close control. `Toast` accepts the shared severity tones;
+owns the dashboard secondary column and the mobile secondary pane; the
+`MobileNav` Section control toggles the mobile pane. `Toast` accepts the shared
+severity tones;
 the alert stack adds the `confirmation` variant.
+
+## Browser support
+
+The shared styles use CSS nesting, `:has()`, `dvh` units and `color-mix()`.
+Set the consuming app build target to match the playground:
+
+```ts
+// vite.config.ts
+export default defineConfig({
+  build: {
+    cssTarget: ['chrome123', 'safari17.5', 'firefox120']
+  }
+});
+```
 
 ## Scripts
 

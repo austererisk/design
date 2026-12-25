@@ -84,8 +84,13 @@
 	}
 
 	.search-result-item {
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		text-decoration: none;
 		padding: var(--spacing-xs) var(--spacing-sm);
+		&:focus-visible {
+			border-color: var(--color-focus);
+		}
 	}
 
 	a.search-result-item:hover {

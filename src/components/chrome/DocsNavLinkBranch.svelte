@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { SidebarNavLink } from '../../lib/types/configs.js';
 	import { isActive } from '../../lib/helpers/isActive.js';
 	import { navlinksStore } from '../../lib/store/navlinks.svelte.js';
@@ -14,6 +15,10 @@
 	};
 
 	const { link, depth = 0, onclick, currentPath = "" }: Props = $props();
+	let hydrated = $state(false);
+	onMount(() => {
+		hydrated = true;
+	});
 
 	function hasActiveDescendant(item: SidebarNavLink): boolean {
 		return (item.children ?? []).some(
@@ -23,7 +28,8 @@
 	}
 
 	function isLinkExpanded(item: SidebarNavLink) {
-		return navlinksStore.isExpanded(item.href, hasActiveDescendant(item));
+		const fallback = hasActiveDescendant(item);
+		return hydrated ? navlinksStore.isExpanded(item.href, fallback) : fallback;
 	}
 
 	function toggleExpanded(event: MouseEvent, item: SidebarNavLink) {
@@ -84,8 +90,10 @@
 
 <style>
 	a {
+		box-sizing: border-box;
 		text-decoration: none;
 		color: var(--color-text-secondary);
+		border: var(--border-width) solid transparent;
 		border-radius: var(--border-radius);
 		padding: var(--padding-navlink);
 		height: var(--height-navlink);
@@ -148,7 +156,7 @@
 
 	a.child {
 		margin-left: calc(var(--spacing-sm) * var(--depth));
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		height: calc(var(--height-navlink) * 0.75);
 		line-height: calc(var(--height-navlink) * 0.75);
 	}

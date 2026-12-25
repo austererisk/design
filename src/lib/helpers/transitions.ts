@@ -6,7 +6,7 @@ import type {
 } from "svelte/transition";
 
 /** Default transition duration (ms), aligned with `--transition-view-duration`. */
-export const defaultTransitionTime = 150;
+export const defaultTransitionTime = 120;
 
 /** CSS timing string using the shared motion tokens. */
 export const defaultCssTransition = "var(--transition-view-duration) var(--transition-view-easing)";

@@ -34,6 +34,8 @@ Consume the package through its public exports. Use relative imports inside
 
 ## Tokens
 
+Follow the [Primer color considerations guidance](https://primer.style/accessibility/design-guidance/color-considerations/).
+
 - Use shared tokens for colour, typography, spacing, borders, radii, shadows,
   motion and stacking. Do not hardcode raw values in components.
 - Root feedback (toasts and overlay panels) stacks above `BlankPage` progress
@@ -68,6 +70,8 @@ Consume the package through its public exports. Use relative imports inside
 
 ## Layout shells
 
+Follow the [Primer app-like web experiences accessibility guidance](https://primer.style/accessibility/design-guidance/app-like-web-experiences/).
+
 `Shell` owns the shared region layout and fills no content itself. Apps provide
 regions with snippets. Keep route data, app state and client-only chrome in the
 app.
@@ -85,11 +89,14 @@ app.
   Apps choose variants deliberately rather than positioning regions locally.
 - Dashboard `Shell` accepts `secondary`, `secondaryOpen`, and
   `secondaryOnClose` snippets/callbacks. The shell owns the desktop secondary
-  column, the mobile secondary pane, and its close control; route menus stay
-  in the app. Use `PageBanner` for page-level notices and `Toast` or
+  column and the mobile secondary pane; the bottom navigation Section control
+  toggles the mobile pane. Route menus stay in the app. Use `PageBanner` for
+  page-level notices and `Toast` or
   `OverlayPanel` inside the overlays region for fixed feedback.
 
 ## Typography and prose
+
+Follow the [Primer truncation accessibility pattern](https://primer.style/accessibility/patterns/truncation/).
 
 - Font size budgets depend on the product surface:
   - Private dashboards and business apps use only three sizes: `sm` for
@@ -113,7 +120,7 @@ app.
   settings column without outer padding. `SettingsSection` spans full width
   with only a bottom border, places title and description on the left and an
   optional action snippet on the right (stacked on mobile), and accepts complex
-  content as children.
+  content as children and keeps its section padding at every breakpoint.
 - Inline monospaced text inside regular copy uses 0.9em; code blocks inherit
   their block size.
 - Align inline icons with the first line of text. Multi-line icons use a one
@@ -144,6 +151,8 @@ app.
 
 ## Buttons
 
+Follow the [Primer links and buttons accessibility guidance](https://primer.style/accessibility/design-guidance/links-and-buttons/).
+
 - Use the shared button component for actions and navigation links. Keep a
   label available; dense rows use the shared table action control instead of a
   local compact size.
@@ -160,6 +169,8 @@ app.
   copied. Dense table actions use the shared table action button.
 
 ## Forms
+
+Follow the [Primer forms guidance](https://primer.style/product/ui-patterns/forms/).
 
 - Use the shared form grid and span utilities rather than bespoke grid layouts.
   Spans collapse in narrow containers.
@@ -195,7 +206,13 @@ Edit in place on blur, check or change; an explicit Save form is the exception.
   explicit Save drafts. Persist changed fields directly and alert on errors only.
 - Keep explicit actions for create, delete, confirm and destructive flows.
 
+## Loading
+
+Follow the [Primer loading guidance](https://primer.style/product/ui-patterns/loading/).
+
 ## MessageBlock and empty states
+
+Follow the [Primer placeholders guidance](https://primer.style/accessibility/patterns/placeholders/).
 
 Use `MessageBlock` for persistent in-page copy: empty states, permission notices,
 loading hints and state-explaining errors.
@@ -213,6 +230,8 @@ loading hints and state-explaining errors.
   Dense inline hints are not empty states.
 
 ## Alerts
+
+Follow the [Primer notification messaging guidance](https://primer.style/product/ui-patterns/notification-messaging/).
 
 Action outcomes such as success, failure, validation and copy feedback may use
 inline banners, status text, or field errors near the action, or toasts where
@@ -241,12 +260,18 @@ buttons. Do not invent local severity colours.
 
 - Use `DataList` for record lists without columns. Items stack vertically and
   adapt to mobile, desktop and narrow containers such as Kanban cards.
+- Items share one minimum row height whether they have a trailing action or not.
 - Each item contains properties. Property props use shared tokens:
   `weight` maps to font-weight tokens, `size` accepts only `sm` and `md`, and
   `color` maps to severity text tokens for text and icon colour.
 - Pass Tabler icons through `icon`; icons render in front of the value and
   inherit its colour. Use `component` to replace plain value text with a custom
   Svelte component.
+- An item can be a navigation link through item `href` or show a trailing
+  `action` component on the right. An item cannot set both `href` and `action`;
+  it can also set neither.
+- `DataList` always draws a complete border with rounded corners. Items have a
+  bottom divider except for the last item.
 - Keep app field names, status maps and field filtering out of `DataList`. Apps
   build items from their own data layer.
 
@@ -285,6 +310,8 @@ print uses `@media print`.
 
 ## Motion and overlays
 
+Follow the [Primer motion and animation accessibility guidance](https://primer.style/accessibility/design-guidance/motion-and-animation).
+
 - Prefer shared transition helpers and motion tokens. Respect reduced-motion
   preferences and avoid inventing new durations.
 - `Shell` names route regions for document view transitions, so only main,
@@ -313,6 +340,13 @@ print uses `@media print`.
 - Keep dropdowns above modal surfaces and shell chrome above dropdowns. Use the
   shared tooltip helper for tooltip delay, dismissal and placement.
 
+## Drag and drop
+
+Follow the [Primer drag and drop accessibility pattern](https://primer.style/accessibility/patterns/drag-and-drop/).
+
+- If drag-and-drop is added, keep drop areas mounted and persist ordering in the
+  app.
+
 ## Copy and extras
 
 - User-facing strings never expose library names, storage engines, formats or
@@ -320,6 +354,4 @@ print uses `@media print`.
   may not.
 - Help links may open a registered help document in a modal through `HelpLink`,
   or use a full-page or local help route. Omit them when no help content ships.
-- If drag-and-drop is added, keep drop areas mounted and persist ordering in the
-  app.
 - Fixed website shells must unwind to static flow for print.

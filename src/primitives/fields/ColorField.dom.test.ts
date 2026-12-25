@@ -24,6 +24,9 @@ describe('ColorField', () => {
 
 		const input = target.querySelector<HTMLInputElement>('input[type="color"]');
 		expect(input?.value).toBe('#aabbcc');
+		expect(target.querySelector<HTMLInputElement>('input[type="hidden"]')?.value).toBe(
+			'#aabbcc'
+		);
 		expect(target.textContent).toContain('#aabbcc');
 
 		input!.value = '#0f766e';

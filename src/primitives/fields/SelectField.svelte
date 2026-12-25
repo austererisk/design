@@ -4,6 +4,8 @@
 	import DownIcon from "@tabler/icons-svelte-runes/icons/chevron-down";
 	import CheckIcon from "@tabler/icons-svelte-runes/icons/check";
 	import Error from "../Error.svelte";
+	import { getDialogPortalTarget } from "../../lib/helpers/dialogPortalTarget.js";
+	import { getFieldContext, joinIds } from "../../lib/helpers/fieldContext.js";
 
 	type SelectItem = {
 		value: string;
@@ -37,6 +39,7 @@
 		/** Id for the trigger, when a sibling `<label for>` names it. */
 		id?: string | undefined;
 		"aria-label"?: string | undefined;
+		"aria-describedby"?: string | undefined;
 	};
 
 	let {
@@ -56,10 +59,28 @@
 		error,
 		id,
 		"aria-label": ariaLabel,
+		"aria-describedby": ariaDescribedBy,
 	}: Props = $props();
 
 	const uid = $props.id();
-	const errorId = $derived(error ? `${id ?? name ?? uid}-error` : undefined);
+	const field = getFieldContext();
+	const resolvedId = $derived(id ?? field?.controlId());
+	const fieldError = $derived(field?.error() ?? error);
+	const ownsError = $derived(field?.error() === undefined);
+	const effectiveRequired = $derived(field?.required());
+	const errorId = $derived(
+		fieldError
+			? (field?.errorId() ?? `${resolvedId ?? name ?? uid}-error`)
+			: undefined
+	);
+	const describedById = $derived(field?.descriptionId());
+	const effectiveAriaDescribedBy = $derived(
+		fieldError
+			? joinIds(ariaDescribedBy, describedById, errorId)
+			: joinIds(ariaDescribedBy, describedById)
+	);
+	const dialogPortalTarget = getDialogPortalTarget();
+	const portalTarget = $derived(dialogPortalTarget?.() ?? undefined);
 
 	const selectedItem = $derived(
 		type === "single" && typeof value === "string"
@@ -144,6 +165,7 @@
 	<Select.Root
 		{type}
 		{...(name !== undefined ? { name } : {})}
+		required={effectiveRequired}
 		bind:value={value as never}
 		{...(type === "multiple" ? { allowDeselect: true } : {})}
 		onValueChange={handleValueChange}
@@ -152,14 +174,14 @@
 		onOpenChange={handleOpenChange}
 	>
 		<Select.Trigger
-			{id}
+			id={resolvedId}
 			class="select-trigger"
 			data-field
 			data-view={view}
 			data-full-width={fullWidth ? "true" : "false"}
 			aria-label={ariaLabel}
-			aria-invalid={error ? true : undefined}
-			aria-describedby={errorId}
+			aria-invalid={fieldError ? true : undefined}
+			aria-describedby={effectiveAriaDescribedBy}
 		>
 			<span
 				class="select-trigger-text"
@@ -171,7 +193,7 @@
 			</span>
 			<DownIcon class="select-trigger-icon" />
 		</Select.Trigger>
-		<Select.Portal>
+		<Select.Portal to={portalTarget}>
 			<Select.Content {...mergedContentProps} data-select-portal="true">
 				<Select.Viewport class="select-viewport">
 					{#each items as { value, label, disabled = false, color } (value)}
@@ -195,7 +217,9 @@
 	</Select.Root>
 </svelte:boundary>
 
-<Error {error} id={errorId} role="alert" />
+{#if ownsError}
+	<Error error={fieldError} id={errorId} role="alert" />
+{/if}
 
 <style>
 	:global([data-select-trigger]) {

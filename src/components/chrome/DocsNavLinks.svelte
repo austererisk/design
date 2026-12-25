@@ -18,7 +18,7 @@
 </script>
 
 <div class={["v-stack-sm", drawerLayout && "drawer-layout"]}>
-	<a href="/" data-active={isActive("/", currentPath)}>Home</a>
+	<a href="/" data-active={isActive("/", currentPath)} {onclick}>Home</a>
 	{#if config.site.sidebar?.links}
 		{#each config.site.sidebar.links as link (link.href)}
 			<div class="v-stack">
@@ -38,8 +38,10 @@
 	}
 
 	a {
+		box-sizing: border-box;
 		text-decoration: none;
 		color: var(--color-text-secondary);
+		border: var(--border-width) solid transparent;
 		border-radius: var(--border-radius);
 		padding: var(--padding-navlink);
 		height: var(--height-navlink);

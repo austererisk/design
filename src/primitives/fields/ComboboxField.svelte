@@ -8,6 +8,8 @@
     import Error from "../Error.svelte";
     import { keyboardOverlapPx } from "./keyboard-overlap.js";
     import Button from "../buttons/Button.svelte";
+    import { getDialogPortalTarget } from "../../lib/helpers/dialogPortalTarget.js";
+    import { getFieldContext, joinIds } from "../../lib/helpers/fieldContext.js";
 
     /** `ComboboxField` / `Combobox.Root` item; `icon` is optional (Tabler short name or full Iconify id). */
     type ComboboxFieldItem = {
@@ -58,17 +60,24 @@
     }: Props = $props();
 
     const uid = $props.id();
-    const errorId = $derived(error ? `${uid}-error` : undefined);
+    const field = getFieldContext();
+    const fieldError = $derived(field?.error() ?? error);
+    const ownsError = $derived(field?.error() === undefined);
+    const errorId = $derived(
+        fieldError ? (field?.errorId() ?? `${uid}-error`) : undefined,
+    );
+    const describedById = $derived(field?.descriptionId());
     const effectiveAriaInvalid = $derived(
-        error ? true : inputProps?.["aria-invalid"],
+        fieldError ? true : inputProps?.["aria-invalid"],
     );
     const effectiveAriaDescribedBy = $derived(
-        error
-            ? [inputProps?.["aria-describedby"], errorId]
-                  .filter(Boolean)
-                  .join(" ")
-            : inputProps?.["aria-describedby"],
+        fieldError
+            ? joinIds(inputProps?.["aria-describedby"], describedById, errorId)
+            : joinIds(inputProps?.["aria-describedby"], describedById),
     );
+    const effectiveRequired = $derived(field?.required());
+    const dialogPortalTarget = getDialogPortalTarget();
+    const portalTarget = $derived(dialogPortalTarget?.() ?? undefined);
 
     let searchValue = $state("");
     /** Bumps when the keyboard resizes the visual viewport so bits-ui repositions. */
@@ -104,6 +113,7 @@
         void itemsKey;
         void value;
         void type;
+        if (open && untrack(() => searchValue.trim().length > 0)) return;
         syncInputFromValue();
     });
 
@@ -166,7 +176,14 @@
         }) as unknown as ComboboxRootSpread,
     );
     const mergedInputProps = $derived(
-        mergeProps(inputProps, { oninput: handleInput }),
+        mergeProps(
+            {
+                ...(field?.controlId() ? { id: field.controlId() } : {}),
+                ...(effectiveRequired !== undefined ? { required: effectiveRequired } : {}),
+            },
+            inputProps,
+            { oninput: handleInput },
+        ),
     );
 
     function readSpacingXsPx(): number {
@@ -241,7 +258,7 @@
         >
             <DownIcon />
         </Combobox.Trigger>
-        <Combobox.Portal>
+        <Combobox.Portal to={portalTarget}>
             <Combobox.Content
                 {...mergedContentProps}
                 data-combobox-portal="true"
@@ -286,7 +303,9 @@
     </Combobox.Root>
 </div>
 
-<Error {error} id={errorId} role="alert" />
+{#if ownsError}
+    <Error error={fieldError} id={errorId} role="alert" />
+{/if}
 
 <style>
     .combobox {

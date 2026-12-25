@@ -22,4 +22,23 @@ describe("Breadcrumbs", () => {
 		expect(body).toContain('aria-current="page"');
 		expect(body).toContain("General");
 	});
+
+	it("keeps every breadcrumb visible without a collapsed menu", () => {
+		const { body } = render(Breadcrumbs, {
+			props: {
+				items: [
+					{ label: "Home", url: "/", icon: IconHome },
+					{ label: "Team settings", url: "/team/settings" },
+					{ label: "Collections", url: "/team/collections" },
+					{ label: "Tasks" }
+				]
+			}
+		});
+
+		expect(body).toContain('aria-label="Home"');
+		expect(body).toContain("Team settings");
+		expect(body).toContain("Collections");
+		expect(body).toContain("Tasks");
+		expect(body).not.toContain("More breadcrumbs");
+	});
 });

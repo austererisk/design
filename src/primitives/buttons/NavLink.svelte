@@ -30,17 +30,7 @@
 	};
 </script>
 
-<a
-	data-active={activeDerived}
-	data-child={child}
-	data-depth={depth}
-	data-expanded={expanded}
-	style:--navlink-depth={depth}
-	{href}
-	aria-current={activeDerived ? "page" : undefined}
-	aria-expanded={expanded}
-	onclick={onclick ? handleClick : undefined}
->
+{#snippet content()}
 	{#if avatar}
 		<span class="mark">{@render avatar()}</span>
 	{:else if Icon}
@@ -52,12 +42,43 @@
 			<Tag color={tag.color} label={tag.label} />
 		{/each}
 	{/if}
-</a>
+{/snippet}
+
+{#if href}
+	<a
+		class="nav-link"
+		data-active={activeDerived}
+		data-child={child}
+		data-depth={depth}
+		data-expanded={expanded}
+		style:--navlink-depth={depth}
+		{href}
+		aria-current={activeDerived ? "page" : undefined}
+		aria-expanded={expanded}
+		onclick={onclick ? handleClick : undefined}
+	>
+		{@render content()}
+	</a>
+{:else}
+	<button
+		type="button"
+		class="nav-link"
+		data-active={activeDerived}
+		data-child={child}
+		data-depth={depth}
+		data-expanded={expanded}
+		style:--navlink-depth={depth}
+		aria-expanded={expanded}
+		onclick={handleClick}
+	>
+		{@render content()}
+	</button>
+{/if}
 
 {@render children?.()}
 
 <style>
-	a {
+	.nav-link {
 		all: unset;
 		box-sizing: border-box;
 		height: var(--height-navlink);
@@ -105,7 +126,7 @@
 		transition: transform var(--transition-view-duration) var(--transition-view-easing);
 	}
 
-	a[data-expanded="true"] .icon :global(svg) {
+	.nav-link[data-expanded="true"] .icon :global(svg) {
 		transform: rotate(90deg);
 	}
 

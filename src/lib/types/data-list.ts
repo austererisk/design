@@ -28,9 +28,23 @@ export type DataListProperty = {
 	componentProps?: Record<string, unknown> | undefined;
 };
 
-export type DataListItem = {
+export type DataListAction = {
+	/** Custom component rendered in the trailing action area. */
+	component: DataListComponent;
+	/** Additional props passed to the action component. */
+	componentProps?: Record<string, unknown> | undefined;
+};
+
+type DataListItemBase = {
 	id: string;
 	properties: DataListProperty[];
 	active?: boolean | undefined;
 	onclick?: ((event: MouseEvent) => void) | undefined;
 };
+
+export type DataListItem = DataListItemBase &
+	(
+		| { href: string; action?: never }
+		| { href?: never; action: DataListAction }
+		| { href?: never; action?: never }
+	);

@@ -2,6 +2,7 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ShellHarness from './Shell.test-harness.svelte';
+import ShellBindableHarness from './Shell.bindable.test-harness.svelte';
 
 const target = document.createElement('div');
 document.body.append(target);
@@ -58,7 +59,7 @@ describe('Shell mobile secondary pane', () => {
 		window.dispatchEvent(
 			new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
 		);
-		expect(document.activeElement?.classList.contains('secondary-close')).toBe(true);
+		expect(document.activeElement?.textContent).toBe('First');
 
 		window.dispatchEvent(
 			new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
@@ -66,6 +67,27 @@ describe('Shell mobile secondary pane', () => {
 		await flush();
 
 		expect(onClose).toHaveBeenCalledOnce();
+		expect(panel.hasAttribute('data-open')).toBe(false);
+		expect(document.activeElement).toBe(opener);
+	});
+
+	it('closes on Escape through bindable state when no callback is provided', async () => {
+		mounted = mount(ShellBindableHarness, { target }) as Record<string, unknown>;
+		flushSync();
+
+		const opener = target.querySelector<HTMLButtonElement>('button')!;
+		opener.focus();
+		opener.click();
+		await flush();
+
+		const panel = target.querySelector<HTMLElement>('#test-secondary')!;
+		expect(panel.hasAttribute('data-open')).toBe(true);
+
+		window.dispatchEvent(
+			new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+		);
+		await flush();
+
 		expect(panel.hasAttribute('data-open')).toBe(false);
 		expect(document.activeElement).toBe(opener);
 	});

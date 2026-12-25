@@ -1,8 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import type { Breadcrumb, DropdownMenuItem } from "../../lib/types/ui.js";
-	import DotsVerticalIcon from "@tabler/icons-svelte-runes/icons/dots-vertical";
-	import DropdownMenu from "../../primitives/DropdownMenu.svelte";
+	import type { Breadcrumb } from "../../lib/types/ui.js";
 
 	type Props = {
 		/** Full trail, including the app's home crumb. */
@@ -17,10 +15,8 @@
 
 	const { items, rightAction, ariaLabel = "Breadcrumb" }: Props = $props();
 
-	const displayTrail = $derived(items);
-	const ancestors = $derived(displayTrail.slice(0, -1));
-	const currentCrumb = $derived(displayTrail[displayTrail.length - 1]);
-	const collapseAncestors = $derived(ancestors.length > 1);
+	const ancestors = $derived(items.slice(0, -1));
+	const currentCrumb = $derived(items[items.length - 1]);
 
 	function isSafeHref(url: string | undefined): url is string {
 		if (!url) return false;
@@ -28,14 +24,6 @@
 		if (!compact) return false;
 		return !/^(?:javascript|data|vbscript|file):/i.test(compact);
 	}
-
-	const overflowItems = $derived<DropdownMenuItem[]>(
-		ancestors.map((crumb) => ({
-			label: crumb.label,
-			icon: crumb.icon,
-			href: isSafeHref(crumb.url) ? crumb.url : undefined,
-		})),
-	);
 </script>
 
 {#snippet crumbContent(crumb: Breadcrumb)}
@@ -64,35 +52,12 @@
 <div class="breadcrumbs-shell">
 	<div class="breadcrumbs no-print">
 		<nav class="breadcrumb-trail" aria-label={ariaLabel}>
-			{#if collapseAncestors}
-				<span class="breadcrumb-collapsed">
+			{#each ancestors as crumb, i (crumb.url ?? `${crumb.label}-${i}`)}
+				{#if i > 0}
 					<span class="separator" aria-hidden="true">/</span>
-					<DropdownMenu
-						items={overflowItems}
-						triggerProps={{
-							icon: DotsVerticalIcon,
-							label: "More breadcrumbs",
-							variant: "icon",
-							hideLabel: true,
-						}}
-					/>
-				</span>
-				<span class="breadcrumb-expanded">
-					{#each ancestors as crumb, i (crumb.url ?? `${crumb.label}-${i}`)}
-						{#if i > 0}
-							<span class="separator" aria-hidden="true">/</span>
-						{/if}
-						{@render trailCrumb(crumb)}
-					{/each}
-				</span>
-			{:else}
-				{#each ancestors as crumb, i (crumb.url ?? `${crumb.label}-${i}`)}
-					{#if i > 0}
-						<span class="separator" aria-hidden="true">/</span>
-					{/if}
-					{@render trailCrumb(crumb)}
-				{/each}
-			{/if}
+				{/if}
+				{@render trailCrumb(crumb)}
+			{/each}
 
 			{#if currentCrumb}
 				<span class="separator" aria-hidden="true">/</span>
@@ -158,23 +123,29 @@
 		all: unset;
 		display: block;
 		max-width: 14rem;
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		font-weight: var(--font-weight-medium);
 		color: var(--color-text-primary);
 		flex: 0 1 auto;
-		min-width: 0;
+		min-width: 3ch;
 	}
 
 	.breadcrumb:has(.breadcrumb-icon) {
 		display: inline-flex;
 		align-items: center;
 		line-height: 1;
+		flex-shrink: 0;
+		max-width: none;
+		min-width: 0;
 	}
 
 	.breadcrumb-icon {
 		display: inline-flex;
+		flex-shrink: 0;
 	}
 
 	.breadcrumb-icon :global(svg) {
@@ -187,27 +158,7 @@
 		cursor: pointer;
 	}
 
-	a.breadcrumb:hover {
+	a.breadcrumb:not(:has(.breadcrumb-icon)) {
 		text-decoration: underline;
-	}
-
-	.breadcrumb-collapsed {
-		display: none;
-		align-items: center;
-		gap: var(--spacing-sm);
-	}
-
-	.breadcrumb-expanded {
-		display: contents;
-	}
-
-	@media screen and (max-width: 768px) {
-		.breadcrumb-collapsed {
-			display: flex;
-		}
-
-		.breadcrumb-expanded {
-			display: none;
-		}
 	}
 </style>

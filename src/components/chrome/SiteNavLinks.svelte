@@ -67,7 +67,7 @@
 		color: var(--color-text-secondary);
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-heading);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		&:hover {
 			color: var(--color-text-primary);
 		}

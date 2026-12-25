@@ -44,6 +44,8 @@
 	const resolvedSrc = $derived(imageSrc || bytesObjectUrl() || null);
 
 	const validatedSize = $derived(Math.max(0, size) || 40);
+	const decorative = $derived(alt === "");
+	const fallbackLabel = $derived(alt ?? fallback);
 
 	const showImage = $derived(!!resolvedSrc && resolvedSrc !== failedSrc);
 
@@ -83,7 +85,7 @@
 		<img
 			class="avatar-image"
 			src={resolvedSrc}
-			alt={alt || fallback}
+			alt={alt ?? fallback}
 			style:object-fit={objectFit}
 			onerror={() => {
 				failedSrc = resolvedSrc;
@@ -91,11 +93,21 @@
 		/>
 	{:else if icon}
 		{const Icon = $derived(icon)}
-		<span class="avatar-fallback avatar-icon" aria-hidden="true">
-			<Icon />
+		<span
+			class="avatar-fallback avatar-icon"
+			role={decorative ? undefined : "img"}
+			aria-label={decorative ? undefined : fallbackLabel}
+			aria-hidden={decorative ? "true" : undefined}
+		>
+			<Icon aria-hidden="true" />
 		</span>
 	{:else}
-		<span class="avatar-fallback">{initials}</span>
+		<span
+			class="avatar-fallback"
+			role={decorative ? undefined : "img"}
+			aria-label={decorative ? undefined : fallbackLabel}
+			aria-hidden={decorative ? "true" : undefined}
+		>{initials}</span>
 	{/if}
 </div>
 

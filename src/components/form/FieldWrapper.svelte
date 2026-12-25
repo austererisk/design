@@ -1,11 +1,14 @@
 <script lang="ts">
     import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
+    import { setFieldContext } from '../../lib/helpers/fieldContext.js';
     import Error from '../../primitives/Error.svelte';
     import type { FieldViewType, GridSpan } from '../../lib/types/ui.js';
     import type { Snippet } from "svelte";
 
     type FieldWrapperProps = {
         children: Snippet;
+        /** Id shared by the label and the wrapped field control. */
+        id?: string | undefined;
         span?: GridSpan | undefined;
         /** Omit for property/properties fields; form section title is used instead. */
         label?: string | undefined;
@@ -22,6 +25,7 @@
 
     const {
         children,
+        id,
         span = 12,
         label,
         labelActions,
@@ -33,40 +37,43 @@
     }: FieldWrapperProps = $props();
 
     const uid = $props.id();
+    const controlId = $derived(id ?? `${uid}-control`);
     const errorId = $derived(error ? (providedErrorId ?? `${uid}-error`) : undefined);
     const descriptionId = $derived(
         description !== undefined ? `${uid}-description` : undefined,
     );
+
+    setFieldContext({
+        controlId: () => controlId,
+        label: () => label,
+        descriptionId: () => descriptionId,
+        error: () => error,
+        errorId: () => errorId,
+        required: () => required,
+    });
 </script>
 
 <div
     class={["form-field", "v-stack-xs", "min-w-0", `child-span-${span}`]}
     data-view={view}
     data-invalid={error ? "true" : undefined}
-    aria-invalid={error ? true : undefined}
-    aria-describedby={errorId}
 >
     {#if label}
         <div class="form-field-label h-stack-sm">
             {#if description !== undefined}
-                <button
-                    type="button"
-                    class="field-label-tooltip"
-                    {@attach tooltip(description)}
-                    aria-describedby={descriptionId}
-                >
+                <label for={controlId} class="field-label-text" {@attach tooltip(description)}>
                     {label}
                     {#if required}
                         <span class="required">*</span>
                     {/if}
-                </button>
+                </label>
             {:else}
-                <span class="field-label-text">
+                <label for={controlId} class="field-label-text">
                     {label}
                     {#if required}
                         <span class="required">*</span>
                     {/if}
-                </span>
+                </label>
             {/if}
             {#if labelActions}
                 <div class="form-field-label-actions">
@@ -83,8 +90,7 @@
 </div>
 
 <style>
-    .field-label-text,
-    .field-label-tooltip {
+    .field-label-text {
         display: inline-flex;
         align-items: center;
         gap: var(--spacing-sm);
@@ -93,21 +99,7 @@
         max-width: 100%;
         color: inherit;
         font: inherit;
-    }
-
-    .field-label-tooltip {
-        all: unset;
-        display: inline-flex;
-        align-items: center;
-        gap: var(--spacing-sm);
-        width: max-content;
-        max-width: 100%;
-        border: var(--border-width) solid transparent;
-        border-radius: var(--border-radius);
         cursor: pointer;
-        &:focus-visible {
-            border-color: var(--color-focus);
-        }
     }
 
     .form-field-label {

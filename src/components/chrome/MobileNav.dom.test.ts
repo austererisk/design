@@ -38,4 +38,26 @@ describe('MobileNav', () => {
 
 		unmount(component);
 	});
+
+	it("keeps the section button icon-only with its accessible label", () => {
+		const target = document.createElement("div");
+		const component = mount(MobileNav, {
+			target,
+			props: {
+				items,
+				barItems: items.slice(0, 3),
+				dialogLabel: "Navigation",
+				hasSecondary: true
+			}
+		});
+		flushSync();
+
+		const sectionButton = target.querySelector<HTMLButtonElement>(
+			'button[aria-label="Open Section"]'
+		);
+		expect(sectionButton).not.toBeNull();
+		expect(sectionButton?.textContent?.trim()).toBe("");
+
+		unmount(component);
+	});
 });

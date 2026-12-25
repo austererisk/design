@@ -81,6 +81,7 @@
         aria-label={iconOnly ? label : undefined}
         {@attach tooltip(iconOnly ? label : undefined)}
         class={className}
+        onclick={handleClick}
         {...props}
     >
         {@render iconComponent()}

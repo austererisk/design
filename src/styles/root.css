@@ -85,11 +85,15 @@
     /* Note: --height-breadcrumbs is defined in responsive files (breakpoint-mobile.css, breakpoint-tablet.css, breakpoint-desktop.css) */
     /* Note: --height-footer for mobile/tablet (bottom drawer) is defined in breakpoint-mobile.css and breakpoint-tablet.css */
     --height-footer: var(--height-header);
+    --height-bottom-drawer: min(
+        75dvh,
+        calc(100dvh - var(--height-footer) - env(safe-area-inset-bottom, 0px))
+    );
     --bottom-drawer-button-height: calc(var(--height-header) * 0.92);
     --height-checkbox: 1.375rem;
     --height-menu-item: 32px;
     --height-header: 52px;
-    --height-button: 40px;
+    --height-button: 38px;
     --height-table-head: 28px;
     --height-toggle: 28px;
     --height-field-card: calc(var(--height-field) - var(--spacing-md));
@@ -102,6 +106,9 @@
     --width-tooltip: 250px;
     --content-max-width: 60rem;
     --size-tooltip-arrow: 8px;
+    --size-loading-spinner: 56px;
+    --size-loading-spinner-ring: 45px;
+    --border-width-loading-spinner: 6px;
     /* Icon-only table actions — match button height so touch targets stay square. */
     --width-button: var(--height-button);
 
@@ -112,7 +119,6 @@
     /* Border */
     --border-radius: 4px;
     --border-width: 1px;
-    --border-width-thin: 0.5px;
     --border-default: var(--border-width) solid var(--color-border);
 
     /* Shadows */
@@ -122,6 +128,7 @@
     --transition-hover: opacity 0.035s ease-in-out;
     --transition-view-duration: 120ms;
     --transition-view-easing: cubic-bezier(0.2, 0, 0, 1);
+    --animation-duration-spin: 1.2s;
 
     /* Z-index
        BlankPage (auth / create-join) uses `--z-index-progress`. Root feedback
@@ -148,25 +155,20 @@
 
     /* Spacing / padding shared across breakpoints (breakpoint tokens are added in breakpoint-*.css). */
     --spacing-prose: 1.25rem;
-    --page-padding: var(--spacing-lg);
+    --prose-list-indent: 40px;
     --table-cell-padding: 0 var(--spacing-sm);
     --padding-button: 0 var(--spacing-md);
     --padding-navlink: 0 var(--spacing-sm);
     --padding-field: 0 var(--spacing-sm);
 
-    /* Modal chrome — fixed across breakpoints (not breakpoint spacing tokens). */
-    --spacing-modal-padding: 24px;
-    --spacing-modal-section-gap: 24px;
-    --spacing-modal-title-icon-gap: 10px;
-
     /* Universal Colors */
     --color-white: rgb(255, 255, 255);
 
-    /* Icon Size + stroke (Tabler outline). Unitless 1.5 — do not use px. */
+    /* Icon Size + stroke (Tabler outline). Unitless — do not use px. */
     --icon-size-default: 18px;
     --icon-size-navlink: 16px;
     --icon-size-button: calc(var(--height-button) * 0.475);
-    --icon-stroke-width: 1.5;
+    --icon-stroke-width: 1.75;
 
     --gap-button: 11px;
     /* Focus */
@@ -245,7 +247,7 @@ a[data-active]:not(:has(.avatar)) svg[viewBox="0 0 24 24"] {
     outline: none;
 }
 
-:is(button, a, input, select, textarea, [tabindex]):focus-visible {
+:is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
     border-color: var(--color-focus);
 }
 
@@ -429,11 +431,10 @@ hr {
  */
 .container {
     width: 100%;
-    max-width: 1440px;
+    max-width: var(--content-max-width);
     margin: 0 auto;
     padding-left: var(--spacing-md);
     padding-right: var(--spacing-md);
-
 }
 
 .full-width {
@@ -473,7 +474,7 @@ input {
    ≥3:1 against both the track and the page background (WCAG 1.4.11). */
 * {
     scrollbar-width: thin;
-    scrollbar-color: var(--scrollbar-thumb, #767676) var(--scrollbar-track, #eeeeee);
+    scrollbar-color: var(--scrollbar-thumb, var(--light-scrollbar-thumb)) var(--scrollbar-track, var(--light-scrollbar-track));
 }
 
 @supports not (scrollbar-color: auto) {
@@ -488,12 +489,12 @@ input {
     }
 
     ::-webkit-scrollbar-thumb {
-        background-color: var(--scrollbar-thumb, #767676);
+        background-color: var(--scrollbar-thumb, var(--light-scrollbar-thumb));
         border-radius: 6px;
     }
 
     ::-webkit-scrollbar-track {
-        background-color: var(--scrollbar-track, #eeeeee);
+        background-color: var(--scrollbar-track, var(--light-scrollbar-track));
     }
 }
 

@@ -15,11 +15,7 @@
 </script>
 
 <div class="page-banner">
-	<MessageBlock {title} {message} {severity} {role} fullWidth>
-		{#snippet action()}
-			{@render children?.()}
-		{/snippet}
-	</MessageBlock>
+	<MessageBlock {title} {message} {severity} {role} fullWidth action={children} />
 </div>
 
 <style>

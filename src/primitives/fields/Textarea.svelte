@@ -3,6 +3,7 @@
 	import type { FieldViewType } from "../../lib/types/ui.js";
 	import type { HTMLTextareaAttributes } from "svelte/elements";
 	import Error from "../Error.svelte";
+	import { getFieldContext, joinIds } from "../../lib/helpers/fieldContext.js";
 
 	type Props = {
 		name: string;
@@ -55,10 +56,22 @@
 	}: Props = $props();
 
 	const uid = $props.id();
-	const effectiveAriaInvalid = $derived(error ? true : ariaInvalid);
-	const errorId = $derived(error ? `${id ?? name ?? uid}-error` : undefined);
+	const field = getFieldContext();
+	const resolvedId = $derived(id ?? field?.controlId());
+	const fieldError = $derived(field?.error() ?? error);
+	const ownsError = $derived(field?.error() === undefined);
+	const effectiveRequired = $derived(required ?? field?.required());
+	const effectiveAriaInvalid = $derived(fieldError ? true : ariaInvalid);
+	const errorId = $derived(
+		fieldError
+			? (field?.errorId() ?? `${resolvedId ?? name ?? uid}-error`)
+			: undefined
+	);
+	const describedById = $derived(field?.descriptionId());
 	const effectiveAriaDescribedBy = $derived(
-		error ? [ariaDescribedBy, errorId].filter(Boolean).join(' ') : ariaDescribedBy
+		fieldError
+			? joinIds(ariaDescribedBy, describedById, errorId)
+			: joinIds(ariaDescribedBy, describedById)
 	);
 	let draft = $state(untrack(() => value ?? ""));
 </script>
@@ -67,8 +80,8 @@
 	<textarea
 		{...restProps}
 		{name}
-		{id}
-		{required}
+		id={resolvedId}
+		required={effectiveRequired}
 		{rows}
 		{placeholder}
 		{disabled}
@@ -90,8 +103,8 @@
 	<textarea
 		{...restProps}
 		{name}
-		{id}
-		{required}
+		id={resolvedId}
+		required={effectiveRequired}
 		{rows}
 		{placeholder}
 		{disabled}
@@ -111,7 +124,9 @@
 	></textarea>
 {/if}
 
-<Error {error} id={errorId} role="alert" />
+{#if ownsError}
+	<Error {error} id={errorId} role="alert" />
+{/if}
 
 <style>
 	textarea {

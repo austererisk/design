@@ -33,8 +33,13 @@
 		return expanded[node.id] ?? true;
 	}
 
+	const collapsedByUser = new Set<string>();
+
 	function toggle(node: PageTreeItem): void {
-		expanded[node.id] = !isOpen(node);
+		const next = !isOpen(node);
+		expanded[node.id] = next;
+		if (next) collapsedByUser.delete(node.id);
+		else collapsedByUser.add(node.id);
 	}
 
 	function toggleOnNavigate(node: PageTreeItem, event: MouseEvent): void {
@@ -105,16 +110,19 @@
 		return result;
 	});
 
-	let expandedForHref: string | undefined | null = null;
+	let previousActiveHref: string | undefined | null = null;
 
 	$effect(() => {
-		if (expandedForHref === activeHref) return;
-		expandedForHref = activeHref;
-		if (!activeHref) return;
-		const path = findPath(root, activeHref);
-		if (!path) return;
+		const href = activeHref;
+		const path = href ? findPath(root, href) : null;
+		if (previousActiveHref !== href) {
+			previousActiveHref = href;
+			collapsedByUser.clear();
+		}
+		if (!href || !path) return;
 		for (const node of path.slice(0, -1)) {
-			if (expanded[node.id] === false) expanded[node.id] = true;
+			if (collapsedByUser.has(node.id)) continue;
+			if (expanded[node.id] !== true) expanded[node.id] = true;
 		}
 	});
 </script>

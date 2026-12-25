@@ -1,4 +1,5 @@
 <script lang="ts">
+	import IconDotsVertical from '@tabler/icons-svelte-runes/icons/dots-vertical';
 	import IconMenu2 from '@tabler/icons-svelte-runes/icons/menu-2';
 	import IconX from '@tabler/icons-svelte-runes/icons/x';
 	import type { UnpluginIcon } from '../../lib/types/ui.js';
@@ -104,9 +105,9 @@
 		onclick={toggleNavigation}
 	>
 		{#if open}
-			<IconX size={20} aria-hidden="true" />
+			<IconX aria-hidden="true" />
 		{:else}
-			<IconMenu2 size={20} aria-hidden="true" />
+			<IconMenu2 aria-hidden="true" />
 		{/if}
 		<span class="mobile-nav-label">{menuLabel}</span>
 	</button>
@@ -120,29 +121,29 @@
 			onclick={navigate}
 		>
 			{#if Icon}
-				<Icon size={20} aria-hidden="true" />
+				<Icon aria-hidden="true" />
 			{/if}
 			<span class="mobile-nav-label">{item.label}</span>
 		</a>
 	{/each}
 
-	<button
-		bind:this={sectionButton}
-		type="button"
-		class={["mobile-nav-button", secondaryOpen && "active"]}
-		disabled={!hasSecondary}
-		aria-label={secondaryOpen ? `Close ${sectionLabel}` : `Open ${sectionLabel}`}
-		aria-expanded={secondaryOpen}
-		aria-controls={secondaryId}
-		onclick={toggleSecondary}
-	>
-		{#if secondaryOpen}
-			<IconX size={20} aria-hidden="true" />
-		{:else}
-			<IconMenu2 size={20} aria-hidden="true" />
-		{/if}
-		<span class="mobile-nav-label">{sectionLabel}</span>
-	</button>
+	{#if hasSecondary}
+		<button
+			bind:this={sectionButton}
+			type="button"
+			class={["mobile-nav-button", secondaryOpen && "active"]}
+			aria-label={secondaryOpen ? `Close ${sectionLabel}` : `Open ${sectionLabel}`}
+			aria-expanded={secondaryOpen}
+			aria-controls={secondaryId}
+			onclick={toggleSecondary}
+		>
+			{#if secondaryOpen}
+				<IconX aria-hidden="true" />
+			{:else}
+				<IconDotsVertical aria-hidden="true" />
+			{/if}
+		</button>
+	{/if}
 </nav>
 
 <button
@@ -172,7 +173,7 @@
 						onclick={navigate}
 					>
 						{#if Icon}
-							<Icon size={20} aria-hidden="true" />
+							<Icon aria-hidden="true" />
 						{/if}
 						<span class="mobile-nav-label">{item.label}</span>
 					</a>
@@ -208,7 +209,7 @@
 		border-radius: var(--border-radius);
 		background: transparent;
 		color: var(--color-text-primary);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		text-decoration: none;
 		cursor: pointer;
 	}
@@ -253,7 +254,7 @@
 
 	.mobile-drawer-backdrop {
 		position: fixed;
-		inset: 0;
+		inset: 0 0 calc(var(--height-footer) + env(safe-area-inset-bottom, 0px)) 0;
 		z-index: var(--z-index-overlay);
 		padding: 0;
 		border: 0;
@@ -262,10 +263,7 @@
 
 	.mobile-drawer-sheet {
 		display: flex;
-		max-height: calc(
-			100dvh - var(--height-footer) - env(safe-area-inset-bottom, 0px) -
-				var(--height-breadcrumbs)
-		);
+		max-height: var(--height-bottom-drawer);
 		flex-direction: column;
 		overflow: auto;
 	}
@@ -280,7 +278,7 @@
 	}
 
 	.mobile-nav-grid .mobile-nav-label {
-		line-height: 1.15;
+		line-height: var(--line-height-heading);
 		text-align: center;
 		white-space: normal;
 	}

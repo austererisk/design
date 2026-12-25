@@ -24,16 +24,36 @@
 		children
 	}: Props = $props();
 
-	const titleId = $props.id();
+	const uid = $props.id();
+	const titleId = `${uid}-title`;
+	const descriptionId = `${uid}-description`;
 	let dialog = $state<HTMLDialogElement | null>(null);
 	let pressedOutside = false;
 	setDialogPortalTarget(() => dialog);
+
+	function focusInitial(element: HTMLDialogElement): void {
+		const preferred = element.querySelector<HTMLElement>("[autofocus]");
+		const bodyControl = [
+			...element.querySelectorAll<HTMLElement>(
+				'.dialog-body :is(input, select, textarea, button, a[href], [tabindex]:not([tabindex="-1"]), [contenteditable="true"])'
+			),
+		].find(
+			(control) =>
+				!control.hasAttribute("disabled") &&
+				!(control instanceof HTMLInputElement && control.type === "hidden")
+		);
+		const fallback = element.querySelector<HTMLElement>(
+			'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+		);
+		(preferred ?? bodyControl ?? fallback)?.focus();
+	}
 
 	$effect(() => {
 		const element = dialog;
 		if (!element) return;
 		if (open && !element.open) {
 			element.showModal();
+			focusInitial(element);
 		} else if (!open && element.open) {
 			element.close();
 		}
@@ -76,6 +96,7 @@
 	bind:this={dialog}
 	class={className ? `dialog ${className}` : "dialog"}
 	aria-labelledby={titleId}
+	aria-describedby={description ? descriptionId : undefined}
 	oncancel={handleCancel}
 	onpointerdown={handlePointerDown}
 	onpointerup={handlePointerUp}
@@ -89,7 +110,7 @@
 		{/if}
 	</div>
 	{#if description}
-		<p class="dialog-description">{description}</p>
+		<p id={descriptionId} class="dialog-description">{description}</p>
 	{/if}
 	<div class="dialog-body">
 		{@render children()}

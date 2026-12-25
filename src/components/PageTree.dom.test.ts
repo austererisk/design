@@ -86,6 +86,23 @@ describe('PageTree', () => {
 		unmount(component);
 	});
 
+	it('opens active ancestors when tree data loads for the same active href', () => {
+		const target = document.createElement('div');
+		const emptyRoot: PageTreeItem = { id: 'root', label: 'Home', children: [] };
+		const props = createTreeProps(emptyRoot, '/child');
+		const component = mount(PageTree, { target, props });
+		flushSync();
+		expect(target.textContent).not.toContain('Child');
+
+		props.root = root;
+		flushSync();
+
+		expect(target.textContent).toContain('Child');
+		const parent = target.querySelector<HTMLAnchorElement>('a[href="/parent"]');
+		expect(parent?.getAttribute('data-expanded')).toBe('true');
+		unmount(component);
+	});
+
 	it('renders an item without href as a static label', () => {
 		const target = document.createElement('div');
 		const staticRoot: PageTreeItem = {

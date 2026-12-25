@@ -51,19 +51,19 @@
     .lds-ring {
         display: inline-block;
         position: relative;
-        width: 56px;
-        height: 56px;
+        width: var(--size-loading-spinner);
+        height: var(--size-loading-spinner);
     }
     .lds-ring div {
         box-sizing: border-box;
         display: block;
         position: absolute;
-        width: 45px;
-        height: 45px;
+        width: var(--size-loading-spinner-ring);
+        height: var(--size-loading-spinner-ring);
         margin: var(--spacing-xs);
-        border: 6px solid currentColor;
+        border: var(--border-width-loading-spinner) solid currentColor;
         border-radius: 50%;
-        animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        animation: lds-ring var(--animation-duration-spin) cubic-bezier(0.5, 0, 0.5, 1) infinite;
         border-color: currentColor transparent transparent transparent;
     }
     .lds-ring div:nth-child(1) {

@@ -35,7 +35,7 @@ export function resolveSeoImageUrl(
   image: SeoImage,
   fallback?: SeoImage,
 ): string | undefined {
-  const src = extractImageSrc(image) ?? extractImageSrc(fallback);
+  const src = extractImageSrc(image) || extractImageSrc(fallback);
   if (!src) return undefined;
   return toAbsoluteUrl(siteBase, src);
 }

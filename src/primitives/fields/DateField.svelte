@@ -1,5 +1,6 @@
 <script lang="ts">
     import { DatePicker } from "bits-ui";
+    import { onMount, tick } from "svelte";
     import type { FieldViewType } from '../../lib/types/ui.js';
     import {
         findSupportedTimezone,
@@ -15,8 +16,10 @@
         type ZonedDateTime,
     } from "@internationalized/date";
     import { localeStore } from '../../lib/store/locale.svelte.js';
+    import { defaultLocale } from '../../lib/constants/locales.js';
     import { timezoneShort } from '../../lib/constants/timezones.js';
     import { tooltip } from '../../lib/helpers/tooltip.svelte.js';
+    import { getFieldContext, joinIds } from '../../lib/helpers/fieldContext.js';
     import type { TimezoneType } from '../../lib/types/timezone.js';
     import Spacer from "../Spacer.svelte";
     import Error from "../Error.svelte";
@@ -34,23 +37,21 @@
     type Props = {
         name: string;
         value: ZonedDateTime | undefined;
-        onchange: (value: ZonedDateTime) => void;
+        onchange: (value: ZonedDateTime | undefined) => void;
         view?: FieldViewType | undefined;
         /** `"day"`: date only. `"minute"`: date + time. */
         granularity?: "day" | "minute" | undefined;
         /** When set, used instead of `timezoneStore.current` for parse/format/`toZoned`. */
         timeZone?: string | undefined;
-        /**
-         * When true, show date + time segments (time may still be optional unless
-         * `timeRequired`). Prefer over forcing `granularity="minute"` for forms
-         * that follow field `rules.timeRequired` (see GeoTeams plan 0.1.10).
-         */
+        /** Force time segments on even when `granularity="day"`. */
         optionalTime?: boolean | undefined;
-        /**
-         * When true, time must be part of the value (no date-only / midnight collapse).
-         * When false, midnight wall time collapses to `YYYY-MM-DD` on change.
-         */
+        /** Force time segments on even when `granularity="day"`. */
         timeRequired?: boolean | undefined;
+        required?: boolean | undefined;
+        /** Visible or accessible label for the date field. */
+        label?: string | undefined;
+        "aria-label"?: string | undefined;
+        "aria-describedby"?: string | undefined;
         /**
          * When false, dates before today (entry TZ) are unavailable.
          * Default true (allow previous dates).
@@ -74,6 +75,10 @@
         timeZone,
         optionalTime = false,
         timeRequired = false,
+        required,
+        label,
+        "aria-label": ariaLabel,
+        "aria-describedby": ariaDescribedBy,
         allowPrevious = true,
         calendarLabel = "Due date",
         error,
@@ -82,14 +87,35 @@
     }: Props = $props();
 
     const uid = $props.id();
-    const errorId = $derived(error ? `${uid}-error` : undefined);
+    const field = getFieldContext();
+    const fieldError = $derived(field?.error() ?? error);
+    const ownsError = $derived(field?.error() === undefined);
+    const effectiveRequired = $derived(required ?? field?.required());
+    const accessibleLabel = $derived(label ?? field?.label() ?? calendarLabel);
+    const errorId = $derived(
+        fieldError
+            ? (field?.errorId() ?? `${uid}-error`)
+            : undefined
+    );
+    const describedById = $derived(field?.descriptionId());
+    const effectiveAriaDescribedBy = $derived(
+        fieldError
+            ? joinIds(ariaDescribedBy, describedById, errorId)
+            : joinIds(ariaDescribedBy, describedById)
+    );
 
-    let editableTimeZone = $state<TimezoneType>(timezoneStore.current);
+    let hydrated = $state(false);
+    let editableTimeZone = $state<TimezoneType>("UTC");
+    onMount(() => {
+        hydrated = true;
+        editableTimeZone = timezoneStore.current;
+    });
     /** Short-code button until click — then SelectField + items mount. */
     let tzPickerReady = $state(false);
     let tzPickerOpen = $state(false);
-    let TzSelectField = $state<typeof SelectFieldType | null>(null);
     let tzSelectItems = $state<TzSelectItem[] | null>(null);
+    let TzSelectField = $state<typeof SelectFieldType | null>(null);
+    let tzCodeButton = $state<HTMLButtonElement | null>(null);
 
     function zoneFromValue(raw: ZonedDateTime | undefined): string | undefined {
         return raw?.timeZone;
@@ -97,7 +123,9 @@
 
     /** Existing values keep their stored zone; the account zone is only a default. */
     const valueTimeZone = $derived(zoneFromValue(value));
-    const timezone = $derived(valueTimeZone ?? timeZone ?? editableTimeZone);
+    const timezone = $derived(
+        valueTimeZone ?? timeZone ?? (hydrated ? editableTimeZone : "UTC"),
+    );
     const timezoneCode = $derived(timezoneShort(timezone));
 
     /** Time segments + short TZ: always for optional/required time modes, else granularity. */
@@ -110,7 +138,9 @@
     );
 
     /** Viewer zone decides "today"; the value zone only decides display. */
-    const validationTimeZone = $derived(timeZone ?? timezoneStore.current);
+    const validationTimeZone = $derived(
+        timeZone ?? (hydrated ? timezoneStore.current : "UTC"),
+    );
     const minValue = $derived(
         allowPrevious || !timezone
             ? undefined
@@ -127,7 +157,12 @@
     }
 
     function setValue(newValue: DateValue | undefined) {
-        if (!newValue || !timezone) return;
+        if (!newValue) {
+            if (effectiveRequired) return;
+            onchange(undefined);
+            return;
+        }
+        if (!timezone) return;
         if (!allowPrevious) {
             const cal = toCalendarDate(newValue);
             if (cal.compare(today(validationTimeZone)) < 0) return;
@@ -186,6 +221,7 @@
         tzPickerOpen = open;
         if (!open) {
             tzPickerReady = false;
+            void tick().then(() => tzCodeButton?.focus());
         }
     }
 </script>
@@ -195,20 +231,24 @@
     fixedWeeks={true}
     granularity={effectiveGranularity}
     hideTimeZone={true}
+    required={effectiveRequired}
     {...pickerValue !== undefined ? { value: pickerValue } : {}}
     onValueChange={setValue}
     {...minValue !== undefined ? { minValue } : {}}
     {...placeholder !== undefined ? { placeholder } : {}}
-    {calendarLabel}
-    locale={localeStore.current}
+    calendarLabel={accessibleLabel}
+    locale={hydrated ? localeStore.current : defaultLocale}
     disableDaysOutsideMonth={false}
 >
+    <DatePicker.Label class="visually-hidden">{accessibleLabel}</DatePicker.Label>
     <div class="date-field-wrapper" data-field data-view={view} data-color={color}>
         <DatePicker.Input
             {name}
+            id={field?.controlId()}
             data-date-field-input
-            aria-invalid={error ? true : undefined}
-            aria-describedby={errorId}
+            aria-label={ariaLabel}
+            aria-invalid={fieldError ? true : undefined}
+            aria-describedby={effectiveAriaDescribedBy}
         >
             {#snippet children({ segments })}
                 {#each segments as { part, value: segmentValue }, i (part + i)}
@@ -236,6 +276,7 @@
                         />
                     {:else}
                         <button
+                            bind:this={tzCodeButton}
                             type="button"
                             class="date-field-tz-code"
                             aria-label="Timezone {timezoneCode}"
@@ -249,8 +290,8 @@
                     id={`${uid}-trigger`}
                     class="date-field-calendar-trigger"
                     aria-label={triggerLabel}
-                    aria-invalid={error ? true : undefined}
-                    aria-describedby={errorId}
+                    aria-invalid={fieldError ? true : undefined}
+                    aria-describedby={effectiveAriaDescribedBy}
                     {@attach tooltip(triggerLabel)}
                 >
                     <CalendarIcon />
@@ -308,7 +349,9 @@
     </DatePicker.Content>
 </DatePicker.Root>
 
-<Error {error} id={errorId} role="alert" />
+{#if ownsError}
+    <Error error={fieldError} id={errorId} role="alert" />
+{/if}
 
 <style>
     .date-field-wrapper {
@@ -321,7 +364,7 @@
         &[data-view="cell"] {
             height: var(--height-row);
         }
-        /* Overdue due date — same signal as Inbox rows (GeoTeams 0.2.44). */
+        /* Overdue due date uses the shared error text tone. */
         &[data-color="error"] {
             color: var(--color-text-error);
         }
@@ -342,6 +385,8 @@
         box-sizing: border-box;
         display: inline-flex;
         align-items: center;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         height: auto;
         max-width: 6em;
         cursor: pointer;
@@ -365,6 +410,8 @@
         box-sizing: border-box;
         display: flex;
         align-items: center;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         min-width: 0;
         width: max-content;
         max-width: 6em;
@@ -395,6 +442,8 @@
         box-sizing: border-box;
         display: flex;
         align-items: center;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         gap: var(--spacing-xs);
         width: 100%;
         line-height: 1;
@@ -491,6 +540,9 @@
     :global([data-calendar-prev-button]),
     :global([data-calendar-next-button]) {
         all: unset;
+        box-sizing: border-box;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         cursor: pointer;
         height: var(--height-button);
         width: var(--height-button);
@@ -507,6 +559,9 @@
 
     .date-field-wrapper :global(button[data-segment="trigger"]) {
         all: unset;
+        box-sizing: border-box;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--border-radius);
         &:focus-visible {
             border-color: var(--color-focus);
         }

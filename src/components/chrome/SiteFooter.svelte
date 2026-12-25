@@ -109,9 +109,14 @@
 		gap: var(--spacing-xs);
 	}
 	.footer-links a {
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		color: var(--color-text-secondary);
 		text-decoration: none;
 		white-space: nowrap;
+		&:focus-visible {
+			border-color: var(--color-focus);
+		}
 	}
 
 	.footer-associations {

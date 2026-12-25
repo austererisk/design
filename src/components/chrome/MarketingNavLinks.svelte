@@ -33,11 +33,16 @@
 	.nav-link {
 		text-decoration: none;
 		color: var(--color-text-secondary);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		font-weight: var(--font-weight-medium);
 		line-height: var(--line-height-heading);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		&:hover {
 			color: var(--color-text-primary);
+		}
+		&:focus-visible {
+			border-color: var(--color-focus);
 		}
 	}
 

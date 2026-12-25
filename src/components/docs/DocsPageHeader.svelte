@@ -14,8 +14,6 @@
 <div class="page-header">
 	{#if safeIcon}
 		<span class="page-header-icon">{@html safeIcon}</span>
-	{:else if icon}
-		<span class="page-header-icon">{icon}</span>
 	{/if}
 	<h1>{title}</h1>
 </div>

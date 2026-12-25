@@ -22,12 +22,14 @@
 	aria-atomic="false"
 >
 	{#each alerts.items as alert (alert.config.id)}
+		{const AlertComponent = $derived(alert.render.component)}
 		<div
 			animate:flip={flipParams}
 			in:fly={flyParams}
 			out:fade={fadeParams}
-			use:alerts.actions.render={alert}
-		></div>
+		>
+			<AlertComponent {...alert.render.props()} />
+		</div>
 	{/each}
 </aside>
 

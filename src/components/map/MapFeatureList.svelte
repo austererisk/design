@@ -37,13 +37,20 @@
 		border-radius: var(--border-radius);
 		background: var(--color-bg-primary);
 		color: var(--color-text-primary);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 	}
 
 	.map-features summary {
+		box-sizing: border-box;
 		min-height: var(--height-button);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
 		cursor: pointer;
 		font-weight: var(--font-weight-medium);
+	}
+
+	.map-features summary:focus-visible {
+		border-color: var(--color-focus);
 	}
 
 	.map-features-note {

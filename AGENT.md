@@ -11,6 +11,8 @@ Package rules for agents working in this repository.
 - `src/lib` — shared types, constants, helpers, and stores.
 - `src/dev` — local playground.
 
+Product definition lives in consuming apps; see `agent-docs/Agent.md`.
+
 Use relative imports inside `src`. Do not add path aliases or app imports.
 `$app/*` is forbidden.
 

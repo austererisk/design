@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { trapTabKey } from "../../lib/helpers/focusTrap.js";
+	import { setDialogPortalTarget } from "../../lib/helpers/dialogPortalTarget.js";
 
 	type Props = {
 		open: boolean;
@@ -24,6 +25,7 @@
 
 	let dialog = $state<HTMLDialogElement | null>(null);
 	let opener: HTMLElement | null = null;
+	setDialogPortalTarget(() => dialog);
 
 	$effect(() => {
 		const element = dialog;
@@ -84,6 +86,7 @@
 		border: 0;
 		background-color: var(--color-bg-primary);
 		color: var(--color-text-primary);
+		pointer-events: auto;
 	}
 
 	.drawer-sheet {
@@ -92,10 +95,7 @@
 		z-index: var(--z-index-drawer);
 		width: 100%;
 		max-width: 100%;
-		max-height: calc(
-			100dvh - var(--height-footer) - env(safe-area-inset-bottom, 0px) -
-				var(--height-breadcrumbs)
-		);
+		max-height: var(--height-bottom-drawer);
 		border-top: var(--border-default);
 	}
 

@@ -1,25 +1,16 @@
 import type { Attachment } from "svelte/attachments";
+import {
+	arrow,
+	autoUpdate,
+	computePosition,
+	flip,
+	offset,
+	shift,
+} from "@floating-ui/dom";
 
 const SHOW_DELAY_MS = 400;
+const HIDE_DELAY_MS = 120;
 const ARROW_SIZE_PX = 8;
-
-type FloatingModule = typeof import("@floating-ui/dom");
-
-/**
- * `@floating-ui/dom` is only needed once a tooltip is shown, so it is loaded
- * on demand (~16 KB) instead of shipping with every page.
- */
-let floatingModule: Promise<FloatingModule> | undefined;
-
-function loadFloating(): Promise<FloatingModule> {
-	floatingModule ??= import("@floating-ui/dom").catch((error: unknown) => {
-		// Drop the cached rejection so the next hover retries instead of
-		// disabling tooltips for the rest of the session.
-		floatingModule = undefined;
-		throw error;
-	});
-	return floatingModule;
-}
 
 let nextTooltipId = 0;
 
@@ -29,9 +20,10 @@ function createTooltipId(): string {
 }
 
 /**
- * Hover and focus tooltip. 400 ms hover show delay; focus shows immediately.
- * Dismiss on click / blur / mouseleave / Escape. Uses `@floating-ui/dom`
- * (already in the bits-ui graph) instead of tippy / Popper.
+ * Hover and keyboard-focus tooltip with a 400 ms show delay. Dismiss on click /
+ * blur / pointer leave / Escape. The pointer may move onto the tooltip without
+ * dismissing it (WCAG 1.4.13). Uses `@floating-ui/dom`, already in the bits-ui
+ * graph, so there is no second positioning dependency.
  */
 export function tooltip(content: string | undefined): Attachment {
 	return (element) => {
@@ -40,14 +32,24 @@ export function tooltip(content: string | undefined): Attachment {
 		let floating: HTMLDivElement | undefined;
 		let arrowEl: HTMLDivElement | undefined;
 		let showTimer: ReturnType<typeof setTimeout> | undefined;
+		let hideTimer: ReturnType<typeof setTimeout> | undefined;
 		let stopAutoUpdate: (() => void) | undefined;
 		let describedById: string | undefined;
 		let documentKeydownAttached = false;
+		let hovered = false;
+		let focused = false;
+		let tipHovered = false;
 
 		function clearShowTimer() {
 			if (showTimer === undefined) return;
 			clearTimeout(showTimer);
 			showTimer = undefined;
+		}
+
+		function clearHideTimer() {
+			if (hideTimer === undefined) return;
+			clearTimeout(hideTimer);
+			hideTimer = undefined;
 		}
 
 		function addDescribedBy(id: string) {
@@ -84,6 +86,7 @@ export function tooltip(content: string | undefined): Attachment {
 
 		function hide() {
 			clearShowTimer();
+			clearHideTimer();
 			stopAutoUpdate?.();
 			stopAutoUpdate = undefined;
 			removeDocumentKeydown();
@@ -91,14 +94,15 @@ export function tooltip(content: string | undefined): Attachment {
 			floating?.remove();
 			floating = undefined;
 			arrowEl = undefined;
+			tipHovered = false;
 		}
 
-		const updatePosition = async (floatingLib: FloatingModule) => {
+		async function updatePosition() {
 			const tip = floating;
-			const arrow = arrowEl;
-			if (tip === undefined || arrow === undefined) return;
+			const arrowNode = arrowEl;
+			if (tip === undefined || arrowNode === undefined) return;
 
-			const { x, y, placement, middlewareData } = await floatingLib.computePosition(
+			const { x, y, placement, middlewareData } = await computePosition(
 				element,
 				tip,
 				{
@@ -107,17 +111,17 @@ export function tooltip(content: string | undefined): Attachment {
 					placement: "top-start",
 					strategy: "fixed",
 					middleware: [
-						floatingLib.offset(ARROW_SIZE_PX),
-						floatingLib.flip(),
-						floatingLib.shift({ padding: 8 }),
-						floatingLib.arrow({ element: arrow, padding: 4 }),
+						offset(ARROW_SIZE_PX),
+						flip(),
+						shift({ padding: 8 }),
+						arrow({ element: arrowNode, padding: 4 }),
 					],
 				},
 			);
 
 			// The tooltip may have been hidden or replaced while computePosition
 			// was pending; never touch detached nodes.
-			if (floating !== tip || arrowEl !== arrow) return;
+			if (floating !== tip || arrowEl !== arrowNode) return;
 
 			Object.assign(tip.style, {
 				left: `${x}px`,
@@ -138,16 +142,26 @@ export function tooltip(content: string | undefined): Attachment {
 							: "left";
 
 			const arrowData = middlewareData.arrow;
-			Object.assign(arrow.style, {
+			Object.assign(arrowNode.style, {
 				left: arrowData?.x != null ? `${arrowData.x}px` : "",
 				top: arrowData?.y != null ? `${arrowData.y}px` : "",
 				right: "",
 				bottom: "",
 				[staticSide]: `${-ARROW_SIZE_PX / 2}px`,
 			});
-		};
+		}
 
-		const show = () => {
+		function onTipEnter() {
+			tipHovered = true;
+			clearHideTimer();
+		}
+
+		function onTipLeave() {
+			tipHovered = false;
+			scheduleHide();
+		}
+
+		function show() {
 			if (floating !== undefined) return;
 			if (typeof document === "undefined") return;
 			clearShowTimer();
@@ -167,16 +181,22 @@ export function tooltip(content: string | undefined): Attachment {
 
 			const box = document.createElement("div");
 			box.className = "tooltip";
-			box.textContent = content;
+			box.textContent = content ?? "";
 
-			const arrow = document.createElement("div");
-			arrow.className = "tooltip-arrow";
-			arrow.setAttribute("aria-hidden", "true");
+			const arrowNode = document.createElement("div");
+			arrowNode.className = "tooltip-arrow";
+			arrowNode.setAttribute("aria-hidden", "true");
 
-			tip.append(box, arrow);
+			tip.append(box, arrowNode);
+			tip.addEventListener("mouseenter", onTipEnter);
+			tip.addEventListener("mouseleave", onTipLeave);
 			floating = tip;
-			arrowEl = arrow;
-			document.body.appendChild(tip);
+			arrowEl = arrowNode;
+			// A native modal dialog paints in the top layer above the page, so
+			// a tooltip on document.body would sit behind the dialog backdrop.
+			// Keep tips for dialog content inside that dialog's top layer.
+			const host = element.closest("dialog[open]") ?? document.body;
+			host.appendChild(tip);
 			addDescribedBy(id);
 
 			if (!documentKeydownAttached) {
@@ -184,52 +204,86 @@ export function tooltip(content: string | undefined): Attachment {
 				documentKeydownAttached = true;
 			}
 
-			void loadFloating()
-				.then((floatingLib) => {
-					// The pointer may have left and a new tip been created
-					// while the module was loading, so check this show's node
-					// rather than the shared `floating` reference.
-					if (floating !== tip || arrowEl !== arrow) return;
-					stopAutoUpdate = floatingLib.autoUpdate(element, tip, () => {
-						void updatePosition(floatingLib);
-					});
-				})
-				.catch(() => {
-					if (floating === tip) hide();
-				});
-		};
+			void updatePosition();
+			stopAutoUpdate = autoUpdate(element, tip, () => {
+				void updatePosition();
+			});
+		}
 
 		function scheduleShow() {
 			clearShowTimer();
-			showTimer = setTimeout(show, SHOW_DELAY_MS);
+			clearHideTimer();
+			if (floating !== undefined) return;
+			showTimer = setTimeout(() => {
+				showTimer = undefined;
+				show();
+			}, SHOW_DELAY_MS);
+		}
+
+		function shouldStayHidden() {
+			return !hovered && !focused && !tipHovered;
+		}
+
+		function scheduleHide() {
+			clearShowTimer();
+			if (floating === undefined) return;
+			clearHideTimer();
+			if (!shouldStayHidden()) return;
+			hideTimer = setTimeout(() => {
+				hideTimer = undefined;
+				if (shouldStayHidden()) hide();
+			}, HIDE_DELAY_MS);
 		}
 
 		function dismiss() {
 			hide();
 		}
 
-		function onFocus() {
-			clearShowTimer();
-			show();
+		function isInitialDialogFocus(event: FocusEvent): boolean {
+			const dialog = element.closest("dialog[open]");
+			if (!dialog) return false;
+			const related = event.relatedTarget;
+			return !(related instanceof Node && dialog.contains(related));
+		}
+
+		function onFocus(event: Event) {
+			if (isInitialDialogFocus(event as FocusEvent)) return;
+			focused = true;
+			scheduleShow();
+		}
+
+		function onBlur() {
+			focused = false;
+			scheduleHide();
+		}
+
+		function onMouseEnter() {
+			hovered = true;
+			scheduleShow();
+		}
+
+		function onMouseLeave() {
+			hovered = false;
+			scheduleHide();
 		}
 
 		function onElementKeydown(event: Event) {
 			if ((event as KeyboardEvent).key === "Escape") dismiss();
 		}
 
-		element.addEventListener("mouseenter", scheduleShow);
-		element.addEventListener("mouseleave", dismiss);
+		element.addEventListener("mouseenter", onMouseEnter);
+		element.addEventListener("mouseleave", onMouseLeave);
 		element.addEventListener("click", dismiss);
 		element.addEventListener("focus", onFocus);
-		element.addEventListener("blur", dismiss);
+		element.addEventListener("blur", onBlur);
 		element.addEventListener("keydown", onElementKeydown);
 
 		return () => {
-			element.removeEventListener("mouseenter", scheduleShow);
-			element.removeEventListener("mouseleave", dismiss);
+			element.removeEventListener("mouseenter", onMouseEnter);
+			element.removeEventListener("mouseleave", onMouseLeave);
 			element.removeEventListener("click", dismiss);
 			element.removeEventListener("focus", onFocus);
-			element.removeEventListener("blur", dismiss);
+			element.removeEventListener("blur", onBlur);
 			element.removeEventListener("keydown", onElementKeydown);
 			hide();
 		};

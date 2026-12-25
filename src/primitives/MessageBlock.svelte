@@ -159,7 +159,7 @@
 	}
 
 	.icon-column[data-loading="true"] :global(svg) {
-		animation: message-block-spin 0.8s linear infinite;
+		animation: message-block-spin var(--animation-duration-spin) linear infinite;
 	}
 
 	@keyframes message-block-spin {

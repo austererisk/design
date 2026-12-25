@@ -41,6 +41,7 @@
 		"full-width",
 		`child-span-${span}`,
 	]);
+	const linkLabel = $derived(title || description || href || "");
 	const style: string = $derived.by(() => {
 		const styles: string[] = [];
 		if (maxWidth) styles.push(`max-width: ${maxWidth}`);
@@ -88,29 +89,30 @@
 	{/if}
 {/snippet}
 
-{#if href}
-	<a
-		{href}
-		class={[classes, "card-link", active && "card-link-active", disabled && "disabled"]}
-		aria-disabled={disabled ? "true" : undefined}
-		tabindex={disabled ? -1 : undefined}
-		onclick={disabled ? handleLinkClick : undefined}
-		{style}
-	>
-		{@render header()}
-		{@render content()}
-		{@render footer()}
-	</a>
-{:else}
-	<div class={[classes, disabled && "disabled"]} {style}>
-		{@render header()}
-		{@render content()}
-		{@render footer()}
-	</div>
-{/if}
+<div
+	class={[classes, active && "card-link-active", disabled && "disabled"]}
+	{style}
+>
+	{@render header()}
+	{@render content()}
+	{@render footer()}
+	{#if href}
+		<a
+			{href}
+			class="card-link"
+			aria-label={linkLabel}
+			aria-disabled={disabled ? "true" : undefined}
+			tabindex={disabled ? -1 : undefined}
+			onclick={disabled ? handleLinkClick : undefined}
+		></a>
+	{/if}
+</div>
 
 <style>
 	.card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
 		border: var(--border-default);
 		border-radius: var(--border-radius);
 		overflow: hidden;
@@ -135,14 +137,34 @@
 	.card-content-no-title {
 		padding: var(--spacing-md);
 	}
-	.card-link:hover {
+	.card-link {
+		position: static;
+	}
+
+	.card-link::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: var(--z-index-raised);
+		border-radius: var(--border-radius);
+	}
+
+	.card:has(.card-link:hover) {
 		background: var(--color-bg-hover);
 		cursor: pointer;
 	}
 
-	.card-link {
-		text-decoration: none;
-		color: currentColor;
+	.card:has(.card-link:focus-visible) {
+		border-color: var(--color-focus);
+	}
+
+	.card :global(
+			:is(a:not(.card-link), button, input, select, textarea, summary, [tabindex]):not(
+					.card-link
+				)
+		) {
+		position: relative;
+		z-index: calc(var(--z-index-raised) + 1);
 	}
 
 	.card-link-active {

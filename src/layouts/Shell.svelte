@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { tick, type Snippet } from "svelte";
-	import IconX from "@tabler/icons-svelte-runes/icons/x";
+	import type { Snippet } from "svelte";
 	import Region from "./Region.svelte";
-	import { trapTabKey } from "../lib/helpers/focusTrap.js";
+	import { useMobilePaneFocus } from "../lib/helpers/mobilePaneFocus.svelte.js";
 
 	type Variant = "dashboard" | "website" | "docs" | "marketing";
 
@@ -22,7 +21,6 @@
 		secondaryLabel?: string | undefined;
 		secondaryOpen?: boolean | undefined;
 		secondaryOnClose?: (() => void) | undefined;
-		secondaryCloseLabel?: string | undefined;
 		secondaryId?: string | undefined;
 		secondaryEnabled?: boolean | undefined;
 	};
@@ -41,61 +39,22 @@
 		mobileNav,
 		overlays,
 		secondaryLabel = "Section menu",
-		secondaryOpen = false,
+		secondaryOpen = $bindable(false),
 		secondaryOnClose,
-		secondaryCloseLabel = "Close section menu",
-		secondaryId,
+		secondaryId = "mobile-secondary-panel",
 		secondaryEnabled = true,
 	}: Props = $props();
 
 	const showSecondary = $derived(Boolean(secondary) && secondaryEnabled);
-	const MOBILE_SHELL_QUERY = "(max-width: 1024px)";
 	let secondaryPanel = $state<HTMLElement | null>(null);
 
-	$effect(() => {
-		if (!secondaryOpen || !secondaryPanel) return;
-		if (typeof window === "undefined") return;
-		const panel = secondaryPanel;
-		const isMobile = () =>
-			typeof window.matchMedia === "function" &&
-			window.matchMedia(MOBILE_SHELL_QUERY).matches;
-		if (!isMobile()) return;
-
-		const opener =
-			document.activeElement instanceof HTMLElement
-				? document.activeElement
-				: null;
-
-		void tick().then(() => {
-			if (!isMobile() || !panel.isConnected) return;
-			const firstContent = panel.querySelector<HTMLElement>(
-				'a[href], button:not([disabled]):not(.secondary-close), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-			);
-			(
-				firstContent ??
-				panel.querySelector<HTMLElement>(".secondary-close")
-			)?.focus();
-		});
-
-		function onKeydown(event: KeyboardEvent): void {
-			if (!isMobile()) return;
-			if (event.key === "Tab") {
-				trapTabKey(event, panel);
-				return;
-			}
-			if (event.key === "Escape" && secondaryOnClose) {
-				event.preventDefault();
-				secondaryOnClose();
-			}
-		}
-
-		window.addEventListener("keydown", onKeydown);
-		return () => {
-			window.removeEventListener("keydown", onKeydown);
-			if (opener?.isConnected) {
-				void tick().then(() => opener.focus());
-			}
-		};
+	useMobilePaneFocus({
+		open: () => secondaryOpen && showSecondary,
+		panel: () => secondaryPanel,
+		onClose: () => {
+			if (secondaryOnClose) secondaryOnClose();
+			else secondaryOpen = false;
+		},
 	});
 </script>
 
@@ -105,7 +64,7 @@
 	data-collapse-empty={collapseEmpty || undefined}
 	data-secondary={showSecondary ? "" : undefined}
 >
-	<Region region="header" tag="header" has={Boolean(header)}>
+	<Region region="header" has={Boolean(header)}>
 		{@render header?.()}
 	</Region>
 	<Region region="banner" has={Boolean(banner)}>
@@ -114,7 +73,7 @@
 	<Region region="breadcrumbs" has={Boolean(breadcrumbs)}>
 		{@render breadcrumbs?.()}
 	</Region>
-	<Region region="sidebar" tag="nav" has={Boolean(sidebar)}>
+	<Region region="sidebar" has={Boolean(sidebar)}>
 		{@render sidebar?.()}
 	</Region>
 	<Region
@@ -126,18 +85,6 @@
 		open={secondaryOpen}
 		bind:ref={secondaryPanel}
 	>
-		{#if secondaryOpen && secondaryOnClose}
-			<button
-				type="button"
-				class="secondary-close"
-				data-secondary-close
-				aria-label={secondaryCloseLabel}
-				onclick={secondaryOnClose}
-			>
-				<IconX size={18} aria-hidden="true" />
-				<span>{secondaryCloseLabel}</span>
-			</button>
-		{/if}
 		{@render secondary?.()}
 	</Region>
 	<Region region="main" tag="main" has={Boolean(main)}>
@@ -146,7 +93,7 @@
 	<Region region="toc" tag="aside" has={Boolean(toc)}>
 		{@render toc?.()}
 	</Region>
-	<Region region="footer" tag="footer" has={Boolean(footer)}>
+	<Region region="footer" has={Boolean(footer)}>
 		{@render footer?.()}
 	</Region>
 	<div class="shell-mobile-nav" data-region="mobileNav" data-has={mobileNav ? "" : undefined}>
@@ -375,10 +322,6 @@
 		display: none;
 	}
 
-	.secondary-close {
-		display: none;
-	}
-
 	.shell[data-collapse-empty] > :global([data-region]:not([data-has])) {
 		display: none;
 	}
@@ -468,42 +411,12 @@
 			z-index: var(--z-index-shell);
 			display: block;
 			width: 100%;
-			max-height: calc(
-				100dvh - var(--height-footer) - env(safe-area-inset-bottom, 0px) -
-					var(--height-breadcrumbs)
-			);
+			max-height: var(--height-bottom-drawer);
 			overflow: auto;
 			border-top: var(--border-default);
 			border-right: 0;
 			background: var(--color-bg-primary);
 			color: var(--color-text-primary);
-		}
-
-		.secondary-close {
-			display: flex;
-			width: 100%;
-			min-height: var(--height-button);
-			align-items: center;
-			gap: var(--spacing-sm);
-			padding: var(--spacing-sm);
-			border: 0;
-			border-bottom: var(--border-default);
-			background: transparent;
-			color: var(--color-text-primary);
-			font: inherit;
-			text-align: left;
-			cursor: pointer;
-		}
-
-		.secondary-close:hover,
-		.secondary-close:active {
-			background: var(--color-bg-hover);
-		}
-
-		.secondary-close :global(svg) {
-			width: var(--icon-size-default);
-			height: var(--icon-size-default);
-			stroke-width: var(--icon-stroke-width);
 		}
 
 		.shell > :global([data-region="mobileNav"]) {

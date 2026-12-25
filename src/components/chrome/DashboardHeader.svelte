@@ -8,9 +8,9 @@
 	let { children }: Props = $props();
 </script>
 
-<div class="dashboard-header">
+<header class="dashboard-header">
 	{@render children()}
-</div>
+</header>
 
 <style>
 	.dashboard-header {

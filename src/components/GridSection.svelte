@@ -175,7 +175,7 @@
 	}
 
 	.grid-section-item-description {
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-normal);
 		margin: 0;
 		color: var(--color-text-secondary);
@@ -193,7 +193,7 @@
 		align-items: flex-start;
 		gap: var(--spacing-sm);
 		color: var(--color-text-secondary);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-normal);
 	}
 
@@ -204,7 +204,7 @@
 	}
 
 	.grid-section-item-tag {
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-normal);
 		padding: var(--spacing-xs) var(--spacing-sm);
 		background-color: var(--color-bg-hover);

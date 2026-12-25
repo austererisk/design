@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from "svelte";
 	import { DateFormatter, parseDate } from "@internationalized/date";
 	import type { Topic } from '../../lib/types/content.js';
 	import { timezoneStore } from '../../lib/store/timezoneStore.js';
@@ -12,6 +13,10 @@
 	};
 
 	const { topic }: Props = $props();
+	let hydrated = $state(false);
+	onMount(() => {
+		hydrated = true;
+	});
 
 	/**
 	 * `updated` is a date-only string. Parsing it as an instant and formatting in
@@ -19,7 +24,7 @@
 	 * date and format it in the app's zone.
 	 */
 	const updatedLabel = $derived.by(() => {
-		const zone = timezoneStore.current;
+		const zone = hydrated ? timezoneStore.current : "UTC";
 		try {
 			return new DateFormatter("en-US", {
 				year: "numeric",

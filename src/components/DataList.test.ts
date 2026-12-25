@@ -54,6 +54,50 @@ describe("DataList", () => {
 		expect(body).toContain("Value!");
 	});
 
+	it("renders item links and trailing actions", () => {
+		const { body } = render(DataList, {
+			props: {
+				items: [
+					{
+						id: "linked",
+						href: "/collections/tasks",
+						properties: [{ value: "Tasks", size: "md" }]
+					},
+					{
+						id: "action",
+						properties: [{ value: "Projects", size: "md" }],
+						action: {
+							component: DataListTestComponent,
+							componentProps: { suffix: "!" }
+						}
+					}
+				]
+			}
+		});
+
+		expect(body).toContain('class="data-list-item-link');
+		expect(body).toContain('href="/collections/tasks"');
+		expect(body).toContain("data-list-action");
+		expect(body).toContain('data-custom-value="true"');
+	});
+
+	it("rejects items with both href and action", () => {
+		expect(() => {
+			render(DataList, {
+				props: {
+					items: [
+						{
+							id: "invalid",
+							href: "/collections/tasks",
+							properties: [],
+							action: { component: DataListTestComponent }
+						} as never
+					]
+				}
+			}).body;
+		}).toThrow(/both href and action/);
+	});
+
 	it("renders active and empty states without inventing values", () => {
 		const { body } = render(DataList, {
 			props: {
