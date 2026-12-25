@@ -36,6 +36,9 @@ describe('MobileNav', () => {
 		expect(links).toHaveLength(items.length);
 		expect(new Set(links).size).toBe(items.length);
 
+		expect(target.querySelector(".mobile-nav-spacer")).not.toBeNull();
+		expect(target.querySelector(".mobile-nav-spacer")?.getAttribute("aria-hidden")).toBe("true");
+
 		unmount(component);
 	});
 
@@ -57,6 +60,7 @@ describe('MobileNav', () => {
 		);
 		expect(sectionButton).not.toBeNull();
 		expect(sectionButton?.textContent?.trim()).toBe("");
+		expect(target.querySelector(".mobile-nav-spacer")).toBeNull();
 
 		unmount(component);
 	});

@@ -143,6 +143,8 @@
 				<IconDotsVertical aria-hidden="true" />
 			{/if}
 		</button>
+	{:else}
+		<span class="mobile-nav-spacer" aria-hidden="true"></span>
 	{/if}
 </nav>
 
@@ -195,18 +197,22 @@
 		padding-bottom: env(safe-area-inset-bottom);
 	}
 
-	.mobile-nav-button {
+	.mobile-nav-button,
+	.mobile-nav-spacer {
 		display: flex;
 		min-width: 0;
 		min-height: var(--height-header);
 		flex: 1;
+		padding: var(--spacing-xs);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
+	}
+
+	.mobile-nav-button {
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		gap: var(--spacing-xs);
-		padding: var(--spacing-xs);
-		border: var(--border-width) solid transparent;
-		border-radius: var(--border-radius);
 		background: transparent;
 		color: var(--color-text-primary);
 		font-size: var(--font-size-md);
@@ -240,8 +246,8 @@
 	}
 
 	.mobile-nav-button :global(svg) {
-		width: var(--icon-size-default);
-		height: var(--icon-size-default);
+		width: calc(var(--icon-size-default) + 2px);
+		height: calc(var(--icon-size-default) + 2px);
 		stroke-width: var(--icon-stroke-width);
 	}
 
@@ -250,6 +256,7 @@
 		max-width: 100%;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+		font-size: var(--font-size-sm);
 	}
 
 	.mobile-drawer-backdrop {
