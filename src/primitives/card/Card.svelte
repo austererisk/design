@@ -15,6 +15,7 @@
 		maxHeight?: string | undefined;
 		href?: string | undefined;
 		active?: boolean | undefined;
+		highlighted?: boolean | undefined;
 		disabled?: boolean | undefined;
 		/** Override the content padding (CSS length). Omit for the shared default. */
 		contentPadding?: string | undefined;
@@ -33,6 +34,7 @@
 		disabled = false,
 		href,
 		active = false,
+		highlighted = false,
 		contentPadding,
 	}: Props = $props();
 
@@ -90,7 +92,12 @@
 {/snippet}
 
 <div
-	class={[classes, active && "card-link-active", disabled && "disabled"]}
+	class={[
+		classes,
+		active && "card-link-active",
+		highlighted && "card-highlighted",
+		disabled && "disabled"
+	]}
 	{style}
 >
 	{@render header()}
@@ -169,6 +176,10 @@
 
 	.card-link-active {
 		background: var(--color-bg-secondary);
+	}
+
+	.card-highlighted {
+		border-color: var(--color-focus);
 	}
 
 	.card-footer {

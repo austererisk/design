@@ -29,6 +29,8 @@
 		severity?: SeverityTypes | undefined;
 		loading?: boolean | undefined;
 		action?: Snippet | undefined;
+		/** Structured content rendered below the message row. */
+		body?: Snippet | undefined;
 		/**
 		 * Stretch to 100% of the parent width. Omit for content-sized width
 		 * (grows with copy, wraps only at the parent edge). To wrap earlier,
@@ -46,6 +48,7 @@
 		severity = "default",
 		loading = false,
 		action,
+		body,
 		fullWidth = false,
 		size = "default",
 		role = undefined,
@@ -87,6 +90,11 @@
 					</div>
 				{/if}
 			</div>
+			{#if body}
+				<div class="message-body">
+					{@render body()}
+				</div>
+			{/if}
 		</div>
 	</div>
 </div>
@@ -195,6 +203,11 @@
 
 	.message-row[data-has-action="true"] .message-text {
 		flex: 1 1 12rem;
+		min-width: 0;
+	}
+
+	.message-body {
+		margin-top: var(--spacing-sm);
 		min-width: 0;
 	}
 

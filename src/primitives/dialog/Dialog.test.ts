@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createRawSnippet } from "svelte";
 import { render } from "svelte/server";
+import IconGridDots from "@tabler/icons-svelte-runes/icons/grid-dots";
 import Dialog from "./Dialog.svelte";
 
 describe("Dialog", () => {
@@ -41,5 +42,23 @@ describe("Dialog", () => {
 		expect(body).toContain("dialog-header");
 		expect(body).toContain("dialog-header-actions");
 		expect(body).toContain('<button type="button">Action</button>');
+	});
+
+	it("supports an explicit id and title icon", () => {
+		const children = createRawSnippet(() => ({ render: () => "<p>Body</p>" }));
+		const { body } = render(Dialog, {
+			props: {
+				id: "secondary-modal",
+				title: "Map Actions",
+				titleIcon: IconGridDots,
+				children
+			}
+		});
+
+		expect(body).toContain('id="secondary-modal"');
+		expect(body).toContain("dialog-title-icon");
+		expect(body).toContain("tabler-icon-grid-dots");
+		expect(body).toContain("Map Actions");
+		expect(body).toContain('aria-labelledby="');
 	});
 });

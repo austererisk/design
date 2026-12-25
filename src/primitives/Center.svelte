@@ -19,7 +19,6 @@
         flex: 1;
         min-height: 0;
         height: 100%;
-        padding: var(--spacing-lg);
         margin: 0 auto;
         width: 100%;
     }

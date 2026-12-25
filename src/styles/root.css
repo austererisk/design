@@ -29,6 +29,7 @@
 *::before,
 *::after {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 :root {
@@ -106,9 +107,6 @@
     --width-tooltip: 250px;
     --content-max-width: 60rem;
     --size-tooltip-arrow: 8px;
-    --size-loading-spinner: 56px;
-    --size-loading-spinner-ring: 45px;
-    --border-width-loading-spinner: 6px;
     /* Icon-only table actions — match button height so touch targets stay square. */
     --width-button: var(--height-button);
 
@@ -155,6 +153,7 @@
 
     /* Spacing / padding shared across breakpoints (breakpoint tokens are added in breakpoint-*.css). */
     --spacing-prose: 1.25rem;
+    --page-padding: var(--spacing-lg);
     --prose-list-indent: 40px;
     --table-cell-padding: 0 var(--spacing-sm);
     --padding-button: 0 var(--spacing-md);
@@ -282,6 +281,10 @@ a[aria-disabled="true"],
     color: var(--color-text-secondary);
 }
 
+.text-primary {
+    color: var(--color-text-primary);
+}
+
 .font-medium {
     font-weight: var(--font-weight-medium);
 }
@@ -312,11 +315,71 @@ a[aria-disabled="true"],
     min-width: 0;
 }
 
+.list-reset {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.meta-text {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.divided-rows > * + * {
+    border-top: var(--border-default);
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.focus-border {
+    border: var(--border-width) solid transparent;
+}
+
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+}
+
+.conversation-message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    border: var(--border-default);
+    border-radius: var(--border-radius);
+    background: var(--color-bg-secondary);
+}
+
+.conversation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
 .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     line-height: var(--line-height-truncate);
+}
+
+.wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /** Hide on phone widths; keep the node in the DOM for tablet/desktop (see frontend review). */
@@ -439,6 +502,18 @@ hr {
 
 .full-width {
     width: 100%;
+}
+
+.m-0 {
+    margin: 0;
+}
+
+.mt-xs {
+    margin-top: var(--spacing-xs);
+}
+
+.mt-sm {
+    margin-top: var(--spacing-sm);
 }
 
 li {

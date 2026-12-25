@@ -16,7 +16,7 @@ describe('MobileNav', () => {
 			target,
 			props: {
 				items,
-				barItems: items.slice(0, 3).map((item) => ({ ...item })),
+				barItems: items.slice(0, 4).map((item) => ({ ...item })),
 				dialogLabel: 'Navigation'
 			}
 		});
@@ -25,42 +25,42 @@ describe('MobileNav', () => {
 		const barLinks = [...target.querySelectorAll('nav > a[href]')].map((link) =>
 			link.getAttribute('href')
 		);
-		expect(barLinks).toEqual(['/inbox', '/map', '/comms']);
+		expect(barLinks).toEqual(['/inbox', '/map', '/comms', '/tasks']);
 
 		const drawerLinks = [...target.querySelectorAll('.mobile-nav-grid a[href]')].map((link) =>
 			link.getAttribute('href')
 		);
-		expect(drawerLinks).toEqual(['/tasks', '/settings']);
+		expect(drawerLinks).toEqual(['/settings']);
 
 		const links = [...target.querySelectorAll('a[href]')].map((link) => link.getAttribute('href'));
 		expect(links).toHaveLength(items.length);
 		expect(new Set(links).size).toBe(items.length);
-
-		expect(target.querySelector(".mobile-nav-spacer")).not.toBeNull();
-		expect(target.querySelector(".mobile-nav-spacer")?.getAttribute("aria-hidden")).toBe("true");
+		expect(target.querySelector('button[aria-label="Open Section"]')).toBeNull();
+		expect(target.querySelectorAll('nav button')).toHaveLength(1);
 
 		unmount(component);
 	});
 
-	it("keeps the section button icon-only with its accessible label", () => {
-		const target = document.createElement("div");
+	it('uses the first four items for the bar by default', () => {
+		const target = document.createElement('div');
 		const component = mount(MobileNav, {
 			target,
 			props: {
 				items,
-				barItems: items.slice(0, 3),
-				dialogLabel: "Navigation",
-				hasSecondary: true
+				dialogLabel: 'Navigation'
 			}
 		});
 		flushSync();
 
-		const sectionButton = target.querySelector<HTMLButtonElement>(
-			'button[aria-label="Open Section"]'
+		const barLinks = [...target.querySelectorAll('nav > a[href]')].map((link) =>
+			link.getAttribute('href')
 		);
-		expect(sectionButton).not.toBeNull();
-		expect(sectionButton?.textContent?.trim()).toBe("");
-		expect(target.querySelector(".mobile-nav-spacer")).toBeNull();
+		expect(barLinks).toEqual(['/inbox', '/map', '/comms', '/tasks']);
+
+		const drawerLinks = [...target.querySelectorAll('.mobile-nav-grid a[href]')].map((link) =>
+			link.getAttribute('href')
+		);
+		expect(drawerLinks).toEqual(['/settings']);
 
 		unmount(component);
 	});

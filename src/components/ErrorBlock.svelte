@@ -44,21 +44,12 @@
 	<Button label="Home" variant="text" severity="error" href={homeUrl} />
 {/snippet}
 
-<Center>
-	<div class={["error-block-wrapper"]}>
-		<MessageBlock
-			fullWidth
-			severity="error"
-			title={derivedError.title}
-			message={derivedError.message}
-			action={actions ? actions : action}
-		/>
-	</div>
+<Center maxWidth="350px">
+	<MessageBlock
+		fullWidth
+		severity="error"
+		title={derivedError.title}
+		message={derivedError.message}
+		action={actions ? actions : action}
+	/>
 </Center>
-
-<style>
-	.error-block-wrapper {
-		width: 100%;
-		max-width: 350px;
-	}
-</style>

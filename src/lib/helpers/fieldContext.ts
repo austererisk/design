@@ -20,6 +20,10 @@ export function getFieldContext(): FieldContext | undefined {
 }
 
 export function joinIds(...ids: Array<string | null | undefined>): string | undefined {
-	const tokens = ids.filter((id): id is string => Boolean(id));
+	const tokens = [
+		...new Set(
+			ids.flatMap((id) => id?.split(/\s+/).filter(Boolean) ?? []),
+		),
+	];
 	return tokens.length > 0 ? tokens.join(" ") : undefined;
 }

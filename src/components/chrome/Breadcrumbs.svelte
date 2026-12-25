@@ -11,12 +11,26 @@
 		 */
 		rightAction?: Snippet | undefined;
 		ariaLabel?: string | undefined;
+		/** Collapse the trail to the current page as a back link on mobile. */
+		mobileCompact?: boolean | undefined;
 	};
 
-	const { items, rightAction, ariaLabel = "Breadcrumb" }: Props = $props();
+	const {
+		items,
+		rightAction,
+		ariaLabel = "Breadcrumb",
+		mobileCompact = false
+	}: Props = $props();
 
 	const ancestors = $derived(items.slice(0, -1));
 	const currentCrumb = $derived(items[items.length - 1]);
+	const mobileBack = $derived.by(() => {
+		for (let index = ancestors.length - 1; index >= 0; index -= 1) {
+			const ancestor = ancestors[index];
+			if (ancestor && isSafeHref(ancestor.url)) return ancestor;
+		}
+		return null;
+	});
 
 	function isSafeHref(url: string | undefined): url is string {
 		if (!url) return false;
@@ -50,7 +64,18 @@
 {/snippet}
 
 <div class="breadcrumbs-shell">
-	<div class="breadcrumbs no-print">
+	<div class="breadcrumbs no-print{mobileCompact ? ' compact-mobile' : ''}">
+		{#if mobileCompact && currentCrumb}
+			{#if mobileBack?.url && isSafeHref(mobileBack.url)}
+				<a class="breadcrumb breadcrumb-compact" href={mobileBack.url}>
+					{@render crumbContent(currentCrumb)}
+				</a>
+			{:else}
+				<div class="breadcrumb breadcrumb-compact" aria-current="page">
+					{@render crumbContent(currentCrumb)}
+				</div>
+			{/if}
+		{/if}
 		<nav class="breadcrumb-trail" aria-label={ariaLabel}>
 			{#each ancestors as crumb, i (crumb.url ?? `${crumb.label}-${i}`)}
 				{#if i > 0}
@@ -160,5 +185,22 @@
 
 	a.breadcrumb:not(:has(.breadcrumb-icon)) {
 		text-decoration: underline;
+	}
+
+	.breadcrumb-compact {
+		display: none;
+		flex: 1 1 auto;
+		min-width: 0;
+		max-width: none;
+	}
+
+	@media screen and (max-width: 768px) {
+		.breadcrumbs.compact-mobile .breadcrumb-trail {
+			display: none;
+		}
+
+		.breadcrumbs.compact-mobile .breadcrumb-compact {
+			display: block;
+		}
 	}
 </style>

@@ -1,10 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import type { UnpluginIcon } from "../../lib/types/ui.js";
 	import { setDialogPortalTarget } from "../../lib/helpers/dialogPortalTarget.js";
 
 	interface Props {
+		id?: string;
 		open?: boolean;
 		title: string;
+		titleIcon?: UnpluginIcon | undefined;
 		description?: string;
 		disableClose?: boolean;
 		onCloseRequest?: () => void;
@@ -14,8 +17,10 @@
 	}
 
 	let {
+		id,
 		open = $bindable(false),
 		title,
+		titleIcon: TitleIcon,
 		description = "",
 		disableClose = false,
 		onCloseRequest,
@@ -93,6 +98,7 @@
 </script>
 
 <dialog
+	{id}
 	bind:this={dialog}
 	class={className ? `dialog ${className}` : "dialog"}
 	aria-labelledby={titleId}
@@ -102,7 +108,12 @@
 	onpointerup={handlePointerUp}
 >
 	<div class="dialog-header">
-		<h1 id={titleId} class="dialog-title">{title}</h1>
+		<h1 id={titleId} class="dialog-title">
+			{#if TitleIcon}
+				<span class="dialog-title-icon"><TitleIcon aria-hidden="true" /></span>
+			{/if}
+			<span>{title}</span>
+		</h1>
 		{#if headerActions}
 			<div class="dialog-header-actions">
 				{@render headerActions()}
@@ -152,13 +163,21 @@
 	}
 
 	.dialog-title {
+		display: flex;
 		flex: 1 1 auto;
+		align-items: center;
+		gap: var(--spacing-sm);
 		min-width: 0;
 		margin: 0;
 		font-size: var(--font-size-lg);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-heading);
 		overflow-wrap: anywhere;
+	}
+
+	.dialog-title-icon {
+		display: inline-flex;
+		flex: 0 0 auto;
 	}
 
 	.dialog-header-actions {

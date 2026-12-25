@@ -12,6 +12,15 @@
     align-items: stretch;
 }
 
+.form-grid > * {
+    min-width: 0;
+}
+
+.field-action {
+    display: flex;
+    align-items: flex-end;
+}
+
 .child-span-12 {
     grid-column: span 12 !important;
 

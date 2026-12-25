@@ -16,6 +16,8 @@
 		actions?: Snippet | undefined;
 		/** bits-ui `Dialog.Title` (or other) attrs merged onto the heading. */
 		titleProps?: HTMLAttributes<HTMLHeadingElement> | undefined;
+		/** Allow heading and actions to wrap on narrow layouts. */
+		wrap?: boolean | undefined;
 	};
 
 	const {
@@ -25,6 +27,7 @@
 		lead,
 		actions,
 		titleProps,
+		wrap = false,
 	}: Props = $props();
 
 	const tag = $derived(`h${level}` as const);
@@ -32,7 +35,7 @@
 </script>
 
 {#if hasHeading}
-	<svelte:element this={tag} class="title h-stack-sm" {...titleProps}>
+	<svelte:element this={tag} class={["title", "h-stack-sm", wrap && "title-wrap"]} {...titleProps}>
 		{#if Icon}
 			<Icon />
 		{/if}
@@ -53,6 +56,11 @@
 		flex-wrap: nowrap;
 		white-space: nowrap;
 		margin-block-end: 0;
+	}
+
+	.title-wrap {
+		flex-wrap: wrap;
+		white-space: normal;
 	}
 
 	.title-lead {

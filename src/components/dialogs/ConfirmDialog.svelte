@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Button from "../../primitives/buttons/Button.svelte";
 	import Dialog from "../../primitives/dialog/Dialog.svelte";
+	import MessageBlock from "../../primitives/MessageBlock.svelte";
 
 	interface Props {
 		open?: boolean;
@@ -11,6 +12,7 @@
 		busy?: boolean;
 		error?: string | null;
 		onConfirm: () => void;
+		onOpenChange?: (open: boolean) => void;
 	}
 
 	let {
@@ -21,24 +23,30 @@
 		busyLabel = confirmLabel,
 		busy = false,
 		error = null,
-		onConfirm
+		onConfirm,
+		onOpenChange
 	}: Props = $props();
 
 	function confirm(): void {
 		if (busy) return;
 		onConfirm();
 	}
+
+	function close(): void {
+		open = false;
+		onOpenChange?.(false);
+	}
 </script>
 
-<Dialog bind:open {title} {description} disableClose={busy}>
+<Dialog bind:open {title} {description} disableClose={busy} onCloseRequest={close}>
 	{#if error}
-		<p class="dialog-error" role="alert">{error}</p>
+		<MessageBlock severity="error" role="alert" fullWidth message={error} />
 	{/if}
 	<div class="dialog-actions" aria-busy={busy || undefined}>
 		<Button
 			label="Cancel"
 			type="button"
-			onclick={() => (open = false)}
+			onclick={close}
 			disabled={busy}
 		/>
 		<Button
@@ -52,14 +60,6 @@
 </Dialog>
 
 <style>
-	.dialog-error {
-		margin: 0;
-		min-height: 1lh;
-		color: var(--color-text-error);
-		font-size: var(--font-size-sm);
-		font-weight: var(--font-weight-medium);
-	}
-
 	.dialog-actions {
 		display: flex;
 		justify-content: flex-end;

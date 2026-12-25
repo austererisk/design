@@ -89,8 +89,7 @@ app.
   Apps choose variants deliberately rather than positioning regions locally.
 - Dashboard `Shell` accepts `secondary`, `secondaryOpen`, and
   `secondaryOnClose` snippets/callbacks. The shell owns the desktop secondary
-  column and the mobile secondary pane; the bottom navigation Section control
-  toggles the mobile pane. Route menus stay in the app. Use `PageBanner` for
+  column and the mobile secondary modal; a trigger on the right of the breadcrumbs bar opens the mobile modal. Route menus stay in the app. Use `PageBanner` for
   page-level notices and `Toast` or
   `OverlayPanel` inside the overlays region for fixed feedback.
 
@@ -114,7 +113,9 @@ Follow the [Primer truncation accessibility pattern](https://primer.style/access
 - Preserve image aspect ratios. Do not crop content images with fixed-height
   containers or forced cover sizing unless the design calls for a media crop.
 - Use shared breadcrumb, settings and confirmation building blocks instead of
-  recreating their layouts locally. `TitleDescriptionHeader` owns the shared
+  recreating their layouts locally. `Breadcrumbs` accepts `mobileCompact` to
+  show the current page as one mobile back link to its nearest ancestor.
+  `TitleDescriptionHeader` owns the shared
   title, description and optional action row; use it for cards, settings
   sections and page section headers. `SettingsPage` provides the full-width
   settings column without outer padding. `SettingsSection` spans full width

@@ -1,7 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import IconGridDots from "@tabler/icons-svelte-runes/icons/grid-dots";
+	import IconX from "@tabler/icons-svelte-runes/icons/x";
 	import Region from "./Region.svelte";
-	import { useMobilePaneFocus } from "../lib/helpers/mobilePaneFocus.svelte.js";
+	import Button from "../primitives/buttons/Button.svelte";
+	import Dialog from "../primitives/dialog/Dialog.svelte";
+	import { useMobileShell } from "../lib/helpers/mobileShell.svelte.js";
 
 	type Variant = "dashboard" | "website" | "docs" | "marketing";
 
@@ -46,16 +50,12 @@
 	}: Props = $props();
 
 	const showSecondary = $derived(Boolean(secondary) && secondaryEnabled);
-	let secondaryPanel = $state<HTMLElement | null>(null);
+	const mobileShell = useMobileShell();
 
-	useMobilePaneFocus({
-		open: () => secondaryOpen && showSecondary,
-		panel: () => secondaryPanel,
-		onClose: () => {
-			if (secondaryOnClose) secondaryOnClose();
-			else secondaryOpen = false;
-		},
-	});
+	function closeSecondary(): void {
+		if (secondaryOnClose) secondaryOnClose();
+		else secondaryOpen = false;
+	}
 </script>
 
 <div
@@ -76,17 +76,38 @@
 	<Region region="sidebar" has={Boolean(sidebar)}>
 		{@render sidebar?.()}
 	</Region>
-	<Region
-		region="secondary"
-		tag="aside"
-		has={showSecondary}
-		id={secondaryId}
-		label={secondaryLabel}
-		open={secondaryOpen}
-		bind:ref={secondaryPanel}
-	>
-		{@render secondary?.()}
-	</Region>
+	{#if showSecondary && mobileShell()}
+		<Dialog
+			id={secondaryId}
+			open={secondaryOpen}
+			title={secondaryLabel}
+			titleIcon={IconGridDots}
+			class="shell-secondary-dialog"
+			onCloseRequest={closeSecondary}
+		>
+			{#snippet headerActions()}
+				<Button
+					label={`Close ${secondaryLabel}`}
+					icon={IconX}
+					variant="transparent"
+					iconOnly
+					onclick={closeSecondary}
+				/>
+			{/snippet}
+			{@render secondary?.()}
+		</Dialog>
+	{:else}
+		<Region
+			region="secondary"
+			tag="aside"
+			has={showSecondary}
+			id={secondaryId}
+			label={secondaryLabel}
+			open={secondaryOpen}
+		>
+			{@render secondary?.()}
+		</Region>
+	{/if}
 	<Region region="main" tag="main" has={Boolean(main)}>
 		{@render main?.()}
 	</Region>
@@ -188,6 +209,10 @@
 		border-top: var(--border-default);
 	}
 
+	:global(.shell > [data-region="mobileNav"]:has(dialog[open])) {
+		border-top: none;
+	}
+
 	.shell > :global([data-region="overlays"]) {
 		background: transparent;
 	}
@@ -217,6 +242,15 @@
 		border: none;
 		border-top: var(--border-default);
 		background: var(--color-bg-primary);
+	}
+
+	:global(dialog.shell-secondary-dialog.dialog) {
+		padding: var(--spacing-md);
+	}
+
+	:global(.shell-secondary-dialog .secondary-panel-content.secondary-panel-content) {
+		padding: 0;
+		min-height: 0;
 	}
 
 	.shell-overlays {
@@ -403,20 +437,6 @@
 
 		.shell > :global([data-region="secondary"]) {
 			display: none;
-		}
-
-		.shell > :global([data-region="secondary"][data-open]) {
-			position: fixed;
-			inset: auto 0 calc(var(--height-footer) + env(safe-area-inset-bottom, 0px));
-			z-index: var(--z-index-shell);
-			display: block;
-			width: 100%;
-			max-height: var(--height-bottom-drawer);
-			overflow: auto;
-			border-top: var(--border-default);
-			border-right: 0;
-			background: var(--color-bg-primary);
-			color: var(--color-text-primary);
 		}
 
 		.shell > :global([data-region="mobileNav"]) {

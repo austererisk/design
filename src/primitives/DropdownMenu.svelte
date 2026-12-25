@@ -33,6 +33,7 @@
         align?: "start" | "center" | "end" | undefined;
         triggerProps: TriggerProps;
         trigger?: Snippet | undefined;
+        itemLeading?: Snippet<[DropdownMenuItem]> | undefined;
     };
 
     let {
@@ -43,6 +44,7 @@
         groups,
         contentProps,
         trigger,
+        itemLeading,
         ...restProps
     }: Props = $props();
 
@@ -63,6 +65,9 @@
 {/snippet}
 
 {#snippet renderItemContent(item: DropdownMenuItem)}
+    {#if itemLeading}
+        {@render itemLeading(item)}
+    {/if}
     <div class="v-stack-xs">
         {item.label}
         {#if item.description}

@@ -47,6 +47,9 @@
 	<div
 		{@attach editor.mount}
 		class="rich-text-editor prose"
+		data-field={editable ? "" : undefined}
+		data-view={editable ? "form" : undefined}
+		data-field-layout={editable ? "grow" : undefined}
 		inert={busy}
 		aria-busy={busy}
 	></div>
@@ -57,8 +60,6 @@
 		box-sizing: border-box;
 		width: 100%;
 		min-height: 100%;
-		border: var(--border-width) solid transparent;
-		border-radius: var(--border-radius);
 		font-size: var(--font-size-md);
 		white-space: pre-wrap;
 		word-wrap: break-word;
@@ -67,8 +68,11 @@
 		position: relative;
 	}
 
-	.rich-text-editor:focus-visible {
-		border-color: var(--color-focus);
+	.rich-text-editor[data-field] {
+		min-height: 7rem;
+		padding: var(--padding-field);
+		padding-block: var(--spacing-sm);
+		background: var(--color-bg-primary);
 	}
 
 	.rich-text-editor :global(prosekit-autocomplete-positioner),

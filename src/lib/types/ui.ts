@@ -92,6 +92,7 @@ export type BottomNavLabels = {
 };
 
 export type DropdownMenuItem = {
+  id?: string | undefined;
   label: string;
   description?: string | undefined;
   icon?: UnpluginIcon | undefined;

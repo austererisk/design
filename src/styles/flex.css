@@ -83,6 +83,22 @@
     flex-wrap: wrap;
 }
 
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.items-start {
+    align-items: flex-start;
+}
+
+.items-baseline {
+    align-items: baseline;
+}
+
 /* Nested list / tree hierarchy (e.g. inbox day → team → collection). */
 .indent-md {
     padding-inline-start: var(--spacing-md);
