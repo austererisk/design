@@ -1,6 +1,6 @@
 :root {
     /* Shared desktop scale values. Used by the desktop range and print. */
-    --desktop-height-header: 44px;
+    --desktop-height-header: 46px;
     --desktop-height-button: 32px;
     --desktop-height-navlink: 30px;
     --desktop-height-breadcrumbs: 42px;

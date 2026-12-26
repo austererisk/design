@@ -9,6 +9,7 @@
 		severity?: SeverityTypes;
 		role?: 'alert' | 'status';
 		gutter?: 'md' | 'lg';
+		/** Supplemental content rendered below the banner message. */
 		children?: Snippet;
 	}
 
@@ -23,7 +24,7 @@
 </script>
 
 <div class="page-banner" data-gutter={gutter}>
-	<MessageBlock {title} {message} {severity} {role} fullWidth action={children} />
+	<MessageBlock {title} {message} {severity} {role} fullWidth body={children} />
 </div>
 
 <style>

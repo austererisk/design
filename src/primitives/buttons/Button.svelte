@@ -4,6 +4,7 @@
     import type { Snippet } from "svelte";
     import type { UnpluginIcon } from "../../lib/types/ui.js";
     import { tooltip } from "../../lib/helpers/tooltip.svelte.js";
+    import { getMessageBlockButtonStyle } from "../../lib/helpers/messageBlockContext.js";
 
     type Props = {
         label: string;
@@ -45,6 +46,10 @@
         ...props
     }: Props = $props();
 
+    const messageBlockStyle = getMessageBlockButtonStyle();
+    const resolvedVariant = $derived(messageBlockStyle ? "text" : variant);
+    const resolvedSeverity = $derived(messageBlockStyle ? messageBlockStyle.severity : severity);
+
     const opensNewTab = $derived(Boolean(href?.startsWith("http")));
 
     function handleClick(e: MouseEvent) {
@@ -73,8 +78,8 @@
         {download}
         target={target ?? (opensNewTab ? "_blank" : undefined)}
         rel={opensNewTab ? "noopener noreferrer" : undefined}
-        data-variant={variant}
-        data-severity={severity}
+        data-variant={resolvedVariant}
+        data-severity={resolvedSeverity}
         data-full-width={fullWidth}
         data-align-left={alignLeft}
         data-icon-only={iconOnly}
@@ -94,8 +99,8 @@
 {:else}
     <button
         {type}
-        data-variant={variant}
-        data-severity={severity}
+        data-variant={resolvedVariant}
+        data-severity={resolvedSeverity}
         onclick={handleClick}
         data-full-width={fullWidth}
         data-align-left={alignLeft}

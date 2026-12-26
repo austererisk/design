@@ -195,7 +195,8 @@ Dashboard chrome and overlays are shared too: `DashboardHeader`, `Sidebar`,
 and status primitives. `PageTree` items without `href` render as static row
 labels, and `hideRoot` starts the visible tree at the root's children. `Shell`
 owns the dashboard secondary column and the mobile secondary pane; the
-`MobileNav` Section control toggles the mobile pane. `Toast` accepts the shared
+`MobileNav` Section control toggles the mobile pane. `PageBanner` renders its
+children as supplemental content below the banner message. `Toast` accepts the shared
 severity tones;
 the alert stack adds the `confirmation` variant.
 

@@ -18,7 +18,7 @@ describe("MessageBlock", () => {
 		expect(body).toContain("Loading…");
 	});
 
-	it("renders severity, action, and structured body", () => {
+	it("renders severity, action, structured body, and collapsed details", () => {
 		const { body } = render(MessageBlockTestComponent);
 
 		expect(body).toContain('data-severity="error"');
@@ -27,5 +27,13 @@ describe("MessageBlock", () => {
 		expect(body).toContain("Retry");
 		expect(body).toContain("Team A");
 		expect(body).toContain("Team B");
+		expect(body).toContain("message-footer");
+		expect(body).toContain('<details class="message-details');
+		expect(body).toContain("Details");
+		expect(body).toContain("team-url\nrequest failed");
+		expect(body.indexOf("message-details")).toBeLessThan(body.indexOf("action-row"));
+		expect(body.match(/data-variant="text"/g)).toHaveLength(2);
+		expect(body).not.toContain('data-variant="primary"');
+		expect(body).not.toContain('data-severity="success"');
 	});
 });

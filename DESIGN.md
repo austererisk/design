@@ -222,6 +222,11 @@ loading hints and state-explaining errors.
   centred in the available space by their parent layout.
 - Use a title only for a real heading; severity already conveys tone. Notice
   actions are text-only.
+- Actions sit inline in a footer, justified to the right at the bottom of the
+  block. Action buttons always use the text variant and the message block
+  severity, with no outline. Pass `details` to show a discreet collapsed
+  disclosure inline on the left of the actions; revealing it shows the value
+  with a copy button at the bottom.
 - Size message blocks to their content unless they sit in a form row, where
   they span the available width.
 - Every empty region is explained and distinguishes empty from loading. Center

@@ -19,7 +19,7 @@
 		min-width: 0;
 		align-items: center;
 		gap: var(--spacing-md);
-		padding: 0 var(--spacing-lg);
+		padding: 0 var(--spacing-md);
 		background: var(--color-bg-primary);
 	}
 
