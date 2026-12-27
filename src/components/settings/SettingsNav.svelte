@@ -9,12 +9,13 @@
 	interface Props {
 		items: Item[];
 		activePath: string;
+		nested?: boolean;
 	}
 
-	let { items, activePath }: Props = $props();
+	let { items, activePath, nested = false }: Props = $props();
 </script>
 
-<div class="settings-panel">
+<div class={nested ? 'settings-panel settings-panel-nested' : 'settings-panel'}>
 	<nav class="settings-nav" aria-label="Settings sections">
 		{#each items as item (item.href)}
 			<NavLink href={item.href} label={item.label} active={activePath === item.href} />
@@ -29,6 +30,12 @@
 		flex-direction: column;
 		gap: var(--spacing-md);
 		padding: var(--spacing-md);
+	}
+
+	.settings-panel-nested {
+		min-height: 0;
+		padding: 0;
+		gap: 0;
 	}
 
 	.settings-nav {

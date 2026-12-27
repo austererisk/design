@@ -66,4 +66,16 @@ describe("SettingsNav", () => {
 		expect(body).toContain('aria-current="page"');
 		expect(body).toContain("Members");
 	});
+
+	it("renders a nested variant without outer padding", () => {
+		const { body } = render(SettingsNav, {
+			props: {
+				items: [{ label: "General", href: "/settings/general" }],
+				activePath: "/settings/general",
+				nested: true
+			}
+		});
+
+		expect(body).toContain("settings-panel-nested");
+	});
 });

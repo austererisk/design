@@ -73,7 +73,9 @@
 
 	.field-group-legend {
 		padding: 0;
-		font-weight: var(--font-weight-medium);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-md);
+		font-weight: var(--font-weight-normal);
 	}
 
 	.field-group-card > .field-group-legend {

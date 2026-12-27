@@ -7,7 +7,8 @@
 		open: boolean;
 		id: string;
 		label: string;
-		variant?: "sheet" | "full";
+		variant?: "sheet" | "full" | "side";
+		side?: "left" | "right";
 		onClose: () => void;
 		children: Snippet;
 		class?: string | undefined;
@@ -18,6 +19,7 @@
 		id,
 		label,
 		variant = "sheet",
+		side = "left",
 		onClose,
 		children,
 		class: className,
@@ -72,6 +74,7 @@
 <dialog
 	{id}
 	class={["drawer", `drawer-${variant}`, className]}
+	data-side={variant === "side" ? side : undefined}
 	aria-label={label}
 	bind:this={dialog}
 	onclose={handleClose}
@@ -110,6 +113,28 @@
 	}
 
 	.drawer-full[open] {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.drawer-side {
+		position: fixed;
+		inset: 0 auto 0 0;
+		z-index: var(--z-index-drawer);
+		width: min(var(--width-drawer), 100vw);
+		max-width: none;
+		max-height: none;
+		height: 100dvh;
+		border-right: var(--border-default);
+	}
+
+	.drawer-side[data-side="right"] {
+		inset: 0 0 0 auto;
+		border-right: 0;
+		border-left: var(--border-default);
+	}
+
+	.drawer-side[open] {
 		display: flex;
 		flex-direction: column;
 	}

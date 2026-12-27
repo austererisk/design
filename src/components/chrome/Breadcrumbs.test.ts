@@ -42,10 +42,9 @@ describe("Breadcrumbs", () => {
 		expect(body).not.toContain("More breadcrumbs");
 	});
 
-	it("adds a mobile compact back link to the nearest ancestor", () => {
+	it("keeps the home icon and trail when there are multiple ancestors", () => {
 		const { body } = render(Breadcrumbs, {
 			props: {
-				mobileCompact: true,
 				items: [
 					{ label: "Home", url: "/", icon: IconHome },
 					{ label: "Tasks", url: "/team/c/tasks" },
@@ -54,8 +53,9 @@ describe("Breadcrumbs", () => {
 			}
 		});
 
-		expect(body).toContain("compact-mobile");
-		expect(body).toContain("breadcrumb-compact");
-		expect(body).toContain('href="/team/c/tasks"');
+		expect(body).toContain('aria-label="Home"');
+		expect(body).toContain("Tasks");
+		expect(body).toContain("Task 1");
+		expect(body).not.toContain("breadcrumb-compact");
 	});
 });

@@ -176,7 +176,10 @@ renders a full-width section with a bottom border, header copy, an optional
 action snippet, and optional content.
 `SettingsSection`, `Card` and
 `TitleDescriptionIcon` share `TitleDescriptionHeader` for the title,
-description and action row. `SettingsNav` uses `NavLink`. `NavLink` accepts
+description and action row. It wraps long titles and stacks the action below
+the copy when its container is narrow; `level` sets the heading level for
+dialogs and page sections. `SettingsNav` uses `NavLink`; pass `nested` when
+placing it inside another navigation item. `NavLink` accepts
 `depth` for tree-indented links and `expanded` to rotate a tree icon.
 `DropdownMenu` accepts an optional `trigger` snippet when a menu needs custom
 trigger content, and `triggerProps.class` applies a class to the trigger.
@@ -190,7 +193,8 @@ The list always has a complete border and rounded corners, with bottom item
 dividers except on the last item.
 
 Dashboard chrome and overlays are shared too: `DashboardHeader`, `Sidebar`,
-`SecondaryPanel`, `MobileNav`, `Drawer`, `PageTree`, `PageBanner`, `Toast`,
+`SecondaryPanel`, `MobileNav`, `Drawer` (`sheet`, `full`, or left/right `side` variants),
+`PageTree`, `PageBanner`, `Toast`,
 `OverlayPanel`, and the `components/map/*` viewport, overlay, feature list,
 and status primitives. `PageTree` items without `href` render as static row
 labels, and `hideRoot` starts the visible tree at the root's children. `Shell`

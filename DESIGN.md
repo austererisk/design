@@ -92,6 +92,27 @@ app.
   column and the mobile secondary modal; a trigger on the right of the breadcrumbs bar opens the mobile modal. Route menus stay in the app. Use `PageBanner` for
   page-level notices and `Toast` or
   `OverlayPanel` inside the overlays region for fixed feedback.
+- On mobile, dashboard `footer` is hidden when a `mobileNav` snippet is present.
+  If no `mobileNav` snippet is supplied, `footer` occupies the bottom row and
+  the reserved mobile navigation row is removed.
+
+## Responsive components
+
+Viewport breakpoints describe the device shell. Content components respond to
+their available width because apps place them in split panes, asides, cards and
+dialogs.
+
+- Components that change internal arrangement use container queries on a named,
+  width-bearing wrapper. A container cannot query itself, so put the layout
+  inside it.
+- Keep intrinsic wrapping as the first line of defence. Content must not overlap
+  before the compact layout applies.
+- Compact layout follows the mobile arrangement: stack regions, wrap rows and
+  make actions full width where appropriate.
+- Keep spacing and control-size tokens tied to the viewport. A narrow desktop
+  pane is not necessarily a touch device.
+- Keep viewport media queries in `Shell`, chrome and docs page shells. Responsive
+  container queries belong in content components and their shared composites.
 
 ## Typography and prose
 
@@ -113,15 +134,16 @@ Follow the [Primer truncation accessibility pattern](https://primer.style/access
 - Preserve image aspect ratios. Do not crop content images with fixed-height
   containers or forced cover sizing unless the design calls for a media crop.
 - Use shared breadcrumb, settings and confirmation building blocks instead of
-  recreating their layouts locally. `Breadcrumbs` accepts `mobileCompact` to
-  show the current page as one mobile back link to its nearest ancestor.
+  recreating their layouts locally. `Breadcrumbs` keeps the home icon and every
+  trail segment visible at mobile widths, truncating segment text instead.
   `TitleDescriptionHeader` owns the shared
   title, description and optional action row; use it for cards, settings
   sections and page section headers. `SettingsPage` provides the full-width
   settings column without outer padding. `SettingsSection` spans full width
   with only a bottom border, places title and description on the left and an
-  optional action snippet on the right (stacked on mobile), and accepts complex
-  content as children and keeps its section padding at every breakpoint.
+  optional action snippet on the right (stacked in a narrow container), and
+  accepts complex content as children and keeps its section padding at every
+  breakpoint.
 - Inline monospaced text inside regular copy uses 0.9em; code blocks inherit
   their block size.
 - Align inline icons with the first line of text. Multi-line icons use a one
@@ -304,7 +326,10 @@ buttons. Do not invent local severity colours.
 - Non-modal drawers such as `MobileNav` and the docs drawer use the shared
   `Drawer` primitive: a native `<dialog>` opened with `show()`, so surrounding
   shell chrome stays interactive, with focus movement, trapping and restoration
-  handled in one place.
+  handled in one place. `Drawer` supports `sheet`, `full` and edge `side`
+  variants; `side` accepts `left` or `right`. The side variant fills the
+  viewport height and uses the drawer width token; callers supply any backdrop
+  they need.
 - The `MobileNav` drawer omits items already shown in the bottom bar, so each
   destination appears once.
 

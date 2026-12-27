@@ -63,6 +63,8 @@
 	data-variant={variant}
 	data-collapse-empty={collapseEmpty || undefined}
 	data-secondary={showSecondary ? "" : undefined}
+	data-footer={footer ? "" : undefined}
+	data-mobile-nav={mobileNav ? "" : undefined}
 >
 	<Region region="header" has={Boolean(header)}>
 		{@render header?.()}
@@ -433,6 +435,30 @@
 				"breadcrumbs"
 				"main"
 				"mobileNav";
+		}
+
+		.shell[data-variant="dashboard"][data-footer]:not([data-mobile-nav]) {
+			grid-template-rows:
+				calc(var(--height-header) + env(safe-area-inset-top, 0px))
+				var(--height-breadcrumbs)
+				minmax(0, 1fr)
+				calc(var(--height-footer) + env(safe-area-inset-bottom, 0px));
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas:
+				"header"
+				"breadcrumbs"
+				"main"
+				"footer";
+		}
+
+		.shell[data-variant="dashboard"][data-footer]:not([data-mobile-nav])
+			> :global([data-region="footer"]) {
+			display: block;
+		}
+
+		.shell[data-variant="dashboard"]:not([data-mobile-nav])
+			> :global([data-region="mobileNav"]) {
+			display: none;
 		}
 
 		.shell > :global([data-region="secondary"]) {
