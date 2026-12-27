@@ -8,30 +8,36 @@
 </script>
 
 <div class="page-hero">
-	<div class="page-hero-content">
-		<h1>{title}</h1>
-		<p class="page-hero-description">{description}</p>
+	<div class="page-hero-layout">
+		<div class="page-hero-content">
+			<h1>{title}</h1>
+			<p class="page-hero-description">{description}</p>
+		</div>
+		{#if image}
+			<img class="page-header-image" src={image} alt={title} />
+		{/if}
 	</div>
-	{#if image}
-		<img class="page-header-image" src={image} alt={title} />
-	{/if}
 </div>
 
 <style>
 	.page-hero {
+		width: 100%;
+		container-name: page-hero;
+		container-type: inline-size;
+	}
+
+	.page-hero-layout {
 		display: flex;
 		gap: var(--spacing-xl);
-
-		@media screen and (max-width: 768px) {
-			flex-direction: column;
-		}
 	}
 
 	.page-hero-content {
 		display: flex;
+		flex: 1 1 auto;
 		flex-direction: column;
 		gap: var(--spacing-xs);
 		justify-content: center;
+		min-width: 0;
 	}
 
 	.page-hero h1 {
@@ -56,7 +62,14 @@
 		height: auto;
 		max-width: 250px;
 		width: 100%;
-		@media screen and (max-width: 768px) {
+	}
+
+	@container page-hero (max-width: 30rem) {
+		.page-hero-layout {
+			flex-direction: column;
+		}
+
+		.page-header-image {
 			max-width: 100%;
 		}
 	}

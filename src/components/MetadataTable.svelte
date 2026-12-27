@@ -19,48 +19,45 @@
 </script>
 
 <div class="metadata-table">
-	{#each items as item, index (`${item.label}-${index}`)}
-		{#if item.value !== undefined}
-			<div class="metadata-table-item">
-				<div class="metadata-table-label">
-					{#if item.icon}
-						{const Icon = $derived(item.icon)}
-						<span class="metadata-table-icon h-lh"><Icon /></span>
-					{/if}
-					{item.label}
+	<div class="metadata-table-layout">
+		{#each items as item, index (`${item.label}-${index}`)}
+			{#if item.value !== undefined}
+				<div class="metadata-table-item">
+					<div class="metadata-table-label">
+						{#if item.icon}
+							{const Icon = $derived(item.icon)}
+							<span class="metadata-table-icon h-lh"><Icon /></span>
+						{/if}
+						{item.label}
+					</div>
+					<div class="metadata-table-value">
+						{#if item.href}
+							<a href={item.href}>{item.value}</a>
+						{:else}
+							{item.value}
+						{/if}
+					</div>
 				</div>
-				<div class="metadata-table-value">
-					{#if item.href}
-						<a href={item.href}>{item.value}</a>
-					{:else}
-						{item.value}
-					{/if}
-				</div>
-			</div>
-		{/if}
-	{/each}
+			{/if}
+		{/each}
+	</div>
 </div>
 
 <style>
 	.metadata-table {
+		width: 100%;
+		container-name: metadata-table;
+		container-type: inline-size;
+	}
+	.metadata-table-layout {
 		display: grid;
-		grid-template-columns: max-content 1fr;
+		grid-template-columns: max-content minmax(0, 1fr);
 		row-gap: var(--spacing-md);
 		column-gap: var(--spacing-sm);
 		align-items: start;
-		@media screen and (max-width: 768px) {
-			display: flex;
-			flex-direction: column;
-			gap: var(--spacing-xl);
-		}
 	}
 	.metadata-table-item {
 		display: contents;
-		@media screen and (max-width: 768px) {
-			display: flex;
-			flex-direction: column;
-			gap: 0;
-		}
 	}
 	.metadata-table-label {
 		font-weight: var(--font-weight-medium);
@@ -75,7 +72,19 @@
 		color: var(--color-text-secondary);
 		line-height: var(--line-height-truncate);
 		padding-right: var(--spacing-sm);
-		@media screen and (max-width: 768px) {
+	}
+	@container metadata-table (max-width: 30rem) {
+		.metadata-table-layout {
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-xl);
+		}
+		.metadata-table-item {
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+		}
+		.metadata-table-label {
 			max-width: none;
 			white-space: normal;
 			padding-right: 0;

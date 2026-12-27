@@ -60,7 +60,9 @@
 
 	.title-wrap {
 		flex-wrap: wrap;
+		min-width: 0;
 		white-space: normal;
+		overflow-wrap: anywhere;
 	}
 
 	.title-lead {

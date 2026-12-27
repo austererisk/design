@@ -56,6 +56,12 @@
 </section>
 
 <style>
+    .clients-section {
+        width: 100%;
+        container-name: clients-section;
+        container-type: inline-size;
+    }
+
     .clients-grid {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -97,13 +103,13 @@
         object-position: center;
     }
 
-    @media screen and (max-width: 1024px) {
+    @container clients-section (max-width: 64rem) {
         .clients-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
 
-    @media screen and (max-width: 768px) {
+    @container clients-section (max-width: 30rem) {
         .clients-grid {
             grid-template-columns: minmax(0, 1fr);
         }

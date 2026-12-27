@@ -6,9 +6,12 @@
 	import Description from "../primitives/Description.svelte";
 	import HelpLink from "../primitives/HelpLink.svelte";
 
+	type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
 	type Props = {
 		title?: string | undefined;
 		description?: string | undefined;
+		level?: HeadingLevel | undefined;
 		icon?: UnpluginIcon | undefined;
 		/** Compact help (?) beside the title. */
 		helpDocId?: string | undefined;
@@ -22,6 +25,7 @@
 	const {
 		title,
 		description,
+		level = 2,
 		icon,
 		helpDocId,
 		helpHash,
@@ -33,42 +37,51 @@
 </script>
 
 <div class={["title-description-header", className]}>
-	{#if title || description || helpDocId}
-		<div class="title-description-copy v-stack-xs">
-			{#if title || helpDocId}
-				<div class="h-stack-xs">
-					{#if title}
-						<Title {icon} {titleProps}>
-							{title}
-						</Title>
-					{/if}
-					{#if helpDocId}
-						<HelpLink
-							docId={helpDocId}
-							hash={helpHash}
-							size="compact"
-							variant="icon"
-						/>
-					{/if}
-				</div>
-			{/if}
-			{#if description}
-				<Description {descriptionProps}>
-					{description}
-				</Description>
-			{/if}
-		</div>
-	{/if}
-	{#if action}
-		<div class="title-description-action">
-			{@render action()}
-		</div>
-	{/if}
+	<div class="title-description-layout">
+		{#if title || description || helpDocId}
+			<div class="title-description-copy v-stack-xs">
+				{#if title || helpDocId}
+					<div class="h-stack-xs">
+						{#if title}
+							<Title {icon} {level} wrap {titleProps}>
+								{title}
+							</Title>
+						{/if}
+						{#if helpDocId}
+							<HelpLink
+								docId={helpDocId}
+								hash={helpHash}
+								size="compact"
+								variant="icon"
+							/>
+						{/if}
+					</div>
+				{/if}
+				{#if description}
+					<Description {descriptionProps}>
+						{description}
+					</Description>
+				{/if}
+			</div>
+		{/if}
+		{#if action}
+			<div class="title-description-action">
+				{@render action()}
+			</div>
+		{/if}
+	</div>
 </div>
 
 <style>
 	.title-description-header {
+		width: 100%;
+		container-name: title-description-header;
+		container-type: inline-size;
+	}
+
+	.title-description-layout {
 		display: flex;
+		flex-wrap: wrap;
 		width: 100%;
 		justify-content: space-between;
 		align-items: flex-start;
@@ -76,21 +89,24 @@
 	}
 
 	.title-description-copy {
+		flex: 1 1 16rem;
 		min-width: 0;
 	}
 
 	.title-description-action {
-		flex-shrink: 0;
+		flex: 0 0 auto;
+		max-width: 100%;
 	}
 
-	@media screen and (max-width: 768px) {
-		.title-description-header {
+	@container title-description-header (max-width: 30rem) {
+		.title-description-layout {
 			flex-direction: column;
 			align-items: stretch;
 		}
 
 		.title-description-copy,
 		.title-description-action {
+			flex: 0 0 auto;
 			width: 100%;
 		}
 

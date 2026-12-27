@@ -107,16 +107,26 @@
 </section>
 
 <style>
+	.grid-section {
+		width: 100%;
+		container-name: grid-section;
+		container-type: inline-size;
+	}
+
 	.grid-four-columns {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--spacing-md);
+	}
 
-		@media screen and (max-width: 1024px) {
+	@container grid-section (max-width: 64rem) {
+		.grid-four-columns {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
 
-		@media screen and (max-width: 768px) {
+	@container grid-section (max-width: 30rem) {
+		.grid-four-columns {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
@@ -236,8 +246,10 @@
 		width: -webkit-fill-available;
 		height: 150px;
 		object-fit: cover;
+	}
 
-		@media screen and (max-width: 768px) {
+	@container grid-section (max-width: 30rem) {
+		.grid-section-item-image {
 			max-width: 100%;
 		}
 	}

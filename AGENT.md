@@ -29,6 +29,7 @@ Use relative imports inside `src`. Do not add path aliases or app imports.
 - `--color-primary` comes from the app's root `app.css`.
 - Keep values out of `DESIGN.md`; let the code speak for itself.
 - Keep styles scoped to components where possible. Shared CSS files hold only styles repeated across components.
+- Content components use container queries for internal layout. Keep viewport media queries in shells, chrome and docs page shells. See `DESIGN.md`.
 
 ## Verification
 

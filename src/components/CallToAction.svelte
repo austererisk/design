@@ -31,39 +31,44 @@
 	});
 </script>
 
-<section class="no-print">
-	<div class="cta-text v-stack-sm">
-		<h2>{cta.title}</h2>
-		<p>{cta.description}</p>
+<section class="call-to-action no-print">
+	<div class="call-to-action-layout">
+		<div class="cta-text v-stack-sm">
+			<h2>{cta.title}</h2>
+			<p>{cta.description}</p>
+		</div>
+		<Button
+			variant="primary"
+			href={cta.actionHref}
+			label={cta.actionLabel}
+			svg={svg}
+			icon={icon}
+			style={buttonStyle}
+		/>
 	</div>
-	<Button
-		variant="primary"
-		href={cta.actionHref}
-		label={cta.actionLabel}
-		svg={svg}
-		icon={icon}
-		style={buttonStyle}
-	/>
 </section>
 
 <style>
-	section {
+	.call-to-action {
+		width: 100%;
 		background-color: var(--color-bg-secondary);
-		padding: var(--spacing-md) var(--spacing-lg);
 		border-radius: var(--border-radius);
 		border: var(--border-default);
-		display: flex;
-		align-items: center;
+		container-name: call-to-action;
+		container-type: inline-size;
+	}
 
-		@media screen and (max-width: 768px) {
-			flex-direction: column;
-			gap: var(--spacing-md);
-			padding: var(--spacing-lg);
-		}
+	.call-to-action-layout {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-md);
+		padding: var(--spacing-md) var(--spacing-lg);
 	}
 
 	.cta-text {
-		flex: 1;
+		flex: 1 1 16rem;
+		min-width: 0;
 	}
 
 	.cta-text h2 {
@@ -71,16 +76,28 @@
 		font-size: var(--font-size-lg);
 		font-weight: var(--font-weight-semibold);
 		line-height: var(--line-height-heading);
-		@media screen and (max-width: 768px) {
-			text-align: center;
-		}
 	}
 
 	.cta-text p {
 		margin: 0;
 		font-size: var(--font-size-md);
 		color: var(--color-text-secondary);
-		@media screen and (max-width: 768px) {
+	}
+
+	@container call-to-action (max-width: 30rem) {
+		.call-to-action-layout {
+			flex-direction: column;
+			align-items: center;
+			padding: var(--spacing-lg);
+		}
+
+		.cta-text {
+			flex: 0 0 auto;
+			width: 100%;
+		}
+
+		.cta-text h2,
+		.cta-text p {
 			text-align: center;
 		}
 	}
