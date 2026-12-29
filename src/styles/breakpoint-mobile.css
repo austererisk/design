@@ -3,7 +3,7 @@
     /* Mobile */
     @media screen and (max-width: 768px) {
         /* Height */
-        --height-breadcrumbs: 44px;
+        --height-breadcrumbs: 40px;
         --height-menu-item: 36px;
         --height-navlink: 32px;
         --height-field: 38px;

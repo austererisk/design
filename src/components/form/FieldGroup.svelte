@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Error from '../../primitives/Error.svelte';
 
 	interface Props {
 		legend?: string;
@@ -9,6 +10,8 @@
 		variant?: 'plain' | 'card';
 		gap?: 'xs' | 'sm' | 'md';
 		class?: string;
+		error?: string | undefined;
+		errorId?: string | undefined;
 		children: Snippet;
 	}
 
@@ -20,6 +23,8 @@
 		variant = 'plain',
 		gap = 'sm',
 		class: className,
+		error,
+		errorId,
 		children
 	}: Props = $props();
 </script>
@@ -44,6 +49,7 @@
 		</legend>
 	{/if}
 	{@render children()}
+	<Error {error} id={errorId} role="alert" />
 </fieldset>
 
 <style>

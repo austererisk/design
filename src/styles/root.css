@@ -126,6 +126,8 @@
     --transition-hover: opacity 0.035s ease-in-out;
     --transition-view-duration: 120ms;
     --transition-view-easing: cubic-bezier(0.2, 0, 0, 1);
+    --transition-drawer-duration: 160ms;
+    --transition-drawer-easing: cubic-bezier(0.2, 0, 0, 1);
     --animation-duration-spin: 1.2s;
 
     /* Z-index

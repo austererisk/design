@@ -211,10 +211,6 @@
 		border-top: var(--border-default);
 	}
 
-	:global(.shell > [data-region="mobileNav"]:has(dialog[open])) {
-		border-top: none;
-	}
-
 	.shell > :global([data-region="overlays"]) {
 		background: transparent;
 	}

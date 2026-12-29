@@ -1,3 +1,33 @@
+<script module lang="ts">
+	let supportsTopLayerExit: boolean | undefined;
+
+	function canTransitionDisplay(): boolean {
+		if (
+			!window.CSS?.supports?.("transition-behavior", "allow-discrete") ||
+			!document.body
+		) {
+			return false;
+		}
+		const probe = document.createElement("div");
+		probe.style.cssText =
+			"transition: display 1s allow-discrete !important; display: block;";
+		document.body.appendChild(probe);
+		getComputedStyle(probe).display;
+		probe.style.display = "none";
+		const supported = getComputedStyle(probe).display === "block";
+		probe.remove();
+		return supported;
+	}
+
+	function topLayerExitSupported(): boolean {
+		if (supportsTopLayerExit !== undefined) return supportsTopLayerExit;
+		supportsTopLayerExit =
+			window.CSS?.supports?.("overlay", "auto") === true &&
+			canTransitionDisplay();
+		return supportsTopLayerExit;
+	}
+</script>
+
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { trapTabKey } from "../../lib/helpers/focusTrap.js";
@@ -27,28 +57,61 @@
 
 	let dialog = $state<HTMLDialogElement | null>(null);
 	let opener: HTMLElement | null = null;
+	let closeToken = 0;
 	setDialogPortalTarget(() => dialog);
+
+	function restoreFocus(): void {
+		const target = opener;
+		opener = null;
+		if (target?.isConnected) target.focus({ preventScroll: true });
+	}
+
+	function finishClose(element: HTMLDialogElement, token: number): void {
+		if (token !== closeToken || open) return;
+		element.removeAttribute("data-closing");
+		element.close();
+		restoreFocus();
+	}
+
+	function beginClose(element: HTMLDialogElement): void {
+		const token = ++closeToken;
+		if (topLayerExitSupported() || typeof element.getAnimations !== "function") {
+			finishClose(element, token);
+			return;
+		}
+		element.setAttribute("data-closing", "");
+		const animations = element.getAnimations();
+		if (animations.length === 0) {
+			finishClose(element, token);
+			return;
+		}
+		void Promise.allSettled(animations.map((animation) => animation.finished)).then(
+			() => finishClose(element, token),
+		);
+	}
 
 	$effect(() => {
 		const element = dialog;
 		if (!element) return;
 
-		if (open && !element.open) {
-			opener =
-				document.activeElement instanceof HTMLElement
-					? document.activeElement
-					: null;
-			element.show();
-			element
-				.querySelector<HTMLElement>(
-					'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-				)
-				?.focus();
-		} else if (!open && element.open) {
-			element.close();
-			const target = opener;
-			opener = null;
-			if (target?.isConnected) target.focus();
+		if (open) {
+			closeToken += 1;
+			if (element.hasAttribute("data-closing")) {
+				element.removeAttribute("data-closing");
+			} else if (!element.open) {
+				opener =
+					document.activeElement instanceof HTMLElement
+						? document.activeElement
+						: null;
+				element.show();
+				element
+					.querySelector<HTMLElement>(
+						'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+					)
+					?.focus({ preventScroll: true });
+			}
+		} else if (element.open && !element.hasAttribute("data-closing")) {
+			beginClose(element);
 		}
 	});
 
@@ -100,6 +163,26 @@
 		max-width: 100%;
 		max-height: var(--height-bottom-drawer);
 		border-top: var(--border-default);
+		overscroll-behavior: contain;
+		opacity: 0;
+		transform: translateY(var(--spacing-md));
+		transition-property: opacity, transform, display, overlay;
+		transition-duration: var(--transition-drawer-duration);
+		transition-timing-function: var(--transition-drawer-easing);
+		transition-behavior: allow-discrete;
+		will-change: opacity, transform;
+	}
+
+	.drawer-sheet[open]:not([data-closing]) {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	@starting-style {
+		.drawer-sheet[open]:not([data-closing]) {
+			opacity: 0;
+			transform: translateY(var(--spacing-md));
+		}
 	}
 
 	.drawer-full {
