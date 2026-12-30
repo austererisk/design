@@ -1,10 +1,18 @@
 <script lang="ts">
-	import type { UnpluginIcon } from '../lib/types/ui.js';
+	import type { SeverityTypes, UnpluginIcon } from '../lib/types/ui.js';
+
+	export type MetaDataValue = {
+		value: string | undefined;
+		href?: string | undefined;
+		severity?: SeverityTypes | undefined;
+	};
 
 	type MetaDataItem = {
 		icon?: UnpluginIcon | undefined;
 		label: string;
-		value: string | undefined;
+		value?: string | undefined;
+		values?: MetaDataValue[] | undefined;
+		severity?: SeverityTypes | undefined;
 		iconColor?: string | undefined;
 		href?: string | undefined;
 	};
@@ -16,12 +24,22 @@
 	};
 
 	const { items }: Props = $props();
+
+	function itemValues(item: MetaDataItem): MetaDataValue[] {
+		if (item.values) return item.values;
+		if (item.value === undefined) return [];
+		return [{ value: item.value, href: item.href, severity: item.severity }];
+	}
+
+	const normalizedItems = $derived(
+		items.map((item) => ({ item, values: itemValues(item) }))
+	);
 </script>
 
 <div class="metadata-table">
 	<div class="metadata-table-layout">
-		{#each items as item, index (`${item.label}-${index}`)}
-			{#if item.value !== undefined}
+		{#each normalizedItems as { item, values }, index (`${item.label}-${index}`)}
+			{#if values.length > 0}
 				<div class="metadata-table-item">
 					<div class="metadata-table-label">
 						{#if item.icon}
@@ -31,11 +49,15 @@
 						{item.label}
 					</div>
 					<div class="metadata-table-value">
-						{#if item.href}
-							<a href={item.href}>{item.value}</a>
-						{:else}
-							{item.value}
-						{/if}
+						{#each values as entry, valueIndex (`${entry.value}-${valueIndex}`)}
+							<span class="metadata-table-value-entry" data-severity={entry.severity}>
+								{#if entry.href}
+									<a href={entry.href}>{entry.value}</a>
+								{:else}
+									{entry.value}
+								{/if}
+							</span>
+						{/each}
 					</div>
 				</div>
 			{/if}
@@ -105,10 +127,28 @@
 	}
 
 	.metadata-table-value {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-xs);
 		min-width: 0;
 		line-height: var(--line-height-truncate);
 		overflow-wrap: anywhere;
 		word-break: break-word;
+	}
+	.metadata-table-value-entry[data-severity="default"] {
+		color: var(--color-text-secondary);
+	}
+	.metadata-table-value-entry[data-severity="info"] {
+		color: var(--color-text-info);
+	}
+	.metadata-table-value-entry[data-severity="success"] {
+		color: var(--color-text-success);
+	}
+	.metadata-table-value-entry[data-severity="warning"] {
+		color: var(--color-text-warning);
+	}
+	.metadata-table-value-entry[data-severity="error"] {
+		color: var(--color-text-error);
 	}
 	.metadata-table-value :global(a),
 	.metadata-table-value :global(code) {
