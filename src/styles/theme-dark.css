@@ -6,7 +6,7 @@
     /* Base background used in the majority of the application */
     --color-bg-primary: #121212;
     /* Used to indicate a hover state or an active in a list. May be used on top of a primary or secondary background */
-    --color-bg-hover: #292929;
+    --color-bg-hover: #3d3d3d;
     /* Secondary background used for subtle emphasis, tables, and other secondary surfaces */
     --color-bg-secondary: rgb(30, 30, 30);
     /* Dropdown menus, selects, popups, modals. May be used on top of a primary or secondary background */

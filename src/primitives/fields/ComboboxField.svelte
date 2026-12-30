@@ -21,6 +21,7 @@
 
     type Props = Omit<Combobox.RootProps, "items" | "inputValue"> & {
         items?: ComboboxFieldItem[] | undefined;
+        /** Input props; `autocomplete` defaults to `off`. Pass an explicit token only when needed. */
         inputProps?: WithoutChildrenOrChild<Combobox.InputProps> | undefined;
         contentProps?: WithoutChildrenOrChild<Combobox.ContentProps> | undefined;
         /** Field-level validation message. */
@@ -178,6 +179,7 @@
     const mergedInputProps = $derived(
         mergeProps(
             {
+                autocomplete: "off",
                 ...(field?.controlId() ? { id: field.controlId() } : {}),
                 ...(effectiveRequired !== undefined ? { required: effectiveRequired } : {}),
             },

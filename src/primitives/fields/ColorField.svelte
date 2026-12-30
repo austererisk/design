@@ -101,7 +101,7 @@
 	>
 		<ColorSwatch color={currentColor} size={20} aria-hidden="true" />
 		<span class="color-field-value">{currentColor}</span>
-		<input type="hidden" {name} value={selectedColor ?? ""} disabled={disabled} />
+		<input type="hidden" {name} value={selectedColor ?? ""} disabled={disabled} autocomplete="off" />
 		<input
 			{...restProps}
 			bind:this={colorInput}

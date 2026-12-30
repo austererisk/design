@@ -28,7 +28,7 @@
 		"aria-label"?: string | undefined;
 		"aria-invalid"?: HTMLInputAttributes["aria-invalid"] | undefined;
 		"aria-describedby"?: string | undefined;
-		/** Forward a real autocomplete token (`username`, `given-name`, …); omit to leave the browser default. */
+		/** Autocomplete token forwarded to the input; defaults to `off`. Pass an explicit token only when needed. */
 		autocomplete?: HTMLInputAttributes["autocomplete"] | undefined;
 		/** Input type; defaults to text. */
 		type?: HTMLInputAttributes["type"] | undefined;
@@ -54,7 +54,7 @@
 		"aria-label": ariaLabel,
 		"aria-invalid": ariaInvalid,
 		"aria-describedby": ariaDescribedBy,
-		autocomplete,
+		autocomplete = "off",
 		type = "text",
 		error,
 		...restProps

@@ -27,6 +27,9 @@ describe('ColorField', () => {
 		expect(target.querySelector<HTMLInputElement>('input[type="hidden"]')?.value).toBe(
 			'#aabbcc'
 		);
+		expect(
+			target.querySelector<HTMLInputElement>('input[type="hidden"]')?.getAttribute("autocomplete")
+		).toBe("off");
 		expect(target.textContent).toContain('#aabbcc');
 
 		input!.value = '#0f766e';

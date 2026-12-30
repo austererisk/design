@@ -1,5 +1,6 @@
 <script lang="ts" generics="Type extends 'single' | 'multiple' = 'single'">
 	import { Select, type WithoutChildrenOrChild } from "bits-ui";
+	import type { HTMLInputAttributes } from "svelte/elements";
 	import type { FieldViewType } from '../../lib/types/ui.js';
 	import DownIcon from "@tabler/icons-svelte-runes/icons/chevron-down";
 	import CheckIcon from "@tabler/icons-svelte-runes/icons/check";
@@ -34,6 +35,8 @@
 		fullWidth?: boolean | undefined;
 		/** Forwarded to bits-ui Select.Root for form submission. */
 		name?: string | undefined;
+		/** Autocomplete token forwarded to the hidden input; defaults to `off`. Pass an explicit token only when needed. */
+		autocomplete?: HTMLInputAttributes["autocomplete"] | undefined;
 		/** Field-level validation message. */
 		error?: string | undefined;
 		/** Id for the trigger, when a sibling `<label for>` names it. */
@@ -56,6 +59,7 @@
 		view = "form",
 		fullWidth = true,
 		name,
+		autocomplete = "off",
 		error,
 		id,
 		"aria-label": ariaLabel,
@@ -165,6 +169,7 @@
 	<Select.Root
 		{type}
 		{...(name !== undefined ? { name } : {})}
+		{autocomplete}
 		required={effectiveRequired}
 		bind:value={value as never}
 		{...(type === "multiple" ? { allowDeselect: true } : {})}

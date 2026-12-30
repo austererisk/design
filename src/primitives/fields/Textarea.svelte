@@ -27,6 +27,7 @@
 		"aria-label"?: string | undefined;
 		"aria-invalid"?: HTMLTextareaAttributes["aria-invalid"] | undefined;
 		"aria-describedby"?: string | undefined;
+		/** Autocomplete token forwarded to the textarea; defaults to `off`. Pass an explicit token only when needed. */
 		autocomplete?: HTMLTextareaAttributes["autocomplete"] | undefined;
 		error?: string | undefined;
 		[key: string]: unknown;
@@ -50,7 +51,7 @@
 		"aria-label": ariaLabel,
 		"aria-invalid": ariaInvalid,
 		"aria-describedby": ariaDescribedBy,
-		autocomplete,
+		autocomplete = "off",
 		error,
 		...restProps
 	}: Props = $props();

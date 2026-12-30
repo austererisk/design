@@ -242,6 +242,10 @@
 		background: var(--color-bg-primary);
 	}
 
+	.shell-mobile-nav:has(:global(dialog.drawer-sheet[open])) {
+		border-top-color: transparent;
+	}
+
 	:global(dialog.shell-secondary-dialog.dialog) {
 		padding: var(--spacing-md);
 	}

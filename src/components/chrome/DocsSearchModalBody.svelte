@@ -52,6 +52,7 @@
 		class={["text-field", "search-input"]}
 		bind:value={searchQuery}
 		placeholder="Search…"
+		autocomplete="off"
 		{@attach autofocus}
 	/>
 	{#if results.length > 0}

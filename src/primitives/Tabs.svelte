@@ -118,8 +118,7 @@
 
 	:global([data-tabs-trigger][data-state="active"]) {
 		color: var(--color-text-primary);
-		background-color: var(--color-bg-modal);
-		border-color: var(--color-border);
+		background-color: var(--color-bg-hover);
 		font-weight: var(--font-weight-medium);
 	}
 

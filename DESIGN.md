@@ -197,8 +197,10 @@ Follow the [Primer forms guidance](https://primer.style/product/ui-patterns/form
 
 - Use the shared form grid and span utilities rather than bespoke grid layouts.
   Spans collapse in narrow containers.
-- Use the select field for a closed, non-growing option set. Use the combobox
+- Use the shared select field for a closed, non-growing option set. Use the combobox
   for searchable or user-grown lists.
+- Disable browser autocomplete on fields by default. Pass an explicit autocomplete
+  token only when the field requests that data.
 - Use the shared colour field for colour input. It shows the selected colour
   and opens the native picker; colours commit on change.
 - Let a select own its open state and bind to it. Do not pass a non-bindable
