@@ -12,6 +12,9 @@ implementation details. App-specific UI belongs in the app.
 - Server-render safe: shared layouts use no browser APIs, stores or app imports;
   responsive behaviour is CSS-only.
 - Minimal UI: no redundant controls and no unexplained empty space.
+- No taglines, helper text, descriptions, hints or captions unless explicitly
+  requested. Labels, placeholders and actions carry the meaning. If a screen
+  needs explanation, fix the layout.
 
 ## Modern web guidance
 
@@ -67,6 +70,11 @@ Follow the [Primer color considerations guidance](https://primer.style/accessibi
   subsets without a product need.
 - The host app supplies the primary brand colour; package components consume the
   shared primary token instead of assuming a fixed colour.
+
+## Theme
+
+- Support light, dark or system. Default to system.
+- Persist an explicit choice locally and apply it before first paint.
 
 ## Layout shells
 
@@ -172,6 +180,16 @@ Follow the [Primer truncation accessibility pattern](https://primer.style/access
 | copy-check    | copy button (copied ok - hold for 2000ms) |
 | dots-vertical | actions dropdown menu triggers            |
 
+## Avatars
+
+- Use the shared avatar component; avatars are borderless.
+- Teams, groups or organisations: square with small-radius corners. Team colour
+  sits behind initials. Logos use the secondary background colour with the logo
+  slightly inset. New teams start with a random palette colour; colour is
+  optional.
+- Users or people: circular. Show the image when supplied; otherwise show the
+  user colour and initials.
+
 ## Buttons
 
 Follow the [Primer links and buttons accessibility guidance](https://primer.style/accessibility/design-guidance/links-and-buttons/).
@@ -207,8 +225,10 @@ Follow the [Primer forms guidance](https://primer.style/product/ui-patterns/form
   fallback that re-closes the control on parent renders.
 - Use the shared checkbox as the only boolean control. Do not add switches, a
   second native checkbox style or a filled box.
-- Avatars are square, borderless and always use the shared avatar component.
-- Use the shared card as the only card surface instead of local wrappers.
+- Avatars follow the shared avatar rules and always use the shared avatar
+  component.
+- Use the shared card as the only card surface instead of local wrappers. Cards
+  are never nested and never placed inside dialogs.
 - Every field accepts an error, renders it through the shared error component
   and exposes invalid state accessibly. A disabled control needs a visible
   reason. Keep validators pure and locale-free, and translate messages once.
@@ -229,7 +249,8 @@ Edit in place on blur, check or change; an explicit Save form is the exception.
   query values back into an active input, and do not mount before the row loads.
 - Use controlled fields only for create forms, filters, confirm dialogs and
   explicit Save drafts. Persist changed fields directly and alert on errors only.
-- Keep explicit actions for create, delete, confirm and destructive flows.
+- Keep explicit actions for create, delete, confirm and destructive flows. Every
+  delete action must have a confirmation step.
 
 ## Loading
 
@@ -365,8 +386,11 @@ Follow the [Primer motion and animation accessibility guidance](https://primer.s
   Use dismiss-only confirmation configuration where needed and keep confirm
   action errors in the caller. Never conditionally render a dialog; keep it
   mounted and drive visibility with its open prop.
-- Use the shared `MobileNav`, `PageTree`, `Sidebar`, `DashboardHeader`, and
-  map primitives instead of recreating their region classes in an app.
+- Use the shared `MobileNav`, `PageTree`, `Sidebar`, `DashboardHeader`,
+  `ContextSwitcher`, and map primitives instead of recreating their region
+  classes in an app. `ContextSwitcher` owns the header context picker for
+  workspaces, teams or groups; apps provide context items and a leading visual
+  snippet.
 - `MapOverlay` placements reserve `top-start` for the feature list, `top-end`
   for map tools, `bottom-start` for coordinate readout, and `bottom-end` for
   map status so overlays do not cover each other or the map menu.
@@ -382,9 +406,9 @@ Follow the [Primer drag and drop accessibility pattern](https://primer.style/acc
 
 ## Copy and extras
 
-- User-facing strings never expose library names, storage engines, formats or
-  other internals. Prefer product language. Logs may name internals; visible UI
-  may not.
+- Users never see technical terms (encoding formats, library or product names,
+  storage engines or other internals). Prefer product language. Logs may name
+  internals; visible UI may not.
 - Help links may open a registered help document in a modal through `HelpLink`,
   or use a full-page or local help route. Omit them when no help content ships.
 - Fixed website shells must unwind to static flow for print.

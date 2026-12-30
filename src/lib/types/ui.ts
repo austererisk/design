@@ -91,6 +91,13 @@ export type BottomNavLabels = {
   closeMenu: string;
 };
 
+export type ContextSwitcherItem = {
+  id: string;
+  label: string;
+  description?: string | undefined;
+  disabled?: boolean | undefined;
+};
+
 export type DropdownMenuItem = {
   id?: string | undefined;
   label: string;

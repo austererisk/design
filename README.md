@@ -66,6 +66,7 @@ import IconPlus from '@tabler/icons-svelte-runes/icons/plus';
   import ToggleGroup from '@austererisk/design/primitives/ToggleGroup.svelte';
   import Tabs from '@austererisk/design/primitives/Tabs.svelte';
   import DropdownMenu from '@austererisk/design/primitives/DropdownMenu.svelte';
+  import ContextSwitcher from '@austererisk/design/components/ContextSwitcher.svelte';
   import DataList from '@austererisk/design/components/DataList.svelte';
   import Table from '@austererisk/design/primitives/table/Table.svelte';
 </script>
@@ -183,6 +184,11 @@ placing it inside another navigation item. `NavLink` accepts
 `depth` for tree-indented links and `expanded` to rotate a tree icon.
 `DropdownMenu` accepts an optional `trigger` snippet when a menu needs custom
 trigger content, and `triggerProps.class` applies a class to the trigger.
+`ContextSwitcher` is the shared header context picker for teams, groups and
+workspaces; it wraps bits-ui DropdownMenu directly with custom styles. Pass
+`items`, `activeId` and `onSelect`, plus optional `label`, `align`, `open` and a
+`leading` snippet for the context avatar or icon. One item renders a static
+summary without a menu.
 
 `DataList` renders records as a stacked vertical list with no columns. Each item
 contains properties that accept `weight`, `size`, `icon`, `color`, `href` and a

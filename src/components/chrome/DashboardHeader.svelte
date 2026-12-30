@@ -3,12 +3,13 @@
 
 	interface Props {
 		children: Snippet;
+		flushStart?: boolean | undefined;
 	}
 
-	let { children }: Props = $props();
+	let { children, flushStart = false }: Props = $props();
 </script>
 
-<header class="dashboard-header">
+<header class="dashboard-header" data-flush-start={flushStart ? 'true' : undefined}>
 	{@render children()}
 </header>
 
@@ -23,10 +24,18 @@
 		background: var(--color-bg-primary);
 	}
 
+	.dashboard-header[data-flush-start='true'] {
+		padding: 0 var(--spacing-md) 0 0;
+	}
+
 	@media screen and (max-width: 1024px) {
 		.dashboard-header {
 			gap: var(--spacing-sm);
 			padding: 0 var(--spacing-sm);
+		}
+
+		.dashboard-header[data-flush-start='true'] {
+			padding: 0 var(--spacing-sm) 0 0;
 		}
 	}
 </style>
