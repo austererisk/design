@@ -76,6 +76,28 @@ describe("ContextSwitcher", () => {
 		});
 	});
 
+	it("marks a trigger summary that has no description for centering", () => {
+		mounted = mount(ContextSwitcherHarness, {
+			target,
+			props: {
+				items: [
+					{ id: "team-a", label: "Crew A" },
+					{ id: "team-b", label: "Crew B" },
+				],
+				activeId: "team-a",
+			},
+		});
+		flushSync();
+
+		const summary = target.querySelector(
+			".context-switcher-summary[data-kind='trigger']",
+		);
+		expect(summary?.getAttribute("data-has-description")).toBe("false");
+		expect(
+			summary?.querySelector(".context-switcher-copy")?.textContent?.trim(),
+		).toBe("Crew A");
+	});
+
 	it("renders a static summary when only one context exists", () => {
 		mounted = mount(ContextSwitcherHarness, {
 			target,

@@ -205,6 +205,7 @@
 		padding: 0;
 		border: 0;
 		background: var(--color-overlay);
+		backdrop-filter: blur(1px);
 	}
 
 	.mobile-drawer-sheet {

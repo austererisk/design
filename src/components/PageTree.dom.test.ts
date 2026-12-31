@@ -48,6 +48,23 @@ describe('PageTree', () => {
 		unmount(component);
 	});
 
+	it('toggles an active parent link without navigating', () => {
+		const target = document.createElement('div');
+		const props = createTreeProps(root, '/parent');
+		const component = mount(PageTree, { target, props });
+		flushSync();
+
+		const parent = target.querySelector<HTMLAnchorElement>('a[href="/parent"]');
+		const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+		parent?.dispatchEvent(event);
+		flushSync();
+
+		expect(event.defaultPrevented).toBe(true);
+		expect(parent?.getAttribute('data-expanded')).toBe('false');
+		expect(target.textContent).not.toContain('Child');
+		unmount(component);
+	});
+
 	it('does not toggle the tree on modifier-click navigation', () => {
 		const target = document.createElement('div');
 		const props = createTreeProps(root, '/child');

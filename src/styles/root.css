@@ -43,7 +43,7 @@
     /* Kept as an alias for consumer styles; never use 700 bold. */
     --font-weight-bold: var(--font-weight-medium);
     --font-weight-button: var(--font-weight-medium);
-    /* Rem base for display headings. Content text tokens are fixed at 14px. */
+    /* Rem base for display headings. Content text tokens are 14px, 15px on mobile. */
     --root-font-size: 16px;
 
     /*
@@ -67,7 +67,7 @@
     --font-size-h2: var(--font-size-xl);
     --font-size-h3: var(--font-size-lg);
 
-    /* Content text stays 14px across breakpoints; sm is the smallest size. */
+    /* Content text stays 14px above mobile and 15px on mobile; sm is the smallest size. */
     --font-size-sm: 12px;
     --font-size-md: 14px;
     --font-size-label: var(--font-size-md);

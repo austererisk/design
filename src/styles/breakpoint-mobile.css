@@ -2,10 +2,13 @@
 
     /* Mobile */
     @media screen and (max-width: 768px) {
+        /* Type */
+        --font-size-md: 15px;
+
         /* Height */
         --height-breadcrumbs: 40px;
         --height-menu-item: 36px;
-        --height-navlink: 32px;
+        --height-navlink: 36px;
         --height-field: 38px;
         --height-row: 38px;
         --height-footer: calc(

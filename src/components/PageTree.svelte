@@ -42,11 +42,12 @@
 		else collapsedByUser.add(node.id);
 	}
 
-	function toggleOnNavigate(node: PageTreeItem, event: MouseEvent): void {
+	function handleLinkClick(node: PageTreeItem, hasChildren: boolean, event: MouseEvent): void {
 		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
 			return;
 		}
-		toggle(node);
+		if (node.href === activeHref) event.preventDefault();
+		if (hasChildren) toggle(node);
 	}
 
 	function findPath(node: PageTreeItem, href: string): PageTreeItem[] | null {
@@ -142,9 +143,7 @@
 						expanded={hasChildren ? open : undefined}
 						depth={row.depth}
 						{active}
-						onclick={hasChildren
-							? (event) => toggleOnNavigate(row.node, event)
-							: undefined}
+						onclick={(event) => handleLinkClick(row.node, hasChildren, event)}
 					/>
 				</div>
 			{:else}

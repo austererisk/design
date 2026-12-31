@@ -225,8 +225,12 @@
 		font-size: var(--font-size-md);
 	}
 
-	.context-switcher-copy[data-kind='trigger'][data-has-description='false'] .context-switcher-name {
-		padding-top: calc(var(--spacing-xs) / 4);
+	.context-switcher-summary[data-kind='trigger'] {
+		align-items: center;
+	}
+
+	.context-switcher-summary[data-kind='trigger'][data-has-description='true'] {
+		align-items: stretch;
 	}
 
 	.context-switcher-description {
