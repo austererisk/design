@@ -2,6 +2,7 @@
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ContextSwitcherHarness from "./ContextSwitcher.test-harness.svelte";
+import contextSwitcherSource from "./ContextSwitcher.svelte?raw";
 
 const originalAnimate = Element.prototype.animate;
 const target = document.createElement("div");
@@ -93,6 +94,12 @@ describe("ContextSwitcher", () => {
 			".context-switcher-summary[data-kind='trigger']",
 		);
 		expect(summary?.getAttribute("data-has-description")).toBe("false");
+		expect(contextSwitcherSource).toMatch(
+			/\.context-switcher-summary\[data-kind='trigger'\]\s*\{\s*align-items:\s*center;/,
+		);
+		expect(contextSwitcherSource).toMatch(
+			/\.context-switcher-summary\[data-kind='trigger'\]\[data-has-description='true'\]\s*\{\s*align-items:\s*stretch;/,
+		);
 		expect(
 			summary?.querySelector(".context-switcher-copy")?.textContent?.trim(),
 		).toBe("Crew A");

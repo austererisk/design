@@ -150,6 +150,7 @@
 
 	.dialog::backdrop {
 		background: var(--color-overlay);
+		-webkit-backdrop-filter: blur(1px);
 		backdrop-filter: blur(1px);
 		overflow: hidden;
 		overscroll-behavior: contain;
