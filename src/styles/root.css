@@ -156,7 +156,7 @@
     /* Spacing / padding shared across breakpoints (breakpoint tokens are added in breakpoint-*.css). */
     --spacing-prose: 1.25rem;
     --page-padding: var(--spacing-lg);
-    --prose-list-indent: 40px;
+    --prose-list-indent: 32px;
     --table-cell-padding: 0 var(--spacing-sm);
     --padding-button: 0 var(--spacing-md);
     --padding-navlink: 0 var(--spacing-sm);
@@ -549,7 +549,7 @@ input {
 
 /* Scrollbars: standard properties first; WebKit pseudo-elements only as a
    fallback, because a non-auto scrollbar-color/width disables them. Thumb is
-   ≥3:1 against both the track and the page background (WCAG 1.4.11). */
+   intentionally low contrast so scrollbars do not draw attention. */
 * {
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb, var(--light-scrollbar-thumb)) var(--scrollbar-track, var(--light-scrollbar-track));

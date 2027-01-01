@@ -1,0 +1,297 @@
+/* Shared MessageBlock layout and content styles. Imported by global.css. */
+.message-block-wrapper .message-title {
+
+		font-weight: var(--font-weight-semibold);
+	}
+
+
+	/*
+	 * Default: content-sized (`max-content`), capped at the parent lane
+	 * (`max-width: 100%`). Wrap only when the parent is actually too narrow.
+	 * fullWidth: stretch to 100% of the parent. Early wrap = constrain the
+	 * parent, not this component.
+	 */
+	.message-block-wrapper {
+
+		display: flex;
+		align-items: stretch;
+		justify-content: flex-start;
+		box-sizing: border-box;
+		width: max-content;
+		max-width: 100%;
+		/* Center / row flex parents must not flex-shrink us below the sentence. */
+		flex-shrink: 0;
+		/* Column flex parents (stretch) must not widen us to the full lane. */
+		align-self: center;
+		height: auto;
+	}
+
+
+	.message-block-wrapper[data-full-width="true"] {
+
+		width: 100%;
+		align-self: stretch;
+		flex-shrink: 1;
+	}
+
+
+	.message-block-wrapper .message-block {
+
+		border-radius: var(--border-radius);
+		box-sizing: border-box;
+		width: max-content;
+		max-width: 100%;
+		padding: var(--spacing-md) var(--spacing-lg);
+		/* Body size so icon `1lh` matches the message span (`span, p` is `--font-size-md`). */
+		font-size: var(--font-size-md);
+		/* First-line icon alignment (single-line ≈ centered; multi-line stays top). */
+		align-items: flex-start;
+	}
+
+
+	.message-block-wrapper .message-block[data-full-width="true"] {
+
+		width: 100%;
+	}
+
+
+	.message-block-wrapper[data-size="compact"] .message-block {
+
+		padding: var(--spacing-sm);
+	}
+
+
+	.message-block-wrapper .icon-column {
+
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		/* Same metrics as `.message-text` so `1lh` pins to the first line. */
+		line-height: var(--line-height-prose);
+		height: 1lh;
+	}
+
+
+	.message-block-wrapper .icon-column svg {
+
+		display: block;
+		width: 1.125em;
+		height: 1.125em;
+	}
+
+
+	.message-block-wrapper .icon-column[data-loading="true"] svg {
+
+		animation: message-block-spin var(--animation-duration-spin) linear infinite;
+	}
+
+
+	@keyframes message-block-spin {
+
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+
+	.message-block-wrapper .content-column {
+
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .message-block[data-full-width="true"] .content-column {
+
+		flex: 1 1 auto;
+	}
+
+
+	.message-block-wrapper .message-row {
+
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-sm) var(--spacing-md);
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .message-text {
+
+		flex: 0 1 auto;
+		/* Wrap only when the block is capped by max-width: 100% / fullWidth. */
+		overflow-wrap: break-word;
+		text-align: left;
+		line-height: var(--line-height-prose);
+	}
+
+
+	.message-block-wrapper .message-body {
+
+		margin-top: var(--spacing-sm);
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .message-footer {
+
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-sm) var(--spacing-md);
+		margin-top: var(--spacing-sm);
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .message-footer:has(.message-details[open]) {
+
+		align-items: flex-start;
+	}
+
+
+	.message-block-wrapper .content-column.v-stack-sm > .message-body,
+.message-block-wrapper .content-column.v-stack-sm > .message-footer {
+
+		margin-top: 0;
+	}
+
+
+	.message-block-wrapper .message-details {
+
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .message-details > summary {
+
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-xs);
+		box-sizing: border-box;
+		min-height: var(--height-button);
+		padding: 0 var(--spacing-xs);
+		margin-inline-start: calc(var(--spacing-xs) * -1);
+		border: var(--border-width) solid transparent;
+		border-radius: var(--border-radius);
+		cursor: pointer;
+		font-weight: var(--font-weight-medium);
+		list-style: none;
+	}
+
+
+	.message-block-wrapper .message-details > summary::-webkit-details-marker {
+
+		display: none;
+	}
+
+
+	.message-block-wrapper .message-details > summary:focus-visible {
+
+		border-color: var(--color-focus);
+	}
+
+
+	.message-block-wrapper .details-chevron {
+
+		display: inline-flex;
+		flex: none;
+		transition: transform var(--transition-view-duration) var(--transition-view-easing);
+	}
+
+
+	.message-block-wrapper .details-chevron svg {
+
+		display: block;
+	}
+
+
+	.message-block-wrapper .message-details[open] > summary .details-chevron {
+
+		transform: rotate(90deg);
+	}
+
+
+	.message-block-wrapper .message-details-content {
+
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--spacing-xs);
+		padding-block: var(--spacing-xs) var(--spacing-sm);
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .message-details-value {
+
+		margin: 0;
+		max-height: calc(var(--spacing-xl) * 5);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		font-size: var(--font-size-sm);
+		line-height: var(--line-height-prose);
+		color: inherit;
+	}
+
+
+	.message-block-wrapper .message-details-controls {
+
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-sm);
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .message-details-error {
+
+		font-size: var(--font-size-sm);
+		color: inherit;
+	}
+
+
+	.message-block-wrapper .action-row {
+
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--spacing-sm);
+		flex: 0 0 auto;
+		margin-inline-start: auto;
+		min-width: 0;
+	}
+
+
+	.message-block-wrapper .action-row .button,
+.message-block-wrapper .action-row a,
+.message-block-wrapper .action-row button {
+
+		flex: 0 0 auto;
+	}
+
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.message-block-wrapper .icon-column[data-loading="true"] svg {
+
+			animation: none;
+		}
+
+
+		.message-block-wrapper .details-chevron {
+
+			transition: none;
+		}
+
+	}
+
+
+	/* Filled severity: styles/src/severity.css */

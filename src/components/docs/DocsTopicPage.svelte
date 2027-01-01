@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { DateFormatter, parseDate } from "@internationalized/date";
-	import type { Topic } from '../../lib/types/content.js';
+	import type { TopicView } from '../../lib/types/content.js';
 	import { timezoneStore } from '../../lib/store/timezoneStore.js';
 	import PageWrapper from "./DocsPageWrapper.svelte";
 	import TableContents from "./DocsTableContents.svelte";
@@ -9,7 +9,7 @@
 	import PrintButton from "../../primitives/buttons/PrintButton.svelte";
 
 	type Props = {
-		topic: Topic;
+		topic: TopicView;
 	};
 
 	const { topic }: Props = $props();

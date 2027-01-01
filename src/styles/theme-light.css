@@ -8,8 +8,8 @@
     --light-color-bg-tooltip: rgb(220, 220, 220);
     --light-color-border: #d9d9d9;
     --light-shadow-popover: 0px 7px 12px 3px rgba(0, 0, 0, 0.1);
-    --light-scrollbar-thumb: #767676;
-    --light-scrollbar-track: #eeeeee;
+    --light-scrollbar-thumb: rgb(0 0 0 / 18%);
+    --light-scrollbar-track: transparent;
     --light-color-text-primary: rgb(10, 10, 10);
     --light-color-text-secondary: rgb(97, 97, 97);
     --light-color-text-link: #005ff2;
@@ -49,7 +49,7 @@
     /* Shadows */
     --shadow-popover: var(--light-shadow-popover);
 
-    /* Scrollbars (thumb ≥3:1 against track and --color-bg-primary) */
+    /* Scrollbars (decorative low contrast; stronger in prefers-contrast) */
     --scrollbar-thumb: var(--light-scrollbar-thumb);
     --scrollbar-track: var(--light-scrollbar-track);
 

@@ -46,7 +46,7 @@
 
 .message-block[data-severity="default"] {
 	background-color: var(--color-bg-secondary);
-	color: var(--color-text-secondary);
+	color: var(--color-text-primary);
 }
 
 /* Loading hints are transient and stay bare: no surface, secondary copy. */

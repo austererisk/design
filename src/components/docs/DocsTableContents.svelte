@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { Heading, Topic } from '../../lib/types/content.js';
+	import type { Heading, TopicView } from '../../lib/types/content.js';
 	import Description from "../../primitives/Description.svelte";
 
 	type Props = {
-		topic: Topic;
+		topic: TopicView;
 	};
 
 	const { topic }: Props = $props();
