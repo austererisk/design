@@ -33,4 +33,20 @@ describe("RichTextEditor", () => {
 		expect(body).toContain('aria-busy="false"');
 		expect(body).not.toContain("inert");
 	});
+
+	it("renders the shared formatting toolbar for editable editors", () => {
+		const { body } = render(RichTextEditor, { props: { content } });
+
+		expect(body).toContain('role="toolbar"');
+		expect(body).toContain('aria-label="Text formatting"');
+		expect(body).toContain('aria-label="Bullet list"');
+		expect(body).toContain('aria-label="Numbered list"');
+		expect(body).toContain('aria-label="Link"');
+	});
+
+	it("omits the toolbar from read-only editors", () => {
+		const { body } = render(RichTextEditor, { props: { content, editable: false } });
+
+		expect(body).not.toContain('role="toolbar"');
+	});
 });

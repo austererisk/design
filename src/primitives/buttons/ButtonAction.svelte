@@ -17,8 +17,10 @@
         svg?: string | undefined;
         active?: boolean | undefined;
         disabled?: boolean | undefined;
+        "aria-disabled"?: boolean | undefined;
         "aria-expanded"?: boolean | undefined;
         "aria-controls"?: string | undefined;
+        "aria-pressed"?: boolean | "mixed" | undefined;
     };
     const {
         onclick,
@@ -31,12 +33,14 @@
         severity = "default",
         active = false,
         disabled = false,
+        "aria-disabled": ariaDisabled,
         "aria-expanded": ariaExpanded,
         "aria-controls": ariaControls,
+        "aria-pressed": ariaPressed,
     }: Props = $props();
 
     function handleClick(e: MouseEvent) {
-        if (disabled) {
+        if (disabled || ariaDisabled) {
             e.preventDefault();
             return;
         }
@@ -65,6 +69,7 @@
         data-severity={severity}
         data-active={active}
         aria-label={label}
+        aria-disabled={ariaDisabled}
         aria-expanded={ariaExpanded}
         aria-controls={ariaControls}
         {@attach tooltip(label)}
@@ -80,9 +85,11 @@
         data-severity={severity}
         data-active={active}
         {disabled}
+        aria-disabled={ariaDisabled}
         aria-label={label}
         aria-expanded={ariaExpanded}
         aria-controls={ariaControls}
+        aria-pressed={ariaPressed}
         {@attach tooltip(label)}
     >
         {@render content()}
@@ -108,7 +115,8 @@
         &:focus-visible {
             border-color: var(--color-focus);
         }
-        &[data-active="true"] {
+        &[data-active="true"],
+        &[aria-pressed="true"] {
             background-color: var(--color-bg-hover);
         }
     }

@@ -42,4 +42,17 @@ describe("href button callbacks", () => {
 		link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
 		expect(onclick).toHaveBeenCalledOnce();
 	});
+
+	it("ignores clicks for ButtonAction controls with aria-disabled", () => {
+		const onclick = vi.fn();
+		mounted = mount(ButtonAction, {
+			target,
+			props: { label: "Open", onclick, "aria-disabled": true }
+		}) as Record<string, unknown>;
+		flushSync();
+
+		const control = target.querySelector("button")!;
+		control.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+		expect(onclick).not.toHaveBeenCalled();
+	});
 });

@@ -105,7 +105,8 @@ import IconPlus from '@tabler/icons-svelte-runes/icons/plus';
 </Shell>
 ```
 
-Rich text uses ProseKit with the shared `.prose` styles:
+Rich text uses ProseKit with the shared `.prose` styles. Editable editors render
+the shared toolbar with bullet list, numbered list, and link controls:
 
 ```svelte
 <script lang="ts">

@@ -258,6 +258,7 @@ a[data-active]:not(:has(.avatar)) svg[viewBox="0 0 24 24"] {
 /* Disabled interactive chrome (buttons / links / Card). Not bare `:disabled`
  * — that would dim native inputs and select items. */
 button:disabled,
+button[aria-disabled="true"],
 a[aria-disabled="true"],
 .disabled {
     opacity: var(--opacity-disabled);

@@ -137,7 +137,8 @@ Follow the [Primer truncation accessibility pattern](https://primer.style/access
 - Wrap rendered content in the shared prose container. The prose stylesheet is
   the single source for headings, lists, tables, links, quotes, code blocks and
   editor content; do not ship a second editor stylesheet.
-- Use the shared rich-text editor for rich text. It owns its editor chrome and
+- Use the shared rich-text editor for rich text. It owns its editor chrome
+  (including the shared bullet list, numbered list, and link toolbar) and
   inherits prose typography.
 - Preserve image aspect ratios. Do not crop content images with fixed-height
   containers or forced cover sizing unless the design calls for a media crop.
