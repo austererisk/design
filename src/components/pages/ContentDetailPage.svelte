@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import type { CTA, ImageSource, WebsiteConfig } from '../../lib/types/configs.js';
 	import type { SeoSchemaType } from '../../lib/helpers/buildSeoSchema.js';
 	import CallToAction from "../CallToAction.svelte";
@@ -12,6 +13,8 @@
 		image?: ImageSource | undefined;
 		/** Compiled HTML for the body. */
 		content?: string | undefined;
+		/** Body rendered by the caller instead of `content`. */
+		children?: Snippet | undefined;
 		cta: CTA;
 		/** Adds page-level title, description, canonical, image and JSON-LD. */
 		seo?:
@@ -28,6 +31,7 @@
 		description,
 		image,
 		content = "",
+		children,
 		cta,
 		seo,
 	}: Props = $props();
@@ -46,8 +50,12 @@
 	<SeoHeader {config} />
 {/if}
 <PageHeader {title} {description} {image} />
-<!-- Body HTML is compiled from repository-authored markdown at build time, never user input. -->
-<div class="prose">
-	{@html content}
-</div>
+{#if children}
+	{@render children()}
+{:else}
+	<!-- Body HTML is compiled from repository-authored markdown at build time, never user input. -->
+	<div class="prose">
+		{@html content}
+	</div>
+{/if}
 <CallToAction {cta} />

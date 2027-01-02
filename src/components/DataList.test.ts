@@ -83,7 +83,7 @@ describe("DataList", () => {
 
 	it("rejects items with both href and action", () => {
 		expect(() => {
-			render(DataList, {
+			void render(DataList, {
 				props: {
 					items: [
 						{

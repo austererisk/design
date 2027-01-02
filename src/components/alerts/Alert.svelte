@@ -38,6 +38,7 @@
 		item,
 	}: AlertProps = $props();
 
+	// oxlint-disable-next-line eslint/eqeqeq -- intentional nullish check
 	const isConfirm = $derived(confirmLabel != null || onConfirm != null);
 	const variant = $derived(item.config.variant as AlertVariant);
 	// StackItem.progress is not reactive. Read once so the bar starts at the time already elapsed.

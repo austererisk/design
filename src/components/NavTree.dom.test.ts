@@ -108,7 +108,7 @@ describe('NavTree', () => {
 		clickLink(target, '/parent');
 		expect(target.textContent).not.toContain('Child');
 
-		props.root = { ...root, children: [root.children![0], other] };
+		props.root = { ...root, children: [root.children![0]!, other] };
 		props.activeHref = '/other-child';
 		flushSync();
 

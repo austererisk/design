@@ -20,7 +20,7 @@
     {:else}
         <div class="clients-grid">
             {#each clients as client (client.href)}
-                <Card contentPadding="0">
+                <Card span={1} contentPadding="0">
                     <a
                         href={client.href}
                         target="_blank"

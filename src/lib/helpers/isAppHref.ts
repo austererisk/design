@@ -1,4 +1,5 @@
 const SCHEME_PATTERN = /^(?:[a-z][a-z0-9+.-]*:)/i;
+// oxlint-disable-next-line eslint/no-control-regex -- reject control characters in untrusted hrefs
 const CONTROL_PATTERN = /[\u0000-\u001f\u007f]/;
 
 /**

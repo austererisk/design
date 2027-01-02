@@ -41,7 +41,7 @@
 						? `/${object._meta.path}`
 						: fallbackHref)}
 				{const isPriority = $derived(highPriority && index === 0)}
-				<Card contentPadding="0">
+				<Card span={1} contentPadding="0">
 					<a
 						{href}
 						target={object.externalUrl ? "_blank" : "_self"}
@@ -119,7 +119,7 @@
 		gap: var(--spacing-md);
 	}
 
-	@container grid-section (max-width: 64rem) {
+	@container grid-section (max-width: 56rem) {
 		.grid-four-columns {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

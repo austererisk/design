@@ -64,8 +64,9 @@ describe("DataList interactions", () => {
 		expect(link.closest(".data-list-item")?.getAttribute("data-active")).toBe("true");
 
 		const actionItem = [...target.querySelectorAll(".data-list-item")][1];
-		expect(actionItem.querySelector(".data-list-action")).not.toBeNull();
-		expect(actionItem.getAttribute("role")).toBeNull();
+		const item = actionItem!;
+		expect(item.querySelector(".data-list-action")).not.toBeNull();
+		expect(item.getAttribute("role")).toBeNull();
 	});
 
 	it("supports keyboard activation for clickable rows without nested interactions", () => {

@@ -26,31 +26,38 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "check": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "vitest run"
+    "check": "svelte-check --tsconfig ./tsconfig.json && bun run lint && bun run knip",
+    "test": "vitest run",
+    "lint": "oxlint --deny-warnings .",
+    "knip": "knip"
   },
   "peerDependencies": {
     "svelte": ">=5"
   },
   "dependencies": {
-    "@floating-ui/dom": "^1.8.1",
-    "@internationalized/date": "^3.12.4",
-    "@svelte-put/async-stack": "^1.6.0",
-    "@tabler/icons-svelte-runes": "^3.62.0",
-    "bits-ui": "^2.24.3",
-    "es-toolkit": "^1.54.0",
-    "fuse.js": "^7.5.0",
-    "prosekit": "^0.23.9",
+    "@floating-ui/dom": "1.8.1",
+    "@internationalized/date": "3.12.4",
+    "@svelte-put/async-stack": "1.6.0",
+    "@tabler/icons-svelte-runes": "3.65.0",
+    "bits-ui": "2.24.5",
+    "es-toolkit": "1.54.0",
+    "fuse.js": "7.5.0",
+    "prosekit": "0.23.9",
     "reveal.js": "6.0.2",
-    "runed": "^0.38.0"
+    "runed": "0.38.0"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
     "jsdom": "31.0.1",
-    "svelte": "^5.63.0",
-    "svelte-check": "^4.8.2",
-    "typescript": "^6.0.3",
-    "vite": "^8.4.6",
-    "vitest": "^5.1.2"
-  }
+    "svelte": "5.63.0",
+    "svelte-check": "4.8.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "knip": "6.59.0",
+    "@types/node": "26.6.12"
+  },
+  "packageManager": "bun@1.4.5"
 }

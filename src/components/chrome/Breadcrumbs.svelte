@@ -20,6 +20,7 @@
 
 	function isSafeHref(url: string | undefined): url is string {
 		if (!url) return false;
+		// oxlint-disable-next-line eslint/no-control-regex -- strip control characters from untrusted hrefs
 		const compact = url.replace(/[\u0000-\u001F\u007F\s]+/g, "");
 		if (!compact) return false;
 		return !/^(?:javascript|data|vbscript|file):/i.test(compact);

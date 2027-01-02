@@ -19,12 +19,10 @@ Use the package from a local checkout while developing:
 }
 ```
 
-Import the global stylesheet once, before app styles:
+Import the global stylesheet once at the top of the app stylesheet, before app styles:
 
-```svelte
-<script lang="ts">
-  import '@austererisk/design/styles/global.css';
-</script>
+```css
+@import '@austererisk/design/styles/global.css';
 ```
 
 Set the theme on the root element:

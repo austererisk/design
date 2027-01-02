@@ -268,7 +268,9 @@ export function tooltip(content: string | undefined): Attachment {
 
 			const arrowData = middlewareData.arrow;
 			Object.assign(arrowNode.style, {
+				// oxlint-disable-next-line eslint/eqeqeq -- floating-ui uses null and undefined
 				left: arrowData?.x != null ? `${arrowData.x}px` : "",
+				// oxlint-disable-next-line eslint/eqeqeq -- floating-ui uses null and undefined
 				top: arrowData?.y != null ? `${arrowData.y}px` : "",
 				right: "",
 				bottom: "",

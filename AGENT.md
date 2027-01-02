@@ -19,7 +19,7 @@ Use relative imports inside `src`. Do not add path aliases or app imports.
 ## Usage Rules
 
 - Read `DESIGN.md` before changing UI behavior or component APIs.
-- Import `@austererisk/design/styles/global.css` once in each app, before app CSS.
+- Import `@austererisk/design/styles/global.css` once at the top of each app stylesheet, before app CSS.
 - Use tokens from `src/styles`; do not add one-off colors, spacing, or shadows.
 - Theme tokens switch from `:root[data-theme="light"]` and `:root[data-theme="dark"]`.
 - Use `@tabler/icons-svelte-runes` for icons. Do not add a second icon set.
