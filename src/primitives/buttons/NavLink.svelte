@@ -7,6 +7,8 @@
 		label,
 		icon: Icon,
 		href,
+		target,
+		rel,
 		child = false,
 		depth = 0,
 		expanded,
@@ -53,6 +55,8 @@
 		data-expanded={expanded}
 		style:--navlink-depth={depth}
 		{href}
+		{target}
+		{rel}
 		aria-current={activeDerived ? "page" : undefined}
 		aria-expanded={expanded}
 		onclick={onclick ? handleClick : undefined}

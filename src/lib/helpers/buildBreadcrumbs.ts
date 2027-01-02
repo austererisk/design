@@ -1,3 +1,4 @@
+import IconHome from "@tabler/icons-svelte-runes/icons/home-2";
 import type { Breadcrumb } from "../types/ui.js";
 
 export type NavLink = {
@@ -9,6 +10,7 @@ export type NavLink = {
 type BuildBreadcrumbsFromNavOptions = {
   homeLabel?: string;
   homeHref?: string;
+  homeIcon?: Breadcrumb["icon"] | null;
 };
 
 function normalizePathname(pathname: string): string {
@@ -45,9 +47,11 @@ function findDeepestPath(pathname: string, links: NavLink[]): NavLink[] {
 export function buildBreadcrumbsFromNav(
   pathname: string,
   links: NavLink[],
-  { homeLabel = "Home", homeHref = "/" }: BuildBreadcrumbsFromNavOptions = {},
+  { homeLabel = "Home", homeHref = "/", homeIcon = IconHome }: BuildBreadcrumbsFromNavOptions = {},
 ): Breadcrumb[] {
-  const crumbs: Breadcrumb[] = [{ label: homeLabel, url: homeHref }];
+  const crumbs: Breadcrumb[] = [
+    { label: homeLabel, url: homeHref, ...(homeIcon ? { icon: homeIcon } : {}) },
+  ];
   const normalized = normalizePathname(pathname);
 
   if (normalized === "/") {

@@ -23,6 +23,18 @@ describe("Breadcrumbs", () => {
 		expect(body).toContain("General");
 	});
 
+	it("omits the separator when only the home crumb is present", () => {
+		const { body } = render(Breadcrumbs, {
+			props: {
+				items: [{ label: "Home", url: "/" }]
+			}
+		});
+
+		expect(body).toContain('aria-current="page"');
+		expect(body).toContain("Home");
+		expect(body).not.toContain("separator");
+	});
+
 	it("keeps every breadcrumb visible without a collapsed menu", () => {
 		const { body } = render(Breadcrumbs, {
 			props: {

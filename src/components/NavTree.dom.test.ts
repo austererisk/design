@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { flushSync, mount, unmount } from 'svelte';
 import { describe, expect, it } from 'vitest';
-import PageTree, { type PageTreeItem } from './PageTree.svelte';
-import { createTreeProps } from './PageTree.test-state.svelte';
+import NavTree, { type NavTreeItem } from './NavTree.svelte';
+import { createTreeProps } from './NavTree.test-state.svelte';
 
-const root: PageTreeItem = {
+const root: NavTreeItem = {
 	id: 'root',
 	label: 'Home',
 	href: '/home',
@@ -18,7 +18,7 @@ const root: PageTreeItem = {
 	]
 };
 
-describe('PageTree', () => {
+describe('NavTree', () => {
 	function clickLink(target: HTMLElement, href: string, init: MouseEventInit = {}): void {
 		const link = target.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
 		if (!link) throw new Error(`Link ${href} was not found`);
@@ -35,7 +35,7 @@ describe('PageTree', () => {
 	it('keeps an active ancestor collapsed after the user closes it', () => {
 		const target = document.createElement('div');
 		const props = createTreeProps(root, '/child');
-		const component = mount(PageTree, { target, props });
+		const component = mount(NavTree, { target, props });
 		flushSync();
 
 		expect(target.textContent).toContain('Child');
@@ -51,7 +51,7 @@ describe('PageTree', () => {
 	it('toggles an active parent link without navigating', () => {
 		const target = document.createElement('div');
 		const props = createTreeProps(root, '/parent');
-		const component = mount(PageTree, { target, props });
+		const component = mount(NavTree, { target, props });
 		flushSync();
 
 		const parent = target.querySelector<HTMLAnchorElement>('a[href="/parent"]');
@@ -60,15 +60,30 @@ describe('PageTree', () => {
 		flushSync();
 
 		expect(event.defaultPrevented).toBe(true);
-		expect(parent?.getAttribute('data-expanded')).toBe('false');
-		expect(target.textContent).not.toContain('Child');
+		expect(parent?.getAttribute('data-expanded')).toBe('true');
+		expect(target.textContent).toContain('Child');
+		unmount(component);
+	});
+
+	it('calls onNavigate for active and inactive link clicks', () => {
+		const target = document.createElement('div');
+		let navigations = 0;
+		const component = mount(NavTree, {
+			target,
+			props: { root, activeHref: '/child', onNavigate: () => (navigations += 1) }
+		});
+		flushSync();
+
+		clickLink(target, '/child');
+		clickLink(target, '/parent');
+		expect(navigations).toBe(2);
 		unmount(component);
 	});
 
 	it('does not toggle the tree on modifier-click navigation', () => {
 		const target = document.createElement('div');
 		const props = createTreeProps(root, '/child');
-		const component = mount(PageTree, { target, props });
+		const component = mount(NavTree, { target, props });
 		flushSync();
 
 		clickLink(target, '/parent', { ctrlKey: true });
@@ -81,14 +96,14 @@ describe('PageTree', () => {
 
 	it('reopens an active ancestor when the active page changes', () => {
 		const target = document.createElement('div');
-		const other: PageTreeItem = {
+		const other: NavTreeItem = {
 			id: 'other',
 			label: 'Other',
 			href: '/other',
 			children: [{ id: 'other-child', label: 'Other child', href: '/other-child' }]
 		};
 		const props = createTreeProps(root, '/child');
-		const component = mount(PageTree, { target, props });
+		const component = mount(NavTree, { target, props });
 		flushSync();
 		clickLink(target, '/parent');
 		expect(target.textContent).not.toContain('Child');
@@ -105,9 +120,9 @@ describe('PageTree', () => {
 
 	it('opens active ancestors when tree data loads for the same active href', () => {
 		const target = document.createElement('div');
-		const emptyRoot: PageTreeItem = { id: 'root', label: 'Home', children: [] };
+		const emptyRoot: NavTreeItem = { id: 'root', label: 'Home', children: [] };
 		const props = createTreeProps(emptyRoot, '/child');
-		const component = mount(PageTree, { target, props });
+		const component = mount(NavTree, { target, props });
 		flushSync();
 		expect(target.textContent).not.toContain('Child');
 
@@ -122,12 +137,15 @@ describe('PageTree', () => {
 
 	it('renders an item without href as a static label', () => {
 		const target = document.createElement('div');
-		const staticRoot: PageTreeItem = {
+		const staticRoot: NavTreeItem = {
 			id: 'root',
 			label: 'Root',
 			children: [{ id: 'child', label: 'Child', href: '/child' }]
 		};
-		const component = mount(PageTree, { target, props: { root: staticRoot } });
+		const component = mount(NavTree, {
+			target,
+			props: { root: staticRoot, activeHref: '/child' }
+		});
 		flushSync();
 
 		expect(target.querySelector('a[href="/root"]')).toBeNull();
@@ -136,9 +154,20 @@ describe('PageTree', () => {
 		unmount(component);
 	});
 
+	it('starts branches collapsed when no active path matches', () => {
+		const target = document.createElement('div');
+		const component = mount(NavTree, { target, props: { root } });
+		flushSync();
+
+		const home = target.querySelector<HTMLAnchorElement>('a[href="/home"]');
+		expect(home?.getAttribute('data-expanded')).toBe('false');
+		expect(target.textContent).not.toContain('Parent');
+		unmount(component);
+	});
+
 	it('hides the root row and starts children at depth zero', () => {
 		const target = document.createElement('div');
-		const component = mount(PageTree, {
+		const component = mount(NavTree, {
 			target,
 			props: { root, activeHref: '/child', hideRoot: true }
 		});

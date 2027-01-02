@@ -2,61 +2,72 @@
 	import IconChevronRight from '@tabler/icons-svelte-runes/icons/chevron-right';
 	import NavLink from '../primitives/buttons/NavLink.svelte';
 
-	export interface PageTreeItem {
+	export interface NavTreeItem {
 		id: string;
 		label: string;
 		/** Omit to show a non-interactive row label. */
 		href?: string | undefined;
-		children?: PageTreeItem[];
+		newTab?: boolean | undefined;
+		children?: NavTreeItem[];
 	}
 
 	interface Props {
-		root: PageTreeItem;
+		root: NavTreeItem;
 		activeHref?: string;
 		label?: string;
 		maxDepth?: number;
 		/** Omit the root row and start with its children at depth zero. */
 		hideRoot?: boolean;
+		onNavigate?: (() => void) | undefined;
 	}
 
-	let { root, activeHref, label = 'Pages', maxDepth = 100, hideRoot = false }: Props = $props();
+	let {
+		root,
+		activeHref,
+		label = 'Pages',
+		maxDepth = 100,
+		hideRoot = false,
+		onNavigate,
+	}: Props = $props();
 
 	let expanded = $state<Record<string, boolean>>({});
 
 	interface Row {
-		node: PageTreeItem;
+		node: NavTreeItem;
 		depth: number;
 		key: string;
 	}
 
-	function isOpen(node: PageTreeItem): boolean {
-		return expanded[node.id] ?? true;
+	function isOpen(node: NavTreeItem): boolean {
+		return expanded[node.id] ?? false;
 	}
 
 	const collapsedByUser = new Set<string>();
 
-	function toggle(node: PageTreeItem): void {
+	function toggle(node: NavTreeItem): void {
 		const next = !isOpen(node);
 		expanded[node.id] = next;
 		if (next) collapsedByUser.delete(node.id);
 		else collapsedByUser.add(node.id);
 	}
 
-	function handleLinkClick(node: PageTreeItem, hasChildren: boolean, event: MouseEvent): void {
+	function handleLinkClick(node: NavTreeItem, hasChildren: boolean, event: MouseEvent): void {
 		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
 			return;
 		}
-		if (node.href === activeHref) event.preventDefault();
+		const active = node.href === activeHref;
+		if (active) event.preventDefault();
 		if (hasChildren) toggle(node);
+		onNavigate?.();
 	}
 
-	function findPath(node: PageTreeItem, href: string): PageTreeItem[] | null {
+	function findPath(node: NavTreeItem, href: string): NavTreeItem[] | null {
 		const stack = [
 			{
 				node,
 				path: [node],
 				depth: 0,
-				trail: new Set<PageTreeItem>([node]),
+				trail: new Set<NavTreeItem>([node]),
 			},
 		];
 		while (stack.length > 0) {
@@ -85,11 +96,11 @@
 						node: child,
 						depth: 0,
 						key: `${root.id}/${child.id}`,
-						trail: new Set<PageTreeItem>([root, child]),
+						trail: new Set<NavTreeItem>([root, child]),
 					}))
 					.reverse()
 			: [
-					{ node: root, depth: 0, key: root.id, trail: new Set<PageTreeItem>([root]) },
+					{ node: root, depth: 0, key: root.id, trail: new Set<NavTreeItem>([root]) },
 				];
 		while (stack.length > 0) {
 			const { node, depth, key, trail } = stack.pop()!;
@@ -142,6 +153,8 @@
 						icon={hasChildren ? IconChevronRight : undefined}
 						expanded={hasChildren ? open : undefined}
 						depth={row.depth}
+						target={row.node.newTab ? '_blank' : undefined}
+						rel={row.node.newTab ? 'noopener noreferrer' : undefined}
 						{active}
 						onclick={(event) => handleLinkClick(row.node, hasChildren, event)}
 					/>

@@ -1,10 +1,11 @@
 <script lang="ts">
   import Association from "./Association.svelte";
-  import NavLinks from "./DocsNavLinks.svelte";
+  import NavTree from "../NavTree.svelte";
   import type { WebsiteConfig } from '../../lib/types/configs.js';
   import ButtonAction from "../../primitives/buttons/ButtonAction.svelte";
   import CloseIcon from "@tabler/icons-svelte-runes/icons/x";
   import Drawer from "./Drawer.svelte";
+  import { buildDocsNavTree } from "../../lib/helpers/docsNavTree.js";
 
   type Props = {
     config: WebsiteConfig;
@@ -14,6 +15,8 @@
   };
 
   const { config, open = false, onClose, currentPath = "" }: Props = $props();
+
+  const tree = $derived(buildDocsNavTree(config.site.sidebar?.links));
 </script>
 
 <Drawer
@@ -31,9 +34,13 @@
     />
   </div>
   <div class="drawer-content">
-    <div class="v-stack">
-      <NavLinks {config} {currentPath} drawerLayout onclick={() => onClose?.()} />
-    </div>
+    <NavTree
+      root={tree}
+      activeHref={currentPath}
+      hideRoot
+      label="Documentation"
+      onNavigate={() => onClose?.()}
+    />
 
     {#if config.site.sidebar?.associations}
       <div class="footer-associations sidebar-associations">
@@ -55,9 +62,11 @@
 
   .drawer-content {
     padding: var(--spacing-md);
-    overflow-y: auto;
+    overflow: hidden;
     flex: 1;
     min-height: 0;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
   }
 

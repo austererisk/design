@@ -60,7 +60,9 @@
 			{/each}
 
 			{#if currentCrumb}
-				<span class="separator" aria-hidden="true">/</span>
+				{#if ancestors.length > 0}
+					<span class="separator" aria-hidden="true">/</span>
+				{/if}
 				<div class="breadcrumb" aria-current="page">
 					{@render crumbContent(currentCrumb)}
 				</div>

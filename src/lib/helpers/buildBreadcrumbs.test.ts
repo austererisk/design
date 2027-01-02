@@ -1,5 +1,8 @@
+import IconHome from "@tabler/icons-svelte-runes/icons/home-2";
 import { describe, expect, it } from "vitest";
 import { buildBreadcrumbsFromNav, type NavLink } from "./buildBreadcrumbs";
+
+const homeCrumb = { label: "Home", url: "/", icon: IconHome };
 
 const links: NavLink[] = [
 	{
@@ -15,14 +18,12 @@ const links: NavLink[] = [
 
 describe("buildBreadcrumbsFromNav", () => {
 	it("returns only Home on the root path", () => {
-		expect(buildBreadcrumbsFromNav("/", links)).toEqual([
-			{ label: "Home", url: "/" },
-		]);
+		expect(buildBreadcrumbsFromNav("/", links)).toEqual([homeCrumb]);
 	});
 
 	it("walks the deepest matching nav branch", () => {
 		expect(buildBreadcrumbsFromNav("/docs/api", links)).toEqual([
-			{ label: "Home", url: "/" },
+			homeCrumb,
 			{ label: "Docs", url: "/docs" },
 			{ label: "API", url: "/docs/api" },
 		]);
@@ -35,8 +36,14 @@ describe("buildBreadcrumbsFromNav", () => {
 				homeHref: "/home",
 			}),
 		).toEqual([
-			{ label: "Site", url: "/home" },
+			{ label: "Site", url: "/home", icon: IconHome },
 			{ label: "About", url: "/about" },
 		]);
+	});
+
+	it("can omit the home icon", () => {
+		expect(
+			buildBreadcrumbsFromNav("/", links, { homeIcon: null }),
+		).toEqual([{ label: "Home", url: "/" }]);
 	});
 });

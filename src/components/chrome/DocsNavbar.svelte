@@ -1,7 +1,8 @@
 <script lang="ts">
   import Association from "./Association.svelte";
-  import NavLinks from "./DocsNavLinks.svelte";
+  import NavTree from "../NavTree.svelte";
   import type { WebsiteConfig } from '../../lib/types/configs.js';
+  import { buildDocsNavTree } from "../../lib/helpers/docsNavTree.js";
 
   type Props = {
     config: WebsiteConfig;
@@ -9,11 +10,13 @@
   };
 
   const { config, currentPath = "" }: Props = $props();
+
+  const tree = $derived(buildDocsNavTree(config.site.sidebar?.links));
 </script>
 
 <nav class={["drawer", "no-print", "v-stack"]}>
-  <div class="v-stack drawer-content">
-    <NavLinks {config} {currentPath} />
+  <div class="drawer-content">
+    <NavTree root={tree} activeHref={currentPath} hideRoot label="Documentation" />
   </div>
 
   {#if config.site.sidebar?.associations}
@@ -41,9 +44,11 @@
 
   .drawer-content {
     padding: var(--spacing-md);
-    overflow-y: auto;
     flex: 1;
-    min-height: 0; /* Allows flex item to shrink below its content size */
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .sidebar-associations {

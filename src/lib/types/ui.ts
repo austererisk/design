@@ -24,6 +24,8 @@ export type NavLinkProps = {
   currentPath?: string | undefined;
   label: string;
   icon?: UnpluginIcon | undefined;
+  target?: string | undefined;
+  rel?: string | undefined;
   child?: boolean | undefined;
   /** Tree indentation depth for navigation trees. */
   depth?: number | undefined;
@@ -38,7 +40,10 @@ export type NavLinkProps = {
       }[]
     | undefined;
 } & (
-  | { href: string; onclick?: (event: MouseEvent) => void }
+  | {
+      href: string;
+      onclick?: (event: MouseEvent) => void;
+    }
   | { href?: undefined; onclick: (event: MouseEvent) => void }
 );
 
