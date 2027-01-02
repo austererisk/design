@@ -3,6 +3,7 @@
 	import type { WebsiteConfig } from '../../lib/types/configs.js';
 	import type { SearchIndexItem } from '../../lib/types/search.js';
 	import type { Breadcrumb } from '../../lib/types/ui.js';
+	import { buildBreadcrumbsFromNav } from '../../lib/helpers/buildBreadcrumbs.js';
 	import Shell from "../Shell.svelte";
 	import Breadcrumbs from "../../components/chrome/Breadcrumbs.svelte";
 	import DocsDrawer from "../../components/chrome/DocsDrawer.svelte";
@@ -26,6 +27,14 @@
 	}: Props = $props();
 
 	let drawerOpen = $state(false);
+
+	const crumbs = $derived(
+		breadcrumbItems ??
+			buildBreadcrumbsFromNav(
+				currentPath,
+				config.site.sidebar?.links ?? [],
+			),
+	);
 </script>
 
 <Shell variant="docs">
@@ -41,7 +50,7 @@
 	{/snippet}
 
 	{#snippet breadcrumbs()}
-		<Breadcrumbs items={breadcrumbItems ?? []} />
+		<Breadcrumbs items={crumbs} />
 	{/snippet}
 
 	{#snippet sidebar()}

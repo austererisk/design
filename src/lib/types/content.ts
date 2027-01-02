@@ -29,6 +29,7 @@ export type GridItem = {
 export type TopicView = {
 	title: string;
 	updated: string;
+	description?: string | undefined;
 	headings?: Heading[] | undefined;
 	content?: string | undefined;
 	references?: { title: string; url: string }[] | undefined;

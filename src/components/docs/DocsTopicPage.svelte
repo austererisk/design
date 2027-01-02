@@ -44,6 +44,9 @@
 
 <PageWrapper>
 	<DocsPageHeader title={topic.title} />
+	{#if topic.description}
+		<p>{topic.description}</p>
+	{/if}
 	{#if topic.headings?.length}
 		<TableContents {topic} />
 	{/if}

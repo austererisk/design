@@ -41,6 +41,7 @@
     "es-toolkit": "^1.54.0",
     "fuse.js": "^7.5.0",
     "prosekit": "^0.23.9",
+    "reveal.js": "6.0.2",
     "runed": "^0.38.0"
   },
   "devDependencies": {

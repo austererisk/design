@@ -36,8 +36,7 @@
     grid-area: nav;
     box-sizing: border-box;
     width: 100%;
-    height: calc(100vh - var(--height-header-website));
-    overflow-y: auto;
+    height: 100%;
   }
 
   .drawer-content {
