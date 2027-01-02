@@ -2,11 +2,25 @@
 	import { onMount } from "svelte";
 
 	type Props = {
-		/** Manifest `theme_color` and `<meta name="theme-color">`. */
+		/** Sets `<meta name="theme-color">` when provided. */
 		themeColor?: string;
+		/** Manifest link href. */
+		manifestHref?: string;
+		/** ICO favicon href. */
+		faviconHref?: string;
+		/** Optional SVG favicon href. */
+		faviconSvgHref?: string;
+		/** Apple touch icon href. */
+		appleTouchIconHref?: string;
 	};
 
-	const { themeColor = "#000000" }: Props = $props();
+	const {
+		themeColor,
+		manifestHref = "/manifest.webmanifest",
+		faviconHref = "/favicon.ico",
+		faviconSvgHref,
+		appleTouchIconHref = "/apple-touch-icon-180x180.png",
+	}: Props = $props();
 
 	// Production no longer auto-reloads on `controllerchange` (that wiped
 	// unsaved forms when a waiting worker activated). A waiting worker is
@@ -28,13 +42,14 @@
 </script>
 
 <svelte:head>
-	<link
-		rel="manifest"
-		href="/manifest.webmanifest"
-		crossorigin="use-credentials"
-	/>
-	<link rel="icon" href="/favicon.ico" sizes="48x48" />
-	<link rel="icon" href="/favicon.ico" sizes="any" type="image/x-icon" />
-	<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
-	<meta name="theme-color" content={themeColor} />
+	<link rel="manifest" href={manifestHref} crossorigin="use-credentials" />
+	<link rel="icon" href={faviconHref} sizes="48x48" />
+	<link rel="icon" href={faviconHref} sizes="any" type="image/x-icon" />
+	{#if faviconSvgHref}
+		<link rel="icon" href={faviconSvgHref} type="image/svg+xml" />
+	{/if}
+	<link rel="apple-touch-icon" href={appleTouchIconHref} />
+	{#if themeColor}
+		<meta name="theme-color" content={themeColor} />
+	{/if}
 </svelte:head>
