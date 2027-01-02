@@ -36,7 +36,7 @@
                                     alt={client.name}
                                     loading="lazy"
                                     decoding="async"
-                                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 190px"
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 240px"
                                 />
                             {:else}
                                 <img
@@ -64,7 +64,7 @@
 
     .clients-grid {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: var(--spacing-md);
     }
 
@@ -103,9 +103,9 @@
         object-position: center;
     }
 
-    @container clients-section (max-width: 64rem) {
+    @container clients-section (max-width: 56rem) {
         .clients-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 

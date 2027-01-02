@@ -105,7 +105,7 @@
     --width-drawer: 300px;
     --width-drawer-docs: 350px;
     --width-tooltip: 250px;
-    --content-max-width: 60rem;
+    --content-max-width: 75rem;
     --size-tooltip-arrow: 8px;
     /* Icon-only table actions — match button height so touch targets stay square. */
     --width-button: var(--height-button);
